@@ -1,0 +1,5 @@
+tiago_tutorials/tts
+/home/congwang/se4es_project/devel/.private/tts/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
+/home/congwang/se4es_project/devel/.private/tts/lib/pkgconfig/tts.pc /home/congwang/se4es_project/devel/lib/pkgconfig/tts.pc
+/home/congwang/se4es_project/devel/.private/tts/share/tts/cmake/ttsConfig-version.cmake /home/congwang/se4es_project/devel/share/tts/cmake/ttsConfig-version.cmake
+/home/congwang/se4es_project/devel/.private/tts/share/tts/cmake/ttsConfig.cmake /home/congwang/se4es_project/devel/share/tts/cmake/ttsConfig.cmake

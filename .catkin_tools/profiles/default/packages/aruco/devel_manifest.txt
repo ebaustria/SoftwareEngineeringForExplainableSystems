@@ -1,0 +1,6 @@
+aruco_ros/aruco
+/home/congwang/se4es_project/devel/.private/aruco/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
+/home/congwang/se4es_project/devel/.private/aruco/lib/libaruco.so /home/congwang/se4es_project/devel/lib/libaruco.so
+/home/congwang/se4es_project/devel/.private/aruco/lib/pkgconfig/aruco.pc /home/congwang/se4es_project/devel/lib/pkgconfig/aruco.pc
+/home/congwang/se4es_project/devel/.private/aruco/share/aruco/cmake/arucoConfig.cmake /home/congwang/se4es_project/devel/share/aruco/cmake/arucoConfig.cmake
+/home/congwang/se4es_project/devel/.private/aruco/share/aruco/cmake/arucoConfig-version.cmake /home/congwang/se4es_project/devel/share/aruco/cmake/arucoConfig-version.cmake
