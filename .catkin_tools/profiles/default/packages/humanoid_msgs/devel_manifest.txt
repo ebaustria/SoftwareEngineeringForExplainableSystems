@@ -1,0 +1,2 @@
+humanoid_msgs/humanoid_msgs
+/home/congwang/se4es_project/devel/.private/humanoid_msgs/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
