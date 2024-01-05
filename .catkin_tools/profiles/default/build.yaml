@@ -2,8 +2,7 @@ authors: []
 blacklist: []
 build_space: build
 catkin_make_args: []
-cmake_args:
-- -DCATKIN_ENABLE_TESTING=0
+cmake_args: []
 devel_layout: linked
 devel_space: devel
 extend_path: null
@@ -11,8 +10,7 @@ extends: null
 install: false
 install_space: install
 isolate_install: false
-jobs_args:
-- -j 2
+jobs_args: []
 licenses:
 - TODO
 log_space: logs
