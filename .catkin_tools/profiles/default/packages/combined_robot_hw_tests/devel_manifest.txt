@@ -1,7 +1,0 @@
-ros_control/combined_robot_hw_tests
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/lib/libcombined_robot_hw_tests.so /home/congwang/se4es_project/devel/lib/libcombined_robot_hw_tests.so
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/lib/combined_robot_hw_tests/combined_robot_hw_dummy_app /home/congwang/se4es_project/devel/lib/combined_robot_hw_tests/combined_robot_hw_dummy_app
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/lib/pkgconfig/combined_robot_hw_tests.pc /home/congwang/se4es_project/devel/lib/pkgconfig/combined_robot_hw_tests.pc
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/share/combined_robot_hw_tests/cmake/combined_robot_hw_testsConfig-version.cmake /home/congwang/se4es_project/devel/share/combined_robot_hw_tests/cmake/combined_robot_hw_testsConfig-version.cmake
-/home/congwang/se4es_project/devel/.private/combined_robot_hw_tests/share/combined_robot_hw_tests/cmake/combined_robot_hw_testsConfig.cmake /home/congwang/se4es_project/devel/share/combined_robot_hw_tests/cmake/combined_robot_hw_testsConfig.cmake

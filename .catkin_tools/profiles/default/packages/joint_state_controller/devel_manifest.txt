@@ -1,6 +1,0 @@
-ros_controllers/joint_state_controller
-/home/congwang/se4es_project/devel/.private/joint_state_controller/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/joint_state_controller/lib/libjoint_state_controller.so /home/congwang/se4es_project/devel/lib/libjoint_state_controller.so
-/home/congwang/se4es_project/devel/.private/joint_state_controller/lib/pkgconfig/joint_state_controller.pc /home/congwang/se4es_project/devel/lib/pkgconfig/joint_state_controller.pc
-/home/congwang/se4es_project/devel/.private/joint_state_controller/share/joint_state_controller/cmake/joint_state_controllerConfig.cmake /home/congwang/se4es_project/devel/share/joint_state_controller/cmake/joint_state_controllerConfig.cmake
-/home/congwang/se4es_project/devel/.private/joint_state_controller/share/joint_state_controller/cmake/joint_state_controllerConfig-version.cmake /home/congwang/se4es_project/devel/share/joint_state_controller/cmake/joint_state_controllerConfig-version.cmake

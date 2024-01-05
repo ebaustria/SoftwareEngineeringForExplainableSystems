@@ -1,2 +1,0 @@
-ros_controllers/ros_controllers
-/home/congwang/se4es_project/devel/.private/ros_controllers/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

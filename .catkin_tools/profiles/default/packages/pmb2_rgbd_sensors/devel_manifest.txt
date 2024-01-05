@@ -1,5 +1,0 @@
-pmb2_navigation/pmb2_rgbd_sensors
-/home/congwang/se4es_project/devel/.private/pmb2_rgbd_sensors/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/pmb2_rgbd_sensors/lib/pkgconfig/pmb2_rgbd_sensors.pc /home/congwang/se4es_project/devel/lib/pkgconfig/pmb2_rgbd_sensors.pc
-/home/congwang/se4es_project/devel/.private/pmb2_rgbd_sensors/share/pmb2_rgbd_sensors/cmake/pmb2_rgbd_sensorsConfig.cmake /home/congwang/se4es_project/devel/share/pmb2_rgbd_sensors/cmake/pmb2_rgbd_sensorsConfig.cmake
-/home/congwang/se4es_project/devel/.private/pmb2_rgbd_sensors/share/pmb2_rgbd_sensors/cmake/pmb2_rgbd_sensorsConfig-version.cmake /home/congwang/se4es_project/devel/share/pmb2_rgbd_sensors/cmake/pmb2_rgbd_sensorsConfig-version.cmake

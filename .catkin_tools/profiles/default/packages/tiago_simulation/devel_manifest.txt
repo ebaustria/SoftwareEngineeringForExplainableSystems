@@ -1,2 +1,0 @@
-tiago_simulation/tiago_simulation
-/home/congwang/se4es_project/devel/.private/tiago_simulation/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

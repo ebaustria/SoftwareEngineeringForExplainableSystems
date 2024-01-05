@@ -1,2 +1,0 @@
-omni_base_robot/omni_base_robot
-/home/congwang/se4es_project/devel/.private/omni_base_robot/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
