@@ -2,9 +2,52 @@
 
 
 
-## Getting started
+## Installation ROS noetic
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Make sure you have finished the installation of ROS. Please check [the official website](https://wiki.ros.org/noetic/Installation/Ubuntu).
+
+## Installation the SE4ES Project
+
+Now you can start install the project workspace.
+
+First, install all dependencies:
+```
+rosdep install -y --from-paths src --ignore-src --rosdistro noetic --skip-keys "urdf_test omni_drive_controller orocos_kdl pal_filters libgazebo9-dev pal_usb_utils speed_limit_node camera_calibration_files pal_moveit_plugins pal_startup_msgs pal_local_joint_control pal_pcl_points_throttle_and_filter current_limit_controller hokuyo_node dynamixel_cpp pal_moveit_capabilities pal_pcl dynamic_footprint gravity_compensation_controller pal-orbbec-openni2 pal_loc_measure pal_map_manager ydlidar_ros_driver"
+```
+
+Then, use `git clone` to clone this repository to your computer.
+
+After this, you can build the code.
+
+```
+cd ~/se4es_project
+source /opt/ros/noetic/setup.bash
+catkin build -DCATKIN_ENABLE_TESTING=0 -j $(expr `nproc` / 2)
+```
+
+Don't forget to source the environment after compiling.
+```source ~/se4es_project/devel/setup.bash```
+
+Now you can start run the demo.
+
+## Test the demo
+
+If you have successfully compiled all packages, you can run the demo now (remember to change the env $HOME to your own path):
+
+```
+roslaunch tiago_2dnav_gazebo tiago_navigation.launch public_sim:=true map:=$HOME/se4es_project/src/tutorial_se4es_XHRI/tiago_maps/configurations/tutorial_map world:=SE4ES_tutorial
+```
+
+You should have launched both Gazebo and Rviz. You can set the navigation destination in Rviz. Check the demo video for details:
+
+![](demo/SE4ES_Demo_.mov)
+
+
+## Helpful reference
+
+TODO
+
+<!--
 
 Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
@@ -91,3 +134,4 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+-->
