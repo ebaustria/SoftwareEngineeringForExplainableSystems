@@ -1,5 +1,0 @@
-ros_control/controller_interface
-/home/congwang/se4es_project/devel/.private/controller_interface/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/controller_interface/lib/pkgconfig/controller_interface.pc /home/congwang/se4es_project/devel/lib/pkgconfig/controller_interface.pc
-/home/congwang/se4es_project/devel/.private/controller_interface/share/controller_interface/cmake/controller_interfaceConfig-version.cmake /home/congwang/se4es_project/devel/share/controller_interface/cmake/controller_interfaceConfig-version.cmake
-/home/congwang/se4es_project/devel/.private/controller_interface/share/controller_interface/cmake/controller_interfaceConfig.cmake /home/congwang/se4es_project/devel/share/controller_interface/cmake/controller_interfaceConfig.cmake

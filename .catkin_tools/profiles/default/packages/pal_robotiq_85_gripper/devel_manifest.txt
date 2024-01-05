@@ -1,2 +1,0 @@
-pal_robotiq_gripper/pal_robotiq_85_gripper/pal_robotiq_85_gripper
-/home/congwang/se4es_project/devel/.private/pal_robotiq_85_gripper/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

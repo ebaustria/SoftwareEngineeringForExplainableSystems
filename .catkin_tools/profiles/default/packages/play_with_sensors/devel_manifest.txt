@@ -1,5 +1,0 @@
-tiago_tutorials/play_with_sensors
-/home/congwang/se4es_project/devel/.private/play_with_sensors/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/play_with_sensors/lib/pkgconfig/play_with_sensors.pc /home/congwang/se4es_project/devel/lib/pkgconfig/play_with_sensors.pc
-/home/congwang/se4es_project/devel/.private/play_with_sensors/share/play_with_sensors/cmake/play_with_sensorsConfig.cmake /home/congwang/se4es_project/devel/share/play_with_sensors/cmake/play_with_sensorsConfig.cmake
-/home/congwang/se4es_project/devel/.private/play_with_sensors/share/play_with_sensors/cmake/play_with_sensorsConfig-version.cmake /home/congwang/se4es_project/devel/share/play_with_sensors/cmake/play_with_sensorsConfig-version.cmake

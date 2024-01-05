@@ -1,2 +1,0 @@
-tiago_navigation/tiago_navigation
-/home/congwang/se4es_project/devel/.private/tiago_navigation/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

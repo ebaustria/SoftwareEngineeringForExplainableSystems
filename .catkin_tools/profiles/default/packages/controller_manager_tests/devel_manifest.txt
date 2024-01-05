@@ -1,8 +1,0 @@
-ros_control/controller_manager_tests
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/lib/libcontroller_manager_tests.so /home/congwang/se4es_project/devel/lib/libcontroller_manager_tests.so
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/lib/python3/dist-packages/controller_manager_tests/__init__.py /home/congwang/se4es_project/devel/lib/python3/dist-packages/controller_manager_tests/__init__.py
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/lib/controller_manager_tests/dummy_app /home/congwang/se4es_project/devel/lib/controller_manager_tests/dummy_app
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/lib/pkgconfig/controller_manager_tests.pc /home/congwang/se4es_project/devel/lib/pkgconfig/controller_manager_tests.pc
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/share/controller_manager_tests/cmake/controller_manager_testsConfig.cmake /home/congwang/se4es_project/devel/share/controller_manager_tests/cmake/controller_manager_testsConfig.cmake
-/home/congwang/se4es_project/devel/.private/controller_manager_tests/share/controller_manager_tests/cmake/controller_manager_testsConfig-version.cmake /home/congwang/se4es_project/devel/share/controller_manager_tests/cmake/controller_manager_testsConfig-version.cmake

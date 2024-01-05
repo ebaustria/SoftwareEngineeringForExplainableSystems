@@ -1,2 +1,0 @@
-slam_gmapping/slam_gmapping
-/home/congwang/se4es_project/devel/.private/slam_gmapping/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

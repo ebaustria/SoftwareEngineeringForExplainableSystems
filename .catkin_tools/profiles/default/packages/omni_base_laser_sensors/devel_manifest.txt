@@ -1,5 +1,0 @@
-omni_base_navigation/omni_base_laser_sensors
-/home/congwang/se4es_project/devel/.private/omni_base_laser_sensors/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/omni_base_laser_sensors/lib/pkgconfig/omni_base_laser_sensors.pc /home/congwang/se4es_project/devel/lib/pkgconfig/omni_base_laser_sensors.pc
-/home/congwang/se4es_project/devel/.private/omni_base_laser_sensors/share/omni_base_laser_sensors/cmake/omni_base_laser_sensorsConfig.cmake /home/congwang/se4es_project/devel/share/omni_base_laser_sensors/cmake/omni_base_laser_sensorsConfig.cmake
-/home/congwang/se4es_project/devel/.private/omni_base_laser_sensors/share/omni_base_laser_sensors/cmake/omni_base_laser_sensorsConfig-version.cmake /home/congwang/se4es_project/devel/share/omni_base_laser_sensors/cmake/omni_base_laser_sensorsConfig-version.cmake

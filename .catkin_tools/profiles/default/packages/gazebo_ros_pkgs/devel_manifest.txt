@@ -1,2 +1,0 @@
-gazebo_ros_pkgs/gazebo_ros_pkgs
-/home/congwang/se4es_project/devel/.private/gazebo_ros_pkgs/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

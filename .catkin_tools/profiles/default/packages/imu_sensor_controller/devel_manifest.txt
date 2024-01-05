@@ -1,6 +1,0 @@
-ros_controllers/imu_sensor_controller
-/home/congwang/se4es_project/devel/.private/imu_sensor_controller/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/imu_sensor_controller/lib/libimu_sensor_controller.so /home/congwang/se4es_project/devel/lib/libimu_sensor_controller.so
-/home/congwang/se4es_project/devel/.private/imu_sensor_controller/lib/pkgconfig/imu_sensor_controller.pc /home/congwang/se4es_project/devel/lib/pkgconfig/imu_sensor_controller.pc
-/home/congwang/se4es_project/devel/.private/imu_sensor_controller/share/imu_sensor_controller/cmake/imu_sensor_controllerConfig.cmake /home/congwang/se4es_project/devel/share/imu_sensor_controller/cmake/imu_sensor_controllerConfig.cmake
-/home/congwang/se4es_project/devel/.private/imu_sensor_controller/share/imu_sensor_controller/cmake/imu_sensor_controllerConfig-version.cmake /home/congwang/se4es_project/devel/share/imu_sensor_controller/cmake/imu_sensor_controllerConfig-version.cmake

@@ -1,2 +1,0 @@
-pal_msgs/pal_msgs
-/home/congwang/se4es_project/devel/.private/pal_msgs/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock

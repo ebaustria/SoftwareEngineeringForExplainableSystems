@@ -1,5 +1,0 @@
-tiago_tutorials/say_something
-/home/congwang/se4es_project/devel/.private/say_something/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/say_something/lib/pkgconfig/say_something.pc /home/congwang/se4es_project/devel/lib/pkgconfig/say_something.pc
-/home/congwang/se4es_project/devel/.private/say_something/share/say_something/cmake/say_somethingConfig-version.cmake /home/congwang/se4es_project/devel/share/say_something/cmake/say_somethingConfig-version.cmake
-/home/congwang/se4es_project/devel/.private/say_something/share/say_something/cmake/say_somethingConfig.cmake /home/congwang/se4es_project/devel/share/say_something/cmake/say_somethingConfig.cmake

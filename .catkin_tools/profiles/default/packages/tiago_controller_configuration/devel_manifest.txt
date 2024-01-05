@@ -1,5 +1,0 @@
-tiago_robot/tiago_controller_configuration
-/home/congwang/se4es_project/devel/.private/tiago_controller_configuration/cmake.lock /home/congwang/se4es_project/devel/./cmake.lock
-/home/congwang/se4es_project/devel/.private/tiago_controller_configuration/lib/pkgconfig/tiago_controller_configuration.pc /home/congwang/se4es_project/devel/lib/pkgconfig/tiago_controller_configuration.pc
-/home/congwang/se4es_project/devel/.private/tiago_controller_configuration/share/tiago_controller_configuration/cmake/tiago_controller_configurationConfig.cmake /home/congwang/se4es_project/devel/share/tiago_controller_configuration/cmake/tiago_controller_configurationConfig.cmake
-/home/congwang/se4es_project/devel/.private/tiago_controller_configuration/share/tiago_controller_configuration/cmake/tiago_controller_configurationConfig-version.cmake /home/congwang/se4es_project/devel/share/tiago_controller_configuration/cmake/tiago_controller_configurationConfig-version.cmake
