@@ -60,6 +60,12 @@ You should have launched both Gazebo and Rviz. You can set the navigation destin
 
 ![](demo/SE4ES_Demo_.mov)
 
+Notice: If you are using a computer with a non-dedicated GPU and run into issues with the lasers in simulation you would need to change this environment variable:
+
+```
+export LIBGL_ALWAYS_SOFTWARE=1
+```
+
 
 ## Helpful reference
 ### ROS tutorials
