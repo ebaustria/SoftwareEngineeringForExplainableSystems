@@ -10,17 +10,28 @@ Make sure you have finished the installation of ROS. Please check [the official 
 
 Now you can start install the project workspace.
 
-First, install all dependencies:
+First, use `git clone` to clone this repository to your computer.
+
+Then, download Tiago packages:
+
 ```
+cd se4es_project
+wget https://raw.githubusercontent.com/pal-robotics/tiago_tutorials/noetic-devel/tiago_public-noetic.rosinstall
+rosinstall src /opt/ros/noetic tiago_public-noetic.rosinstall
+```
+
+Then check if all dependencies are installed:
+
+```
+sudo rosdep init
+rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro noetic --skip-keys "urdf_test omni_drive_controller orocos_kdl pal_filters libgazebo9-dev pal_usb_utils speed_limit_node camera_calibration_files pal_moveit_plugins pal_startup_msgs pal_local_joint_control pal_pcl_points_throttle_and_filter current_limit_controller hokuyo_node dynamixel_cpp pal_moveit_capabilities pal_pcl dynamic_footprint gravity_compensation_controller pal-orbbec-openni2 pal_loc_measure pal_map_manager ydlidar_ros_driver"
 ```
 
-Then, use `git clone` to clone this repository to your computer.
 
 After this, you can build the code.
 
 ```
-cd ~/se4es_project
 source /opt/ros/noetic/setup.bash
 catkin build -DCATKIN_ENABLE_TESTING=0 -j $(expr `nproc` / 2)
 ```
