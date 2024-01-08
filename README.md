@@ -23,7 +23,6 @@ rosinstall src /opt/ros/noetic tiago_public-noetic.rosinstall
 Then check if all dependencies are installed:
 
 ```
-sudo rosdep init
 rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro noetic --skip-keys "urdf_test omni_drive_controller orocos_kdl pal_filters libgazebo9-dev pal_usb_utils speed_limit_node camera_calibration_files pal_moveit_plugins pal_startup_msgs pal_local_joint_control pal_pcl_points_throttle_and_filter current_limit_controller hokuyo_node dynamixel_cpp pal_moveit_capabilities pal_pcl dynamic_footprint gravity_compensation_controller pal-orbbec-openni2 pal_loc_measure pal_map_manager ydlidar_ros_driver"
 ```
@@ -43,7 +42,15 @@ Now you can start run the demo.
 
 ## Test the demo
 
-If you have successfully compiled all packages, you can run the demo now (remember to change the env $HOME to your own path):
+If you have successfully compiled all packages, you can test the demo now.
+
+But first, copy the SE4ES_tutorial.world file into the following directory:
+
+```
+cp ~/se4es_project/src/tutorial_se4es_XHRI/worlds/SE4ES_tutorial.world ~/se4es_project/src/pal_gazebo_worlds/worlds/
+```
+
+ Then run the following launch file (remember to change the env $HOME to your own path):
 
 ```
 roslaunch tiago_2dnav_gazebo tiago_navigation.launch public_sim:=true map:=$HOME/se4es_project/src/tutorial_se4es_XHRI/tiago_maps/configurations/tutorial_map world:=SE4ES_tutorial
