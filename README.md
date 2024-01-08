@@ -62,8 +62,13 @@ You should have launched both Gazebo and Rviz. You can set the navigation destin
 
 
 ## Helpful reference
+### ROS tutorials
+https://wiki.ros.org/ROS/Tutorials
 
-TODO
+### Tiago tutorials
+https://wiki.ros.org/Robots/TIAGo/Tutorials
+
+
 
 <!--
 
