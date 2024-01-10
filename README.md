@@ -71,6 +71,8 @@ export LIBGL_ALWAYS_SOFTWARE=1
 ### ROS tutorials
 https://wiki.ros.org/ROS/Tutorials
 
+Please also check the "ROS Tutorials" folder for helpful materials.
+
 ### Tiago tutorials
 https://wiki.ros.org/Robots/TIAGo/Tutorials
 
