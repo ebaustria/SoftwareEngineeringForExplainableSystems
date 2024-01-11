@@ -1,18 +1,20 @@
 #include <ros/ros.h>
 #include <geometry_msgs/PoseStamped.h>
-#include <nav_msgs/Path.h>
 
 int main(int argc, char **argv)
 {
 	ros::init(argc, argv, "tutorial_nav_publisher");
 	ros::NodeHandle nh;
 
-	ros::Publisher pub_nav = nh.advertise<nav_msgs::Path>("/move_base/GlobalPlanner/plan", 1000);
-	ros::Rate loop_rate(2);
+	ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>(
+			"/move_base_simple/goal", 1000);
+	ros::Rate loop_rate(5);
 
-	nav_msgs::Path tutorial_path;
-	geometry_msgs::PoseStamped human_A, human_B, Table_1, Table_2;
+	// geometry_msgs::PoseStamped human_A, human_B, Table_1, Table_2;
+	geometry_msgs::PoseStamped human_A;
 
+	ros::Time startTime = ros::Time::now();
+	human_A.header.stamp = startTime;
 	human_A.header.frame_id = "map";
 
 	human_A.pose.position.x = -2.0;
@@ -24,16 +26,16 @@ int main(int argc, char **argv)
 	human_A.pose.orientation.z = 0.921;
 	human_A.pose.orientation.w = 0.390;
 
-	tutorial_path.header.frame_id = "map";
-	tutorial_path.poses.push_back(human_A);
+	int num = 0;
 
-
-	while (ros::ok()){
-		pub_nav.publish(tutorial_path);
+	while (ros::ok() && num < 10){
+		ROS_INFO("Moving to human_A...");
+		pub_nav.publish(human_A);
 		ros::spinOnce();
+		ros::Duration(0.5).sleep();
 		loop_rate.sleep();
+		num++;
 	}
-
 	
 	return 0;
 }
