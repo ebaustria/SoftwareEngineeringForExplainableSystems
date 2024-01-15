@@ -1,0 +1,54 @@
+#include <ros/ros.h>
+#include <geometry_msgs/PoseStamped.h>
+
+int main(int argc, char **argv)
+{
+	ros::init(argc, argv, "tutorial_nav_publisher");
+	ros::NodeHandle nh;
+
+	ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>(
+			"/move_base_simple/goal", 1000);
+	ros::Rate loop_rate(5);
+
+	// geometry_msgs::PoseStamped human_A, human_B, Table_1, Table_2;
+	geometry_msgs::PoseStamped human_A;
+
+	ros::Time startTime = ros::Time::now();
+	human_A.header.stamp = startTime;
+	human_A.header.frame_id = "map";
+
+	human_A.pose.position.x = -2.0;
+	human_A.pose.position.y = 2.91;
+	human_A.pose.position.z = 0.0;
+
+	human_A.pose.orientation.x = 0.0;
+	human_A.pose.orientation.y = 0.0;
+	human_A.pose.orientation.z = 0.921;
+	human_A.pose.orientation.w = 0.390;
+
+	int num = 0;
+
+	while (ros::ok() && num < 10){
+		ROS_INFO("Moving to human_A...");
+		pub_nav.publish(human_A);
+		ros::spinOnce();
+		ros::Duration(0.5).sleep();
+		loop_rate.sleep();
+		num++;
+	}
+	
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
