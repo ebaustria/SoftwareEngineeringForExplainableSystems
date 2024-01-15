@@ -13,8 +13,7 @@ int main(int argc, char **argv)
 	// geometry_msgs::PoseStamped human_A, human_B, Table_1, Table_2;
 	geometry_msgs::PoseStamped human_A;
 
-	ros::Time startTime = ros::Time::now();
-	human_A.header.stamp = startTime;
+	human_A.header.stamp = ros::Time::now();
 	human_A.header.frame_id = "map";
 
 	human_A.pose.position.x = -2.0;
