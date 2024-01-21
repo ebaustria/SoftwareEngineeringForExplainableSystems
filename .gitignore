@@ -2,8 +2,9 @@ build/
 devel/
 logs/
 .catkin_tools/
+.idea/
 *.rosinstall
 
 src/*
+!src/delivery_bot_explainer/
 !src/tutorial_se4es_XHRI/
-
