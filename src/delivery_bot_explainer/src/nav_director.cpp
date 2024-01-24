@@ -5,6 +5,7 @@ int main(int argc, char **argv) {
     ros::init(argc, argv, "nav_director");
     ros::NodeHandle nh;
 
+    //ros::ServiceClient init_client = nh.serviceClient()
     ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>(
             "/move_base_simple/goal", 1000);
     ros::Rate loop_rate(5);
@@ -27,7 +28,7 @@ int main(int argc, char **argv) {
     int num = 0;
 
     while (ros::ok()) {
-        ROS_WARN("Moving to human_A...");
+        ROS_WARN("Requesting movement from delivery bot...");
         pub_nav.publish(human_A);
         ros::spinOnce();
         ros::Duration(0.5).sleep();
