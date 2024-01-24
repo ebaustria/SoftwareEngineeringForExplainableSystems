@@ -74,6 +74,6 @@
   </group>
   <node name="image_proc" pkg="image_proc" type="image_proc" ns="xtion/rgb"/>
 
-  <node name="nav_director" pkg="delivery_bot_explainer" type="nav_director"/>
   <node name="delivery_bot" pkg="delivery_bot_explainer" type="delivery_bot"/>
+  <node name="nav_director" pkg="delivery_bot_explainer" type="nav_director"/>
 </launch>

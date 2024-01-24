@@ -1,8 +1,9 @@
 #include <ros/ros.h>
-#include <delivery_bot_explainer/InitService.h>
+#include <delivery_bot_explainer_msgs/InitService.h>
 
-bool begin_movement(delivery_bot_explainer::InitService::Request  &req, delivery_bot_explainer::InitService::Response &res) {
-    ROS_INFO("Moving to human_A...");
+bool begin_movement(delivery_bot_explainer_msgs::InitService::Request  &req, delivery_bot_explainer_msgs::InitService::Response &res) {
+    ROS_WARN("[DELIVERY_BOT] Moving to human_A...");
+    res.ack = true;
     return true;
 }
 
@@ -11,7 +12,7 @@ int main(int argc, char **argv) {
     ros::NodeHandle n;
 
     ros::ServiceServer service = n.advertiseService("init", begin_movement);
-    ROS_WARN("Ready to deliver objects.");
+    ROS_WARN("[DELIVERY_BOT] Ready to deliver objects.");
     ros::spin();
     return 0;
 }

@@ -13,7 +13,7 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
   std_msgs
-  message_generation
+  delivery_bot_explainer_msgs
 )
 
 ## System dependencies are found with CMake's conventions
@@ -57,10 +57,11 @@ find_package(catkin REQUIRED COMPONENTS
 # )
 
 ## Generate services in the 'srv' folder
-add_service_files(
-  FILES
-  InitService.srv
-)
+# add_service_files(
+#   FILES
+#   Service1.srv
+#   Service2.srv
+# )
 
 ## Generate actions in the 'action' folder
 # add_action_files(
@@ -70,12 +71,10 @@ add_service_files(
 # )
 
 ## Generate added messages and services with any dependencies listed here
-generate_messages(
-  DEPENDENCIES
-  geometry_msgs
-  nav_msgs
-  std_msgs
-)
+# generate_messages(
+#   DEPENDENCIES
+#   geometry_msgs#   nav_msgs#   std_msgs
+# )
 
 ################################################
 ## Declare ROS dynamic reconfigure parameters ##
@@ -107,9 +106,9 @@ generate_messages(
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
- INCLUDE_DIRS include
+#  INCLUDE_DIRS include
 #  LIBRARIES delivery_bot_explainer
- CATKIN_DEPENDS geometry_msgs nav_msgs roscpp rospy std_msgs message_runtime
+ CATKIN_DEPENDS delivery_bot_explainer_msgs
 #  DEPENDS system_lib
 )
 
@@ -121,6 +120,7 @@ catkin_package(
 ## Your package locations should be listed before other locations
 include_directories(
 # include
+  # ../../devel/include
   ${catkin_INCLUDE_DIRS}
 )
 
@@ -137,8 +137,8 @@ include_directories(
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
-add_executable(nav_director src/nav_director.cpp)
 add_executable(delivery_bot src/delivery_bot.cpp)
+add_executable(nav_director src/nav_director.cpp)
 
 ## Rename C++ executable without prefix
 ## The above recommended prefix causes long target names, the following renames the
@@ -148,14 +148,14 @@ add_executable(delivery_bot src/delivery_bot.cpp)
 
 ## Add cmake target dependencies of the executable
 ## same as for the library above
+add_dependencies(delivery_bot ${delivery_bot_explainer_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 add_dependencies(nav_director ${delivery_bot_explainer_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(delivery_bot ${delivery_bot_explainer_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS} delivery_bot_explainer_generate_messages_cpp)
 
 ## Specify libraries to link a library or executable target against
-target_link_libraries(nav_director
+target_link_libraries(delivery_bot
   ${catkin_LIBRARIES}
 )
-target_link_libraries(delivery_bot
+target_link_libraries(nav_director
   ${catkin_LIBRARIES}
 )
 
