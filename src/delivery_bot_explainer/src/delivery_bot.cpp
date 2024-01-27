@@ -2,19 +2,36 @@
 #include <delivery_bot_explainer_msgs/InitService.h>
 
 
+void move_to_goal(const ros::Publisher &pub_nav, const geometry_msgs::PoseStamped &goal) {
+    ros::Rate loop_rate(5);
+    int num = 0;
+
+    while (ros::ok() && num < 10) {
+        ROS_INFO("[DELIVERY_BOT] Moving to human A...");
+        pub_nav.publish(goal);
+        ros::spinOnce();
+        ros::Duration(0.5).sleep();
+        loop_rate.sleep();
+        num++;
+    }
+}
+
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
     ros::NodeHandle nh;
     ros::ServiceClient init_client = nh.serviceClient<delivery_bot_explainer_msgs::InitService>("init");
+    ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
+    ros::Rate loop_rate(5);
 
-    ROS_WARN("[DELIVERY_BOT] Ready to deliver objects");
-    delivery_bot_explainer_msgs::InitService request;
+    ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
+    delivery_bot_explainer_msgs::InitService service;
 
     init_client.waitForExistence();
 
-    ROS_WARN("[DELIVERY_BOT] Requesting goal from nav_director...");
-    if (init_client.call(request)) {
-        ROS_WARN("[DELIVERY_BOT] Goal received");
+    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
+    if (init_client.call(service)) {
+        ROS_INFO("[DELIVERY_BOT] Goal received");
+        move_to_goal(pub_nav, service.response.goal);
     } else {
         ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
         return 1;
