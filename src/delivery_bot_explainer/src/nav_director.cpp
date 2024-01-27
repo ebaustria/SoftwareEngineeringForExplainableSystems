@@ -1,6 +1,6 @@
 #include <ros/ros.h>
-#include <geometry_msgs/PoseStamped.h>
 #include <delivery_bot_explainer_msgs/InitService.h>
+#include <delivery_bot_explainer_msgs/RequestOrder.h>
 
 
 bool send_goal(delivery_bot_explainer_msgs::InitService::Request  &req, delivery_bot_explainer_msgs::InitService::Response &res) {
@@ -20,11 +20,23 @@ bool send_goal(delivery_bot_explainer_msgs::InitService::Request  &req, delivery
     return true;
 }
 
+bool send_order(delivery_bot_explainer_msgs::RequestOrder::Request  &req,
+                delivery_bot_explainer_msgs::RequestOrder::Response &res) {
+    ROS_INFO("[NAV_DIRECTOR] Sending goal to delivery_bot...");
+
+    res.item = "cola";
+    res.category = "beverage";
+    return true;
+}
+
 int main(int argc, char **argv) {
     ros::init(argc, argv, "nav_director");
     ros::NodeHandle nh;
-    ros::ServiceServer server = nh.advertiseService("init", send_goal);
+    ros::ServiceServer init_server = nh.advertiseService("init", send_goal);
     ROS_INFO("[NAV_DIRECTOR] Ready to send goals to delivery_bot");
+
+    ros::ServiceServer order_server = nh.advertiseService("request_order", send_order);
+    ROS_INFO("[NAV_DIRECTOR] Ready to give delivery bot orders");
 
     ros::spin();
     return 0;
