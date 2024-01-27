@@ -1,18 +1,25 @@
 #include <ros/ros.h>
 #include <delivery_bot_explainer_msgs/InitService.h>
 
-bool begin_movement(delivery_bot_explainer_msgs::InitService::Request  &req, delivery_bot_explainer_msgs::InitService::Response &res) {
-    ROS_WARN("[DELIVERY_BOT] Moving to human_A...");
-    res.ack = true;
-    return true;
-}
 
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
-    ros::NodeHandle n;
+    ros::NodeHandle nh;
+    ros::ServiceClient init_client = nh.serviceClient<delivery_bot_explainer_msgs::InitService>("init");
 
-    ros::ServiceServer service = n.advertiseService("init", begin_movement);
-    ROS_WARN("[DELIVERY_BOT] Ready to deliver objects.");
+    ROS_WARN("[DELIVERY_BOT] Ready to deliver objects");
+    delivery_bot_explainer_msgs::InitService request;
+
+    init_client.waitForExistence();
+
+    ROS_WARN("[DELIVERY_BOT] Requesting goal from nav_director...");
+    if (init_client.call(request)) {
+        ROS_WARN("[DELIVERY_BOT] Goal received");
+    } else {
+        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
+        return 1;
+    }
+
     ros::spin();
     return 0;
 }
