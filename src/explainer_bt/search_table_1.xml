@@ -1,0 +1,15 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="SearchTable1">
+        <Sequence>
+            <GoToTable />
+            <ScanContents />
+            <Fallback>
+                <SubTree ID="RetrieveObjectATable1" />
+                <SubTree ID="RetrieveObjectBTable1" />
+                <CheckUnsearchedTables />
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+
+</root>

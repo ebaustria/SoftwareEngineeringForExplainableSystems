@@ -9,4 +9,5 @@ logs/
 src/*
 !src/delivery_bot_explainer/
 !src/delivery_bot_explainer_msgs/
+!explainer_bt/
 !src/tutorial_se4es_XHRI/

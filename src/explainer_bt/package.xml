@@ -1,0 +1,19 @@
+<package format="3">
+    <name>explainer_bt</name>
+    <version>0.1.0</version>
+    <description>Dummy project to check compiling</description>
+
+    <maintainer email="eric.bush@mailbox.tu-dresden.de">Eric Bush</maintainer>
+    <license>MIT</license>
+    <author>Eric Bush</author>
+
+    <buildtool_depend>catkin</buildtool_depend>
+
+    <depend>rclcpp</depend>
+    <depend>behaviortree_cpp</depend>
+
+    <export>
+        <build_type>catkin</build_type>
+    </export>
+
+</package>
