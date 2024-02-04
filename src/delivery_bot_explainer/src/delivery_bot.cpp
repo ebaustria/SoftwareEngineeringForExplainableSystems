@@ -7,19 +7,6 @@
 #include <delivery_bot_explainer_msgs/Order.h>
 
 
-void move_to_goal(const ros::Publisher &pub_nav, const geometry_msgs::PoseStamped &goal) {
-    ros::Rate loop_rate(5);
-    int num = 0;
-
-    while (ros::ok() && num < 10) {
-        ROS_INFO("[DELIVERY_BOT] Moving to goal...");
-        pub_nav.publish(goal);
-        ros::spinOnce();
-        loop_rate.sleep();
-        num++;
-    }
-}
-
 geometry_msgs::PoseStamped  make_goal() {
     geometry_msgs::PoseStamped goal;
     goal.header.stamp = ros::Time::now();
@@ -87,7 +74,7 @@ int main(int argc, char **argv) {
     if (init_client.call(init_service)) {
         ROS_INFO("[DELIVERY_BOT] Goal received. Moving to person A...");
         goal_queue.push(init_service.response.goal);
-        move_to_goal(pub_nav, goal_queue.front());
+        pub_nav.publish(goal_queue.front());
     } else {
         ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
         return 1;
@@ -112,7 +99,7 @@ int main(int argc, char **argv) {
             geometry_msgs::PoseStamped new_goal = make_goal();
             goal_queue.push(new_goal);
             goal_queue.pop();
-            move_to_goal(pub_nav, goal_queue.front());
+            pub_nav.publish(goal_queue.front());
             at_goal = false;
         }
     });
