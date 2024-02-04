@@ -9,22 +9,29 @@ include_directories(
     include
 )
 
-add_library(world_state
-  src/world_state.cpp
-)
-
-add_executable(explainer_bt main.cpp)
-
 if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
-
     find_package(catkin REQUIRED COMPONENTS behaviortree_cpp)
-    catkin_package(CATKIN_DEPENDS behaviortree_cpp)
+    catkin_package(
+        INCLUDE_DIRS include
+        LIBRARIES world_state go_to_table
+        CATKIN_DEPENDS behaviortree_cpp
+    )
+
+    add_library(world_state
+        src/world_state.cpp
+    )
+    target_link_libraries(world_state
+        ${catkin_LIBRARIES}
+    )
+
+    add_library(go_to_table
+        src/go_to_table.cpp
+    )
+    target_link_libraries(go_to_table
+        ${catkin_LIBRARIES}
+    )
+
+    add_executable(explainer_bt main.cpp)
     target_include_directories(explainer_bt PRIVATE ${catkin_INCLUDE_DIRS})
-    target_link_libraries(explainer_bt ${catkin_LIBRARIES} world_state)
-
-else()
-
-    find_package(behaviortree_cpp REQUIRED)
-    target_link_libraries(explainer_bt BT::behaviortree_cpp world_state)
-
+    target_link_libraries(explainer_bt ${catkin_LIBRARIES} world_state go_to_table)
 endif()

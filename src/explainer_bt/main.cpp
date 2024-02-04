@@ -1,11 +1,8 @@
 #include "behaviortree_cpp/bt_factory.h"
 #include "world_state.h"
+#include "go_to_table.h"
 
 using namespace BT;
-
-NodeStatus go_to_table(const WorldState& state) {
-    return NodeStatus::SUCCESS;
-}
 
 NodeStatus scan_contents(const WorldState& state) {
     return NodeStatus::SUCCESS;
@@ -38,7 +35,7 @@ NodeStatus check_unsearched_tables(const WorldState& state) {
 int main() {
     BehaviorTreeFactory factory;
     WorldState world_state;
-    factory.registerSimpleAction("GoToTable", std::bind(go_to_table, world_state));
+    factory.registerNodeType<GoToTable>("GoToTable");
     factory.registerSimpleAction("ScanContents", std::bind(scan_contents, world_state));
     factory.registerSimpleAction("PickUpObject", std::bind(pick_up_object, world_state));
     factory.registerSimpleAction("PickUpSubstitute", std::bind(pick_up_substitute, world_state));

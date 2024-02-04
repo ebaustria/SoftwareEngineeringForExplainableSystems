@@ -2,11 +2,12 @@
 
     <BehaviorTree ID="MainTree">
         <Sequence name="root">
-            <SubTree ID="SearchTable1" />
+            <GoToTable goal="1;2;3"/>
+            <!--<SubTree ID="SearchTable1" />
             <Fallback>
                 <CheckObjectFound />
                 <SubTree ID="SearchTable2" />
-            </Fallback>
+            </Fallback>-->
 
             <!--<Fallback>
                 <SubTree ID="DeliverObjectX" />
