@@ -1,23 +1,33 @@
 #include <ros/ros.h>
-#include <delivery_bot_explainer_msgs/InitService.h>
+#include <delivery_bot_explainer_msgs/GoalService.h>
 #include <delivery_bot_explainer_msgs/Order.h>
 #include <tf/transform_listener.h>
 
 
-bool send_goal(delivery_bot_explainer_msgs::InitService::Request  &req, delivery_bot_explainer_msgs::InitService::Response &res) {
-    ROS_INFO("[NAV_DIRECTOR] Sending goal to delivery_bot...");
-
+bool send_goal(delivery_bot_explainer_msgs::GoalService::Request  &req, delivery_bot_explainer_msgs::GoalService::Response &res) {
+    ROS_INFO("[NAV_DIRECTOR] Sending goal %s to delivery_bot...", req.person.data());
     res.goal.header.stamp = ros::Time::now();
     res.goal.header.frame_id = "map";
 
-    res.goal.pose.position.x = -2.0;
-    res.goal.pose.position.y = 2.91;
-    res.goal.pose.position.z = 0.0;
+    if (req.person == "person_a") {
+        res.goal.pose.position.x = -2.0;
+        res.goal.pose.position.y = 2.91;
+        res.goal.pose.position.z = 0.0;
 
-    res.goal.pose.orientation.x = 0.0;
-    res.goal.pose.orientation.y = 0.0;
-    res.goal.pose.orientation.z = 0.921;
-    res.goal.pose.orientation.w = 0.390;
+        res.goal.pose.orientation.x = 0.0;
+        res.goal.pose.orientation.y = 0.0;
+        res.goal.pose.orientation.z = 0.921;
+        res.goal.pose.orientation.w = 0.390;
+    } else {
+        res.goal.pose.position.x = -1.91;
+        res.goal.pose.position.y = -0.53;
+        res.goal.pose.position.z = 0.0;
+
+        res.goal.pose.orientation.x = 0.0;
+        res.goal.pose.orientation.y = 0.0;
+        res.goal.pose.orientation.z = -0.62;
+        res.goal.pose.orientation.w = 0.78;
+    }
     return true;
 }
 

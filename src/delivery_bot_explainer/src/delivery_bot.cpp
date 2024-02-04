@@ -3,25 +3,35 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <world_state.h>
 #include <go_to_table.h>
-#include <delivery_bot_explainer_msgs/InitService.h>
+#include <delivery_bot_explainer_msgs/GoalService.h>
 #include <delivery_bot_explainer_msgs/Order.h>
 
 
-geometry_msgs::PoseStamped  make_goal() {
-    geometry_msgs::PoseStamped goal;
-    goal.header.stamp = ros::Time::now();
-    goal.header.frame_id = "map";
+void move_to_goal(ros::Publisher& pub, std::queue<geometry_msgs::PoseStamped>& goal_queue) {
+    int num = 0;
+    ros::Rate loop_rate(5);
 
-    goal.pose.position.x = -1.91;
-    goal.pose.position.y = -0.53;
-    goal.pose.position.z = 0.0;
+    while (ros::ok() && num < 10){
+        pub.publish(goal_queue.front());
+        ros::spinOnce();
+        ros::Duration(0.5).sleep();
+        loop_rate.sleep();
+        num++;
+    }
+}
 
-    goal.pose.orientation.x = 0.0;
-    goal.pose.orientation.y = 0.0;
-    goal.pose.orientation.z = -0.62;
-    goal.pose.orientation.w = 0.78;
-
-    return goal;
+void call_goal_service(ros::ServiceClient& client,
+                       delivery_bot_explainer_msgs::GoalService& service,
+                       ros::Publisher& pub,
+                       std::queue<geometry_msgs::PoseStamped>& goal_queue) {
+    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
+    if (client.call(service)) {
+        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to %s...", service.request.person.data());
+        goal_queue.push(service.response.goal);
+        move_to_goal(pub, goal_queue);
+    } else {
+        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
+    }
 }
 
 /*
@@ -62,23 +72,15 @@ int main(int argc, char **argv) {
     std::queue<geometry_msgs::PoseStamped> goal_queue;
     bool at_goal = false;
 
-    ros::ServiceClient init_client = nh.serviceClient<delivery_bot_explainer_msgs::InitService>("init");
+    ros::ServiceClient goal_client = nh.serviceClient<delivery_bot_explainer_msgs::GoalService>("init");
     ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
 
     ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
-    delivery_bot_explainer_msgs::InitService init_service;
+    delivery_bot_explainer_msgs::GoalService goal_service;
+    goal_service.request.person = "person_a";
 
-    init_client.waitForExistence();
-
-    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
-    if (init_client.call(init_service)) {
-        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to person A...");
-        goal_queue.push(init_service.response.goal);
-        pub_nav.publish(goal_queue.front());
-    } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
-        return 1;
-    }
+    goal_client.waitForExistence();
+    call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
 
     ros::Subscriber pos_sub = nh.subscribe<geometry_msgs::PoseStamped>("robot_position", 1000,
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
@@ -91,15 +93,13 @@ int main(int argc, char **argv) {
                 at_goal = check_goal_reached(robot_position, goal_queue.front());
             }
     });
-    ros::Rate loop_rate(5);
 
     ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
             const ros::TimerEvent &event){
         if (at_goal) {
-            geometry_msgs::PoseStamped new_goal = make_goal();
-            goal_queue.push(new_goal);
             goal_queue.pop();
-            pub_nav.publish(goal_queue.front());
+            goal_service.request.person = "person_b";
+            call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
             at_goal = false;
         }
     });
