@@ -52,10 +52,13 @@
 
   <depend>roscpp</depend>
   <depend>rospy</depend>
+  <depend>tf</depend>
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>nav_msgs</depend>
   <depend>delivery_bot_explainer_msgs</depend>
+  <depend>behaviortree_cpp</depend>
+  <depend>explainer_bt</depend>
 
   <build_depend>message_generation</build_depend>
 
