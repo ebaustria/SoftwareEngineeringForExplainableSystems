@@ -4,7 +4,7 @@
 #include <world_state.h>
 #include <go_to_table.h>
 #include <delivery_bot_explainer_msgs/GoalService.h>
-#include <delivery_bot_explainer_msgs/Order.h>
+#include <delivery_bot_explainer_msgs/OrderService.h>
 
 
 void move_to_goal(ros::Publisher& pub, std::queue<geometry_msgs::PoseStamped>& goal_queue) {
@@ -25,12 +25,13 @@ void call_goal_service(ros::ServiceClient& client,
                        ros::Publisher& pub,
                        std::queue<geometry_msgs::PoseStamped>& goal_queue) {
     ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
+    // TODO Make this a try/catch or something
     if (client.call(service)) {
         ROS_INFO("[DELIVERY_BOT] Goal received. Moving to %s...", service.request.person.data());
         goal_queue.push(service.response.goal);
         move_to_goal(pub, goal_queue);
     } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
+        ROS_ERROR("[DELIVERY_BOT] Failed to call goal service");
     }
 }
 
@@ -58,6 +59,10 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
 
 bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const>& current_pos,
                         const geometry_msgs::PoseStamped& goal) {
+    if (!current_pos) {
+        return false;
+    }
+
     bool x_reached = check_dim_proximity(current_pos->pose.position.x, goal.pose.position.x);
     bool y_reached = check_dim_proximity(current_pos->pose.position.y, goal.pose.position.y);
     bool z_reached = check_dim_proximity(current_pos->pose.position.z, goal.pose.position.z);
@@ -73,33 +78,47 @@ int main(int argc, char **argv) {
     bool at_goal = false;
 
     ros::ServiceClient goal_client = nh.serviceClient<delivery_bot_explainer_msgs::GoalService>("init");
+    ros::ServiceClient order_client = nh.serviceClient<delivery_bot_explainer_msgs::OrderService>("order_service");
     ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
 
     ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
     delivery_bot_explainer_msgs::GoalService goal_service;
+    delivery_bot_explainer_msgs::OrderService order_service;
     goal_service.request.person = "person_a";
+    order_service.request.person = "person_a";
 
     goal_client.waitForExistence();
+    order_client.waitForExistence();
     call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
 
     ros::Subscriber pos_sub = nh.subscribe<geometry_msgs::PoseStamped>("robot_position", 1000,
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
             robot_position = msg;
     });
-    ros::Subscriber order_sub = nh.subscribe<delivery_bot_explainer_msgs::Order>("receive_order", 1000,
-            [&](const delivery_bot_explainer_msgs::Order::ConstPtr& msg) {
-                ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for person A...", msg->item.data());
-            if (!goal_queue.empty() && !at_goal) {
-                at_goal = check_goal_reached(robot_position, goal_queue.front());
-            }
-    });
 
     ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
             const ros::TimerEvent &event){
+        if (!goal_queue.empty() && !at_goal) {
+            at_goal = check_goal_reached(robot_position, goal_queue.front());
+            return;
+        }
         if (at_goal) {
             goal_queue.pop();
-            goal_service.request.person = "person_b";
-            call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
+
+            ROS_INFO("[DELIVERY_BOT] Requesting order from nav_director...");
+            if (order_client.call(order_service)) {
+                ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for %s...", order_service.response.item.data(), order_service.request.person.data());
+            } else {
+                ROS_ERROR("[DELIVERY_BOT] Failed to call order service");
+            }
+
+            if (goal_service.request.person == "person_a") {
+                goal_service.request.person = "person_b";
+                order_service.request.person = "person_b";
+                call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
+            } else {
+                // Do something
+            }
             at_goal = false;
         }
     });

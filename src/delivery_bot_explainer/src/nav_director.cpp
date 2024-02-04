@@ -1,6 +1,6 @@
 #include <ros/ros.h>
 #include <delivery_bot_explainer_msgs/GoalService.h>
-#include <delivery_bot_explainer_msgs/Order.h>
+#include <delivery_bot_explainer_msgs/OrderService.h>
 #include <tf/transform_listener.h>
 
 
@@ -31,18 +31,25 @@ bool send_goal(delivery_bot_explainer_msgs::GoalService::Request  &req, delivery
     return true;
 }
 
+bool send_order(delivery_bot_explainer_msgs::OrderService::Request  &req, delivery_bot_explainer_msgs::OrderService::Response &res) {
+    if (req.person == "person_a") {
+        res.item = "cola";
+        res.category = "beverage";
+    } else {
+        res.item = "pringles";
+        res.category = "snack";
+    }
+    return true;
+}
+
 int main(int argc, char **argv) {
     ros::init(argc, argv, "nav_director");
     ros::NodeHandle nh;
     tf::TransformListener listener;
     ros::Publisher pos_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
-    ros::Publisher order_pub = nh.advertise<delivery_bot_explainer_msgs::Order>("receive_order", 1000);
     ros::ServiceServer init_server = nh.advertiseService("init", send_goal);
+    ros::ServiceServer order_server = nh.advertiseService("order_service", send_order);
     ROS_INFO("[NAV_DIRECTOR] Ready to send goals to delivery_bot");
-
-    delivery_bot_explainer_msgs::Order order;
-    order.item = "cola";
-    order.category = "beverage";
 
     ros::Rate rate(2.0);
     while (ros::ok()) {
@@ -71,7 +78,6 @@ int main(int argc, char **argv) {
 
         ROS_INFO("[NAV_DIRECTOR] Sending position to delivery_bot...");
         pos_pub.publish(position);
-        order_pub.publish(order);
 
         ros::spinOnce();
         rate.sleep();
