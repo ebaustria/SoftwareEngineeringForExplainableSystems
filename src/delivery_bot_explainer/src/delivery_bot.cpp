@@ -1,9 +1,10 @@
+#include <queue>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <world_state.h>
 #include <go_to_table.h>
 #include <delivery_bot_explainer_msgs/InitService.h>
-#include <delivery_bot_explainer_msgs/RequestOrder.h>
+#include <delivery_bot_explainer_msgs/Order.h>
 
 
 void move_to_goal(const ros::Publisher &pub_nav, const geometry_msgs::PoseStamped &goal) {
@@ -14,7 +15,6 @@ void move_to_goal(const ros::Publisher &pub_nav, const geometry_msgs::PoseStampe
         ROS_INFO("[DELIVERY_BOT] Moving to goal...");
         pub_nav.publish(goal);
         ros::spinOnce();
-        ros::Duration(1.25).sleep();
         loop_rate.sleep();
         num++;
     }
@@ -55,21 +55,67 @@ BT::Tree make_tree(BT::BehaviorTreeFactory& factory) {
 }
  */
 
+inline bool check_dim_proximity(double pos_dim, double goal_dim) {
+    return abs(pos_dim - goal_dim) < 0.15;
+}
+
+bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const>& current_pos,
+                        const geometry_msgs::PoseStamped& goal) {
+    bool x_reached = check_dim_proximity(current_pos->pose.position.x, goal.pose.position.x);
+    bool y_reached = check_dim_proximity(current_pos->pose.position.y, goal.pose.position.y);
+    bool z_reached = check_dim_proximity(current_pos->pose.position.z, goal.pose.position.z);
+
+    return x_reached && y_reached && z_reached;
+}
 
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
     ros::NodeHandle nh;
+    boost::shared_ptr<geometry_msgs::PoseStamped const> robot_position;
+    std::queue<geometry_msgs::PoseStamped> goal_queue;
+    bool at_goal = false;
+
     ros::ServiceClient init_client = nh.serviceClient<delivery_bot_explainer_msgs::InitService>("init");
-    ros::ServiceClient order_client = nh.serviceClient<delivery_bot_explainer_msgs::RequestOrder>("request_order");
     ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
+
+    ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
+    delivery_bot_explainer_msgs::InitService init_service;
+
+    init_client.waitForExistence();
+
+    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
+    if (init_client.call(init_service)) {
+        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to person A...");
+        goal_queue.push(init_service.response.goal);
+        move_to_goal(pub_nav, goal_queue.front());
+    } else {
+        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
+        return 1;
+    }
+
     ros::Subscriber pos_sub = nh.subscribe<geometry_msgs::PoseStamped>("robot_position", 1000,
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
-            std::cout << "current x: " << std::to_string(msg->pose.position.x)
-                      << " current y: " << std::to_string(msg->pose.position.y)
-                      << " current z: " << std::to_string(msg->pose.position.z)
-                      << std::endl;
+            robot_position = msg;
+    });
+    ros::Subscriber order_sub = nh.subscribe<delivery_bot_explainer_msgs::Order>("receive_order", 1000,
+            [&](const delivery_bot_explainer_msgs::Order::ConstPtr& msg) {
+                ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for person A...", msg->item.data());
+            if (!goal_queue.empty() && !at_goal) {
+                at_goal = check_goal_reached(robot_position, goal_queue.front());
+            }
     });
     ros::Rate loop_rate(5);
+
+    ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
+            const ros::TimerEvent &event){
+        if (at_goal) {
+            geometry_msgs::PoseStamped new_goal = make_goal();
+            goal_queue.push(new_goal);
+            goal_queue.pop();
+            move_to_goal(pub_nav, goal_queue.front());
+            at_goal = false;
+        }
+    });
 
     // BT::BehaviorTreeFactory factory;
     // WorldState world_state;
@@ -77,31 +123,6 @@ int main(int argc, char **argv) {
 
     // BT::Tree main_tree = make_tree(factory);
 
-    ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
-    delivery_bot_explainer_msgs::InitService init_service;
-    delivery_bot_explainer_msgs::RequestOrder order_service;
-
-    init_client.waitForExistence();
-
-    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
-    if (init_client.call(init_service)) {
-        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to person A...");
-        move_to_goal(pub_nav, init_service.response.goal);
-    } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
-        return 1;
-    }
-
-    ROS_INFO("[DELIVERY_BOT] Requesting order from person A...");
-    if (order_client.call(order_service)) {
-        ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for person A...",
-                 order_service.response.item.data());
-        geometry_msgs::PoseStamped goal = make_goal();
-        move_to_goal(pub_nav, goal);
-    } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service request_order");
-        return 1;
-    }
 /*
     BT::NodeStatus status = main_tree.tickOnce();
     std::cout << "--- status: " << toStr(status) << "\n\n";

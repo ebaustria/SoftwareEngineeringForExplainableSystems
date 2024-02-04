@@ -1,3 +1,2 @@
----
 string item
 string category
