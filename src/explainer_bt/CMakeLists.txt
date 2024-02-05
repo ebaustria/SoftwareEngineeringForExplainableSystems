@@ -13,7 +13,7 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
     find_package(catkin REQUIRED COMPONENTS behaviortree_cpp)
     catkin_package(
         INCLUDE_DIRS include
-        LIBRARIES world_state go_to_table
+        LIBRARIES world_state go_to_table tree_loader
         CATKIN_DEPENDS behaviortree_cpp
     )
 
@@ -28,6 +28,13 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
         src/go_to_table.cpp
     )
     target_link_libraries(go_to_table
+        ${catkin_LIBRARIES}
+    )
+
+    add_library(tree_loader
+        src/tree_loader.cpp
+    )
+    target_link_libraries(tree_loader
         ${catkin_LIBRARIES}
     )
 

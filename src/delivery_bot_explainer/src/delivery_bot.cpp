@@ -3,6 +3,7 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <world_state.h>
 #include <go_to_table.h>
+#include <tree_loader.h>
 #include <delivery_bot_explainer_msgs/GoalService.h>
 #include <delivery_bot_explainer_msgs/OrderService.h>
 
@@ -34,24 +35,6 @@ void call_goal_service(ros::ServiceClient& client,
         ROS_ERROR("[DELIVERY_BOT] Failed to call goal service");
     }
 }
-
-/*
-BT::Tree make_tree(BT::BehaviorTreeFactory& factory) {
-    std::string search_directory = "../../explainer_bt";
-
-    using std::filesystem::directory_iterator;
-
-    for (auto const& entry : directory_iterator(search_directory)) {
-        if (entry.path().extension() == ".xml") {
-            factory.registerBehaviorTreeFromFile(entry.path().string());
-        }
-    }
-
-    auto tree = factory.createTreeFromFile(search_directory + "/behavior_tree.xml");
-
-    return tree;
-}
- */
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return abs(pos_dim - goal_dim) < 0.15;
@@ -123,11 +106,11 @@ int main(int argc, char **argv) {
         }
     });
 
-    // BT::BehaviorTreeFactory factory;
-    // WorldState world_state;
-    // factory.registerNodeType<GoToTable>("GoToTable");
+    BT::BehaviorTreeFactory factory;
+    WorldState world_state;
+    factory.registerNodeType<GoToTable>("GoToTable");
 
-    // BT::Tree main_tree = make_tree(factory);
+    BT::Tree main_tree = TreeLoader::create_tree(factory);
 
 /*
     BT::NodeStatus status = main_tree.tickOnce();
