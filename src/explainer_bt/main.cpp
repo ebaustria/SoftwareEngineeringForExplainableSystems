@@ -35,7 +35,7 @@ NodeStatus check_unsearched_tables(const WorldState& state) {
 int main() {
     BehaviorTreeFactory factory;
     WorldState world_state;
-    factory.registerNodeType<GoToTable>("GoToTable");
+    // factory.registerNodeType<GoToTable>("GoToTable");
     factory.registerSimpleAction("ScanContents", std::bind(scan_contents, world_state));
     factory.registerSimpleAction("PickUpObject", std::bind(pick_up_object, world_state));
     factory.registerSimpleAction("PickUpSubstitute", std::bind(pick_up_substitute, world_state));

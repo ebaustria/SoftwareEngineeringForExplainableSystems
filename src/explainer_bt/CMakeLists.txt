@@ -5,16 +5,19 @@ project(explainer_bt LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include_directories(
-    include
-)
-
 if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
-    find_package(catkin REQUIRED COMPONENTS behaviortree_cpp)
+    find_package(catkin REQUIRED COMPONENTS roscpp rospy behaviortree_cpp delivery_bot_explainer_msgs)
+
     catkin_package(
         INCLUDE_DIRS include
-        LIBRARIES world_state go_to_table tree_loader
-        CATKIN_DEPENDS behaviortree_cpp
+        LIBRARIES world_state go_to_table tree_loader ros_action_node
+        CATKIN_DEPENDS behaviortree_cpp delivery_bot_explainer_msgs
+    )
+
+    include_directories(
+        include
+        ../../devel/include
+        ${catkin_INCLUDE_DIRS}
     )
 
     add_library(world_state
@@ -24,17 +27,24 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
         ${catkin_LIBRARIES}
     )
 
-    add_library(go_to_table
-        src/go_to_table.cpp
-    )
-    target_link_libraries(go_to_table
-        ${catkin_LIBRARIES}
-    )
-
     add_library(tree_loader
         src/tree_loader.cpp
     )
     target_link_libraries(tree_loader
+        ${catkin_LIBRARIES}
+    )
+
+    #add_library(ros_action_node
+    #    src/ros_action_node.cpp
+    #)
+    #target_link_libraries(ros_action_node
+    #    ${catkin_LIBRARIES}
+    #)
+
+    add_library(go_to_table
+        src/go_to_table.cpp
+    )
+    target_link_libraries(go_to_table
         ${catkin_LIBRARIES}
     )
 
