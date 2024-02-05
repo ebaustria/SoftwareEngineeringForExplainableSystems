@@ -2,7 +2,8 @@
 
     <BehaviorTree ID="MainTree">
         <Sequence name="root">
-            <GoToTable goal="1.222;-1.707;0.0" orientation="0.0;0.0;-0.212;0.977"/>
+            <GoToTable server_name="go_to_table" goal="1.222;-1.707;0.0"
+                       orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
             <!--<SubTree ID="SearchTable1" />
             <Fallback>
                 <CheckObjectFound />

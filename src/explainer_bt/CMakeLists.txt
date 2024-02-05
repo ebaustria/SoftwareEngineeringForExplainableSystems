@@ -6,12 +6,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
-    find_package(catkin REQUIRED COMPONENTS roscpp rospy behaviortree_cpp delivery_bot_explainer_msgs)
+    find_package(catkin REQUIRED COMPONENTS roscpp rospy behaviortree_cpp actionlib actionlib_msgs delivery_bot_explainer_msgs)
 
     catkin_package(
         INCLUDE_DIRS include
         LIBRARIES world_state go_to_table tree_loader ros_action_node
-        CATKIN_DEPENDS behaviortree_cpp delivery_bot_explainer_msgs
+        CATKIN_DEPENDS behaviortree_cpp delivery_bot_explainer_msgs actionlib_msgs
     )
 
     include_directories(
@@ -48,7 +48,7 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
         ${catkin_LIBRARIES}
     )
 
-    add_executable(explainer_bt main.cpp)
+    add_executable(explainer_bt src/bt_node.cpp)
     target_include_directories(explainer_bt PRIVATE ${catkin_INCLUDE_DIRS})
-    target_link_libraries(explainer_bt ${catkin_LIBRARIES} world_state go_to_table)
+    target_link_libraries(explainer_bt ${catkin_LIBRARIES} world_state tree_loader go_to_table)
 endif()
