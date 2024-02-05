@@ -1,7 +1,7 @@
-#include "behaviortree_cpp/bt_factory.h"
-
 #ifndef DELIVERY_BOT_EXPLAINER_TREE_LOADER_H
 #define DELIVERY_BOT_EXPLAINER_TREE_LOADER_H
+
+#include "behaviortree_cpp/bt_factory.h"
 
 class TreeLoader {
 public:
