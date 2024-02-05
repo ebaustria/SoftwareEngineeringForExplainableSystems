@@ -14,6 +14,7 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
   std_msgs
+  actionlib_msgs
 )
 
 ## System dependencies are found with CMake's conventions
@@ -63,11 +64,10 @@ add_service_files(
 )
 
 ## Generate actions in the 'action' folder
-# add_action_files(
-#   FILES
-#   Action1.action
-#   Action2.action
-# )
+add_action_files(
+    DIRECTORY action
+    FILES GoToTable.action
+)
 
 ## Generate added messages and services with any dependencies listed here
 generate_messages(
@@ -75,6 +75,7 @@ generate_messages(
     geometry_msgs
     nav_msgs
     std_msgs
+    actionlib_msgs
 )
 
 ################################################
@@ -109,7 +110,7 @@ generate_messages(
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES delivery_bot_explainer_msgs
- CATKIN_DEPENDS geometry_msgs message_generation nav_msgs roscpp rospy std_msgs
+ CATKIN_DEPENDS geometry_msgs message_generation nav_msgs roscpp rospy std_msgs actionlib_msgs
 #  DEPENDS system_lib
 )
 
