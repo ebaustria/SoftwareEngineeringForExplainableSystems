@@ -53,6 +53,20 @@ bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const
     return x_reached && y_reached && z_reached;
 }
 
+/*
+void execute_tree(BT::Tree& tree) {
+    BT::NodeStatus status = tree.tickOnce();
+    std::cout << "--- status: " << toStr(status) << "\n\n";
+
+    while (status == BT::NodeStatus::RUNNING) {
+        tree.sleep(std::chrono::milliseconds(500));
+
+        status = tree.tickOnce();
+        std::cout << "--- status: " << toStr(status) << "\n\n";
+    }
+}
+ */
+
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
     ros::NodeHandle nh;
@@ -78,7 +92,13 @@ int main(int argc, char **argv) {
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
             robot_position = msg;
     });
+/*
+    BT::BehaviorTreeFactory factory;
+    WorldState world_state;
+    factory.registerNodeType<GoToTable>("GoToTable");
 
+    BT::Tree main_tree = TreeLoader::create_tree(factory);
+*/
     ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
             const ros::TimerEvent &event){
         if (!goal_queue.empty() && !at_goal) {
@@ -101,28 +121,12 @@ int main(int argc, char **argv) {
                 call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
             } else {
                 // Do something
+                // execute_tree(main_tree);
             }
             at_goal = false;
         }
     });
 
-    BT::BehaviorTreeFactory factory;
-    WorldState world_state;
-    factory.registerNodeType<GoToTable>("GoToTable");
-
-    BT::Tree main_tree = TreeLoader::create_tree(factory);
-
-/*
-    BT::NodeStatus status = main_tree.tickOnce();
-    std::cout << "--- status: " << toStr(status) << "\n\n";
-
-    while (status == BT::NodeStatus::RUNNING) {
-        main_tree.sleep(std::chrono::milliseconds(100));
-
-        status = main_tree.tickOnce();
-        std::cout << "--- status: " << toStr(status) << "\n\n";
-    }
-*/
     ros::spin();
     return 0;
 }

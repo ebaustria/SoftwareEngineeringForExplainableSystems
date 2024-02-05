@@ -1,10 +1,15 @@
-#include "behaviortree_cpp/bt_factory.h"
+#include <behaviortree_cpp/bt_factory.h>
+#include <ros/ros.h>
 
 #ifndef EXPLAINER_BT_GO_TO_TABLE_H
 #define EXPLAINER_BT_GO_TO_TABLE_H
 
 struct Pose2D {
-    double x, y, theta;
+    double x, y, z;
+};
+
+struct Orientation {
+    double x, y, z, w;
 };
 
 namespace chr = std::chrono;
@@ -16,7 +21,7 @@ public:
     {}
 
     static BT::PortsList providedPorts() {
-        return { BT::InputPort<Pose2D>("goal") };
+        return { BT::InputPort<Pose2D>("goal"), BT::InputPort<Orientation>("orientation") };
     }
 
     BT::NodeStatus onStart() override;

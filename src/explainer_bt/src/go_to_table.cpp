@@ -4,8 +4,8 @@ BT::NodeStatus GoToTable::onStart() {
     if (!getInput<Pose2D>("goal", goal)) {
         throw BT::RuntimeError("missing required input [goal]");
     }
-    printf("[ GoToTable: SEND REQUEST ]. goal: x=%f y=%f theta=%f\n",
-           goal.x, goal.y, goal.theta);
+    printf("[ GoToTable: SEND REQUEST ]. goal: x=%f y=%f z=%f\n",
+           goal.x, goal.y, goal.z);
 
     completion_time = chr::system_clock::now() + chr::milliseconds(10000);
 
