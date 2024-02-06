@@ -1,9 +1,6 @@
 #include <queue>
 #include <ros/ros.h>
-#include <behaviortree_cpp/bt_factory.h>
 #include <world_state.h>
-#include <go_to_table.h>
-#include <tree_loader.h>
 #include <delivery_bot_explainer_msgs/GoalService.h>
 #include <delivery_bot_explainer_msgs/OrderService.h>
 
@@ -12,7 +9,7 @@ void move_to_goal(ros::Publisher& pub, std::queue<geometry_msgs::PoseStamped>& g
     int num = 0;
     ros::Rate loop_rate(5);
 
-    while (ros::ok() && num < 10){
+    while (ros::ok() && num < 10) {
         pub.publish(goal_queue.front());
         ros::spinOnce();
         ros::Duration(0.5).sleep();
@@ -53,20 +50,6 @@ bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const
     return x_reached && y_reached && z_reached;
 }
 
-/*
-void execute_tree(BT::Tree& tree) {
-    BT::NodeStatus status = tree.tickOnce();
-    std::cout << "--- status: " << toStr(status) << "\n\n";
-
-    while (status == BT::NodeStatus::RUNNING) {
-        tree.sleep(std::chrono::milliseconds(500));
-
-        status = tree.tickOnce();
-        std::cout << "--- status: " << toStr(status) << "\n\n";
-    }
-}
- */
-
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
     ros::NodeHandle nh;
@@ -92,13 +75,7 @@ int main(int argc, char **argv) {
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
             robot_position = msg;
     });
-/*
-    BT::BehaviorTreeFactory factory;
-    WorldState world_state;
-    factory.registerNodeType<GoToTable>("GoToTable");
 
-    BT::Tree main_tree = TreeLoader::create_tree(factory);
-*/
     ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
             const ros::TimerEvent &event){
         if (!goal_queue.empty() && !at_goal) {
@@ -121,7 +98,8 @@ int main(int argc, char **argv) {
                 call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
             } else {
                 // Do something
-                // execute_tree(main_tree);
+                timer.stop();
+                // nh.shutdown();
             }
             at_goal = false;
         }

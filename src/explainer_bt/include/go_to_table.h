@@ -2,11 +2,12 @@
 #define EXPLAINER_BT_GO_TO_TABLE_H
 
 #include <ros_action_node.h>
+#include <string_view>
 #include <delivery_bot_explainer_msgs/GoToTableAction.h>
 
 using namespace BT;
 
-struct Pose2D {
+struct Position3D {
     double x, y, z;
 };
 
@@ -16,6 +17,39 @@ struct Orientation {
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;
+}
+
+namespace BT {
+    template <> inline Position3D convertFromString(StringView str) {
+        // We expect real numbers separated by semicolons
+        auto parts = splitString(str, ';');
+        if (parts.size() != 3) {
+            throw RuntimeError("invalid input)");
+        }
+        else {
+            Position3D output;
+            output.x     = convertFromString<double>(parts[0]);
+            output.y     = convertFromString<double>(parts[1]);
+            output.z     = convertFromString<double>(parts[2]);
+            return output;
+        }
+    }
+
+    template <> inline Orientation convertFromString(StringView str) {
+        // We expect real numbers separated by semicolons
+        auto parts = splitString(str, ';');
+        if (parts.size() != 4) {
+            throw RuntimeError("invalid input)");
+        }
+        else {
+            Orientation output;
+            output.x     = convertFromString<double>(parts[0]);
+            output.y     = convertFromString<double>(parts[1]);
+            output.z     = convertFromString<double>(parts[2]);
+            output.w     = convertFromString<double>(parts[3]);
+            return output;
+        }
+    }
 }
 
 class GoToTable: public RosActionNode<delivery_bot_explainer_msgs::GoToTableAction> {
@@ -33,16 +67,16 @@ public:
 
     static PortsList providedPorts() {
         return {
-                InputPort<Pose2D>("goal"),
+                InputPort<Position3D>("goal"),
                 InputPort<Orientation>("orientation"),
-                OutputPort<Pose2D>("end_location")};
+                OutputPort<Position3D>("end_location")};
     }
 
     bool sendGoal(GoalType& goal) override {
-        Pose2D goal_container;
+        Position3D goal_container;
         Orientation orientation_container;
 
-        if (!getInput<Pose2D>("goal", goal_container)) {
+        if (!getInput<Position3D>("goal", goal_container)) {
             return false;
         }
         if (!getInput<Orientation>("orientation", orientation_container)) {
@@ -70,7 +104,7 @@ public:
 
     NodeStatus onResult(const ResultType& res) override {
         ROS_INFO("GoToTableAction: result received");
-        Pose2D go_to_table_result;
+        Position3D go_to_table_result;
         go_to_table_result.x = res.end_position.pose.position.x;
         go_to_table_result.y = res.end_position.pose.position.y;
         go_to_table_result.z = res.end_position.pose.position.z;
@@ -78,7 +112,7 @@ public:
         bool reached = check_goal_reached(res.end_position);
 
         if (reached) {
-            setOutput<Pose2D>("end_location", go_to_table_result);
+            setOutput<Position3D>("end_location", go_to_table_result);
             return NodeStatus::SUCCESS;
         }
         ROS_ERROR("GoToTableAction replied something unexpected: %d, %d, %d", static_cast<int>(go_to_table_result.x),
@@ -99,7 +133,7 @@ public:
     }
 
 private:
-    Pose2D expected_result;
+    Position3D expected_result;
 };
 
 #endif //EXPLAINER_BT_GO_TO_TABLE_H

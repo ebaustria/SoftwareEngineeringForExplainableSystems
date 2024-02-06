@@ -51,7 +51,7 @@ int main(int argc, char **argv) {
     ros::ServiceServer order_server = nh.advertiseService("order_service", send_order);
     ROS_INFO("[NAV_DIRECTOR] Ready to send goals to delivery_bot");
 
-    ros::Rate rate(2.0);
+    ros::Rate rate(4.0);
     while (ros::ok()) {
         tf::StampedTransform transform;
         try {

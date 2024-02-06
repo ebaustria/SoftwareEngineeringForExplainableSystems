@@ -48,7 +48,11 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
         ${catkin_LIBRARIES}
     )
 
-    add_executable(explainer_bt src/bt_node.cpp)
-    target_include_directories(explainer_bt PRIVATE ${catkin_INCLUDE_DIRS})
-    target_link_libraries(explainer_bt ${catkin_LIBRARIES} world_state tree_loader go_to_table)
+    add_executable(movement_action_server src/movement_action_server.cpp)
+    target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS})
+    target_link_libraries(movement_action_server ${catkin_LIBRARIES})
+
+    add_executable(bt_node src/bt_node.cpp)
+    target_include_directories(bt_node PRIVATE ${catkin_INCLUDE_DIRS})
+    target_link_libraries(bt_node ${catkin_LIBRARIES} world_state tree_loader go_to_table)
 endif()
