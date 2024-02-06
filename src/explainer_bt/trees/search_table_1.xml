@@ -9,7 +9,7 @@
             <Fallback>
                 <SubTree ID="RetrieveObjectATable1" />
                 <SubTree ID="RetrieveObjectBTable1" />
-                <!--<CheckUnsearchedTables />-->
+                <CheckUnsearchedTables />
             </Fallback>
         </Sequence>
     </BehaviorTree>

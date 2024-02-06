@@ -5,6 +5,7 @@
 #include <scan_table.h>
 #include <pick_up_object.h>
 #include <pick_up_substitute.h>
+#include <check_unsearched_tables.h>
 #include <tree_loader.h>
 
 using namespace BT;
@@ -14,11 +15,13 @@ int main(int argc, char **argv) {
     ros::NodeHandle nh;
 
     BehaviorTreeFactory factory;
+    UnsearchedTableChecker unsearched_table_checker;
 
     RegisterRosAction<GoToTable>(factory, "GoToTable", nh);
     factory.registerNodeType<ScanTable>("ScanTable");
     factory.registerNodeType<PickUpObject>("PickUpObject");
     factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute");
+    factory.registerSimpleCondition("CheckUnsearchedTables", [&](TreeNode&){ return unsearched_table_checker.check(); });
 
     auto main_tree = TreeLoader::create_tree(factory);
 
