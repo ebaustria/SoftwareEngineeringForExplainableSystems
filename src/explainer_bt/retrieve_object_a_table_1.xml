@@ -1,8 +1,0 @@
-<root BTCPP_format="4">
-    <BehaviorTree ID="RetrieveObjectATable1">
-        <Fallback>
-            <PickUpObject />
-            <PickUpSubstitute />
-        </Fallback>
-    </BehaviorTree>
-</root>

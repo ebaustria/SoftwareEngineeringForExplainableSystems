@@ -3,6 +3,8 @@
 #include <geometry_msgs/PoseStamped.h>
 #include <go_to_table.h>
 #include <scan_table.h>
+#include <pick_up_object.h>
+#include <pick_up_substitute.h>
 #include <tree_loader.h>
 
 using namespace BT;
@@ -15,6 +17,8 @@ int main(int argc, char **argv) {
 
     RegisterRosAction<GoToTable>(factory, "GoToTable", nh);
     factory.registerNodeType<ScanTable>("ScanTable");
+    factory.registerNodeType<PickUpObject>("PickUpObject");
+    factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute");
 
     auto main_tree = TreeLoader::create_tree(factory);
 

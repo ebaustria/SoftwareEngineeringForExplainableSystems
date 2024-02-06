@@ -2,7 +2,9 @@
 #define EXPLAINER_BT_SCAN_TABLE_H
 
 #include <string>
+#include <common_structs.h>
 #include <behaviortree_cpp/bt_factory.h>
+
 
 using namespace BT;
 
@@ -12,14 +14,26 @@ public:
             : BT::SyncActionNode(name, config) {}
 
     BT::NodeStatus tick() override {
-        std::string contents = "pringles;chips";
-        setOutput<std::string>("contents", contents);
-        std::cout << "ScanTable: " << contents << std::endl;
+        std::vector<Object> contents;
+        Object pringles;
+        pringles.name = "pringles";
+        pringles.category = ObjCategory::SNACK;
+
+        contents.push_back(pringles);
+
+        Object chips;
+        chips.name = "chips";
+        chips.category = ObjCategory::SNACK;
+
+        contents.push_back(chips);
+
+        std::cout << "ScanTable: " << contents.at(0).name << ", " << contents.at(1).name << std::endl;
+        setOutput<std::vector<Object>>("contents", contents);
         return NodeStatus::SUCCESS;
     }
 
     static BT::PortsList providedPorts() {
-        return{ BT::OutputPort<std::string>("contents") };
+        return{ BT::InputPort<uint8_t>("table"), BT::OutputPort<std::vector<Object>>("contents") };
     }
 };
 

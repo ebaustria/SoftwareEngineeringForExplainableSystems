@@ -2,54 +2,11 @@
 #define EXPLAINER_BT_GO_TO_TABLE_H
 
 #include <ros_action_node.h>
-#include <string_view>
+#include <common_structs.h>
 #include <delivery_bot_explainer_msgs/GoToTableAction.h>
-
-using namespace BT;
-
-struct Position3D {
-    double x, y, z;
-};
-
-struct Orientation {
-    double x, y, z, w;
-};
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;
-}
-
-namespace BT {
-    template <> inline Position3D convertFromString(StringView str) {
-        // We expect real numbers separated by semicolons
-        auto parts = splitString(str, ';');
-        if (parts.size() != 3) {
-            throw RuntimeError("invalid input)");
-        }
-        else {
-            Position3D output;
-            output.x     = convertFromString<double>(parts[0]);
-            output.y     = convertFromString<double>(parts[1]);
-            output.z     = convertFromString<double>(parts[2]);
-            return output;
-        }
-    }
-
-    template <> inline Orientation convertFromString(StringView str) {
-        // We expect real numbers separated by semicolons
-        auto parts = splitString(str, ';');
-        if (parts.size() != 4) {
-            throw RuntimeError("invalid input)");
-        }
-        else {
-            Orientation output;
-            output.x     = convertFromString<double>(parts[0]);
-            output.y     = convertFromString<double>(parts[1]);
-            output.z     = convertFromString<double>(parts[2]);
-            output.w     = convertFromString<double>(parts[3]);
-            return output;
-        }
-    }
 }
 
 class GoToTable: public RosActionNode<delivery_bot_explainer_msgs::GoToTableAction> {
