@@ -34,17 +34,17 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
         ${catkin_LIBRARIES}
     )
 
-    #add_library(ros_action_node
-    #    src/ros_action_node.cpp
-    #)
-    #target_link_libraries(ros_action_node
-    #    ${catkin_LIBRARIES}
-    #)
-
     add_library(go_to_table
         src/go_to_table.cpp
     )
     target_link_libraries(go_to_table
+        ${catkin_LIBRARIES}
+    )
+
+    add_library(scan_table
+        src/scan_table.cpp
+    )
+    target_link_libraries(scan_table
         ${catkin_LIBRARIES}
     )
 
@@ -54,5 +54,5 @@ if(CATKIN_DEVEL_PREFIX OR CATKIN_BUILD_BINARY_PACKAGE)
 
     add_executable(bt_node src/bt_node.cpp)
     target_include_directories(bt_node PRIVATE ${catkin_INCLUDE_DIRS})
-    target_link_libraries(bt_node ${catkin_LIBRARIES} world_state tree_loader go_to_table)
+    target_link_libraries(bt_node ${catkin_LIBRARIES} world_state tree_loader go_to_table scan_table)
 endif()

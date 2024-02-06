@@ -2,13 +2,15 @@
 
     <BehaviorTree ID="SearchTable1">
         <Sequence>
-            <GoToTable />
-            <ScanContents />
-            <Fallback>
+            <GoToTable server_name="go_to_table" goal="1.222;-1.707;0.0"
+                       orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
+            <ScanTable contents="{contents}" />
+
+            <!--<Fallback>
                 <SubTree ID="RetrieveObjectATable1" />
                 <SubTree ID="RetrieveObjectBTable1" />
                 <CheckUnsearchedTables />
-            </Fallback>
+            </Fallback>-->
         </Sequence>
     </BehaviorTree>
 

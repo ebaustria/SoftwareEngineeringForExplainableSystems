@@ -2,6 +2,7 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <geometry_msgs/PoseStamped.h>
 #include <go_to_table.h>
+#include <scan_table.h>
 #include <tree_loader.h>
 
 using namespace BT;
@@ -13,6 +14,7 @@ int main(int argc, char **argv) {
     BehaviorTreeFactory factory;
 
     RegisterRosAction<GoToTable>(factory, "GoToTable", nh);
+    factory.registerNodeType<ScanTable>("ScanTable");
 
     auto main_tree = TreeLoader::create_tree(factory);
 
