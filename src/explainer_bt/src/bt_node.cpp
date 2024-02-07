@@ -1,11 +1,12 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <geometry_msgs/PoseStamped.h>
-#include <move_bot.h>
-#include <scan_table.h>
-#include <pick_up_object.h>
-#include <pick_up_substitute.h>
-#include <check_unsearched_tables.h>
+#include "tree_nodes/move_bot.h"
+#include "tree_nodes/scan_table.h"
+#include "tree_nodes/pick_up_object.h"
+#include "tree_nodes/pick_up_substitute.h"
+#include "tree_nodes/check_unsearched_tables.h"
+#include "tree_nodes/give_object.h"
 #include <tree_loader.h>
 
 using namespace BT;
@@ -25,6 +26,7 @@ int main(int argc, char **argv) {
     factory.registerNodeType<ScanTable>("ScanTable");
     factory.registerNodeType<PickUpObject>("PickUpObject", std::ref(picked_object));
     factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute", std::ref(picked_object));
+    factory.registerNodeType<GiveObject>("GiveObject", std::ref(picked_object));
     factory.registerSimpleCondition("CheckUnsearchedTables", [&](TreeNode&){ return unsearched_table_checker.check(); });
     factory.registerSimpleCondition("CheckObjectARetrieved",
         [&picked_object, &fanta](TreeNode&){

@@ -1,1 +1,1 @@
-#include <scan_table.h>
+#include "tree_nodes/scan_table.h"

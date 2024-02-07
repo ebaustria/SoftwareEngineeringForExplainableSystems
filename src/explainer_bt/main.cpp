@@ -1,6 +1,6 @@
 #include "behaviortree_cpp/bt_factory.h"
 #include "world_state.h"
-#include "move_bot.h"
+#include "tree_nodes/move_bot.h"
 
 using namespace BT;
 

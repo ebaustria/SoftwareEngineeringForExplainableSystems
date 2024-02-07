@@ -2,7 +2,7 @@
 #define EXPLAINER_BT_SCAN_TABLE_H
 
 #include <string>
-#include <common_structs.h>
+#include "common_structs.h"
 #include <behaviortree_cpp/bt_factory.h>
 
 
