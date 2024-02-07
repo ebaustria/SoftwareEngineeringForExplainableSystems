@@ -5,6 +5,10 @@
             <GoToHuman server_name="move_bot" goal="-2.0;2.91;0.0"
                        orientation="0.0;0.0;0.921;0.390" end_location="{end_loc}" />
             <GiveObject object="{obj}" />
+            <Fallback>
+                <CheckObjectADelivered />
+                <ExplainContrastObjA />
+            </Fallback>
         </Sequence>
     </BehaviorTree>
 </root>
