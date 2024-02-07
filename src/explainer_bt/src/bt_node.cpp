@@ -1,7 +1,7 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <geometry_msgs/PoseStamped.h>
-#include <go_to_table.h>
+#include <move_bot.h>
 #include <scan_table.h>
 #include <pick_up_object.h>
 #include <pick_up_substitute.h>
@@ -20,7 +20,8 @@ int main(int argc, char **argv) {
     BehaviorTreeFactory factory;
     UnsearchedTableChecker unsearched_table_checker;
 
-    RegisterRosAction<GoToTable>(factory, "GoToTable", nh);
+    RegisterRosAction<MoveBot>(factory, "GoToTable", nh);
+    RegisterRosAction<MoveBot>(factory, "GoToHuman", nh);
     factory.registerNodeType<ScanTable>("ScanTable");
     factory.registerNodeType<PickUpObject>("PickUpObject", std::ref(picked_object));
     factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute", std::ref(picked_object));

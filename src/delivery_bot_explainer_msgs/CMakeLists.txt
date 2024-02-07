@@ -66,7 +66,7 @@ add_service_files(
 ## Generate actions in the 'action' folder
 add_action_files(
     DIRECTORY action
-    FILES GoToTable.action
+    FILES MoveRobot.action
 )
 
 ## Generate added messages and services with any dependencies listed here

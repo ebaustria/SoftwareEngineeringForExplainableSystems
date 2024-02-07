@@ -9,7 +9,7 @@ find_package(catkin REQUIRED COMPONENTS roscpp rospy behaviortree_cpp actionlib 
 
 catkin_package(
     INCLUDE_DIRS include
-    LIBRARIES world_state go_to_table tree_loader ros_action_node
+    LIBRARIES world_state move_bot tree_loader ros_action_node
     CATKIN_DEPENDS behaviortree_cpp delivery_bot_explainer_msgs actionlib_msgs
 )
 
@@ -33,10 +33,10 @@ target_link_libraries(tree_loader
     ${catkin_LIBRARIES}
 )
 
-add_library(go_to_table
-    src/go_to_table.cpp
+add_library(move_bot
+        src/move_bot.cpp
 )
-target_link_libraries(go_to_table
+target_link_libraries(move_bot
     ${catkin_LIBRARIES}
 )
 
@@ -53,4 +53,4 @@ target_link_libraries(movement_action_server ${catkin_LIBRARIES})
 
 add_executable(bt_node src/bt_node.cpp)
 target_include_directories(bt_node PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(bt_node ${catkin_LIBRARIES} world_state tree_loader go_to_table scan_table)
+target_link_libraries(bt_node ${catkin_LIBRARIES} world_state tree_loader move_bot scan_table)

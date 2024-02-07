@@ -19,14 +19,14 @@ bool send_goal(delivery_bot_explainer_msgs::GoalService::Request  &req, delivery
         res.goal.pose.orientation.z = 0.921;
         res.goal.pose.orientation.w = 0.390;
     } else {
-        res.goal.pose.position.x = -1.91;
-        res.goal.pose.position.y = -0.53;
+        res.goal.pose.position.x = -1.847;
+        res.goal.pose.position.y = -0.925;
         res.goal.pose.position.z = 0.0;
 
         res.goal.pose.orientation.x = 0.0;
         res.goal.pose.orientation.y = 0.0;
-        res.goal.pose.orientation.z = -0.62;
-        res.goal.pose.orientation.w = 0.78;
+        res.goal.pose.orientation.z = -0.617;
+        res.goal.pose.orientation.w = 0.787;
     }
     return true;
 }

@@ -1,20 +1,20 @@
-#ifndef EXPLAINER_BT_GO_TO_TABLE_H
-#define EXPLAINER_BT_GO_TO_TABLE_H
+#ifndef EXPLAINER_BT_MOVE_BOT_H
+#define EXPLAINER_BT_MOVE_BOT_H
 
 #include <ros_action_node.h>
 #include <common_structs.h>
-#include <delivery_bot_explainer_msgs/GoToTableAction.h>
+#include <delivery_bot_explainer_msgs/MoveRobotAction.h>
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;
 }
 
-class GoToTable: public RosActionNode<delivery_bot_explainer_msgs::GoToTableAction> {
+class MoveBot: public RosActionNode<delivery_bot_explainer_msgs::MoveRobotAction> {
 public:
-    GoToTable(ros::NodeHandle& handle, const std::string& name, const NodeConfiguration & conf):
-            RosActionNode<delivery_bot_explainer_msgs::GoToTableAction>(handle, name, conf) {}
+    MoveBot(ros::NodeHandle& handle, const std::string& name, const NodeConfiguration & conf):
+            RosActionNode<delivery_bot_explainer_msgs::MoveRobotAction>(handle, name, conf) {}
 
-    bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos) {
+    [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos) const {
         bool x_reached = check_dim_proximity(current_pos.pose.position.x, expected_result.x);
         bool y_reached = check_dim_proximity(current_pos.pose.position.y, expected_result.y);
         bool z_reached = check_dim_proximity(current_pos.pose.position.z, expected_result.z);
@@ -30,8 +30,8 @@ public:
     }
 
     bool sendGoal(GoalType& goal) override {
-        Position3D goal_container;
-        Orientation orientation_container;
+        Position3D goal_container{};
+        Orientation orientation_container{};
 
         if (!getInput<Position3D>("goal", goal_container)) {
             return false;
@@ -55,36 +55,36 @@ public:
         expected_result.y = goal.goal.pose.position.y;
         expected_result.z = goal.goal.pose.position.z;
 
-        ROS_INFO("GoToTableAction: sending request");
+        ROS_INFO("MoveBotAction: sending request");
         return true;
     }
 
     NodeStatus onResult(const ResultType& res) override {
-        ROS_INFO("GoToTableAction: result received");
-        Position3D go_to_table_result;
-        go_to_table_result.x = res.end_position.pose.position.x;
-        go_to_table_result.y = res.end_position.pose.position.y;
-        go_to_table_result.z = res.end_position.pose.position.z;
+        ROS_INFO("MoveBotAction: result received");
+        Position3D move_bot_result{};
+        move_bot_result.x = res.end_position.pose.position.x;
+        move_bot_result.y = res.end_position.pose.position.y;
+        move_bot_result.z = res.end_position.pose.position.z;
 
         bool reached = check_goal_reached(res.end_position);
 
         if (reached) {
-            setOutput<Position3D>("end_location", go_to_table_result);
+            setOutput<Position3D>("end_location", move_bot_result);
             return NodeStatus::SUCCESS;
         }
-        ROS_ERROR("GoToTableAction replied something unexpected: %d, %d, %d", static_cast<int>(go_to_table_result.x),
-                  static_cast<int>(go_to_table_result.y), static_cast<int>(go_to_table_result.z));
+        ROS_ERROR("MoveBotAction replied something unexpected: %d, %d, %d", static_cast<int>(move_bot_result.x),
+                  static_cast<int>(move_bot_result.y), static_cast<int>(move_bot_result.z));
         return NodeStatus::FAILURE;
     }
 
-    virtual NodeStatus onFailedRequest(FailureCause failure) override {
-        ROS_ERROR("GoToTableAction request failed %d", static_cast<int>(failure));
+    NodeStatus onFailedRequest(FailureCause failure) override {
+        ROS_ERROR("MoveBotAction request failed %d", static_cast<int>(failure));
         return NodeStatus::FAILURE;
     }
 
     void halt() override {
         if (status() == NodeStatus::RUNNING) {
-            ROS_WARN("GoToTableAction halted");
+            ROS_WARN("MoveBotAction halted");
             BaseClass::halt();
         }
     }
@@ -93,4 +93,4 @@ private:
     Position3D expected_result;
 };
 
-#endif //EXPLAINER_BT_GO_TO_TABLE_H
+#endif //EXPLAINER_BT_MOVE_BOT_H
