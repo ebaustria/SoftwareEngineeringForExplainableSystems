@@ -13,15 +13,40 @@ using namespace BT;
 int main(int argc, char **argv) {
     ros::init(argc, argv, "bt_node");
     ros::NodeHandle nh;
+    std::shared_ptr<Object> picked_object = std::make_shared<Object>();
+    Object pringles { "pringles", ObjCategory::SNACK };
+    Object fanta { "fanta", ObjCategory::BEVERAGE };
 
     BehaviorTreeFactory factory;
     UnsearchedTableChecker unsearched_table_checker;
 
     RegisterRosAction<GoToTable>(factory, "GoToTable", nh);
     factory.registerNodeType<ScanTable>("ScanTable");
-    factory.registerNodeType<PickUpObject>("PickUpObject");
-    factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute");
+    factory.registerNodeType<PickUpObject>("PickUpObject", std::ref(picked_object));
+    factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute", std::ref(picked_object));
     factory.registerSimpleCondition("CheckUnsearchedTables", [&](TreeNode&){ return unsearched_table_checker.check(); });
+    factory.registerSimpleCondition("CheckObjectARetrieved",
+        [&picked_object, &fanta](TreeNode&){
+        if (!picked_object) {
+            return NodeStatus::FAILURE;
+        }
+        if (picked_object->name == fanta.name && picked_object->category == fanta.category) {
+            std::cout << "Fanta has been picked!" << std::endl;
+            return NodeStatus::SUCCESS;
+        }
+        return NodeStatus::FAILURE;
+    });
+    factory.registerSimpleCondition("CheckObjectBRetrieved",
+    [&picked_object, pringles](TreeNode&){
+        if (!picked_object) {
+            return NodeStatus::FAILURE;
+        }
+        if (picked_object->name == pringles.name && picked_object->category == pringles.category) {
+            std::cout << "Pringles have been picked!" << std::endl;
+            return NodeStatus::SUCCESS;
+        }
+        return NodeStatus::FAILURE;
+    });
 
     auto main_tree = TreeLoader::create_tree(factory);
 

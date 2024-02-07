@@ -8,15 +8,10 @@
                 <SubTree ID="SearchTable2" />
             </Fallback>-->
 
-            <!--<Fallback>
-                <SubTree ID="DeliverObjectX" />
-                <SubTree ID="DeliverObjectX" />
-            </Fallback>
-
             <Fallback>
-                <SubTree ID="HandleObjectX" />
-                <SubTree ID="HandleObjectX" />
-            </Fallback>-->
+                <SubTree ID="DeliverObjectA" />
+                <SubTree ID="DeliverObjectB" />
+            </Fallback>
         </Sequence>
     </BehaviorTree>
 

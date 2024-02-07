@@ -10,33 +10,36 @@ using namespace BT;
 
 class PickUpObject : public BT::SyncActionNode {
 public:
-    PickUpObject(const std::string& name, const BT::NodeConfiguration& config)
-            : BT::SyncActionNode(name, config) {}
+    PickUpObject(const std::string& name, const BT::NodeConfiguration& config, std::shared_ptr<Object>& picked)
+            : BT::SyncActionNode(name, config), picked_object(picked) {}
 
     BT::NodeStatus tick() override {
         Object object;
         std::vector<Object> contents;
         if (!getInput<Object>("object", object)) {
             std::cout << "No object received as input" << std::endl;
-            return NodeStatus::FAILURE;
+            return BT::NodeStatus::FAILURE;
         }
         if (!getInput<std::vector<Object>>("contents", contents)) {
             std::cout << "No contents received as input" << std::endl;
-            return NodeStatus::FAILURE;
+            return BT::NodeStatus::FAILURE;
         }
 
-        for (Object obj : contents) {
+        for (const Object& obj : contents) {
             if (obj.name == object.name && obj.category == object.category) {
-                std::cout << "PickUpObject: " << object.name << std::endl;
-                return NodeStatus::SUCCESS;
+                std::cout << "PickUpObject: " << obj.name << std::endl;
+                *picked_object = obj;
+                return BT::NodeStatus::SUCCESS;
             }
         }
-        return NodeStatus::FAILURE;
+        return BT::NodeStatus::FAILURE;
     }
 
     static BT::PortsList providedPorts() {
         return{ BT::InputPort<std::vector<Object>>("contents"), BT::InputPort<Object>("object") };
     }
+private:
+    std::shared_ptr<Object> picked_object;
 };
 
 #endif //EXPLAINER_BT_PICK_UP_OBJECT_H
