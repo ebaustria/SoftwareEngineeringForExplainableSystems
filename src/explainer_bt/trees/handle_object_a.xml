@@ -2,6 +2,8 @@
     <BehaviorTree ID="HandleObjectA">
         <Sequence>
             <CheckObjectBDelivered />
+            <SubTree ID="SearchForObjectA" />
+            <SubTree ID="DeliverAAfterB" />
         </Sequence>
     </BehaviorTree>
 </root>

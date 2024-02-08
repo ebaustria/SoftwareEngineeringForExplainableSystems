@@ -1,0 +1,2 @@
+string photo
+string reason

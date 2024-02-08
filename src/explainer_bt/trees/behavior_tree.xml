@@ -3,10 +3,10 @@
     <BehaviorTree ID="MainTree">
         <Sequence name="root">
             <SubTree ID="SearchTable1" />
-            <!--<Fallback>
+            <Fallback>
                 <CheckObjectFound />
                 <SubTree ID="SearchTable2" />
-            </Fallback>-->
+            </Fallback>
 
             <Fallback>
                 <SubTree ID="DeliverObjectA" />

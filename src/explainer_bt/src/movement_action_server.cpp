@@ -58,7 +58,7 @@ public:
         int num = 0;
         ros::Rate loop_rate(5);
 
-        while (ros::ok() && num < 10) {
+        while (ros::ok() && num < 14) {
             pub.publish(goal->goal);
             ros::spinOnce();
             ros::Duration(0.5).sleep();

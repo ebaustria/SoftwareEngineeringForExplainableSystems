@@ -10,7 +10,7 @@ using namespace BT;
 
 class GiveObject : public BT::SyncActionNode {
 public:
-    GiveObject(const std::string& name, const BT::NodeConfiguration& config, std::shared_ptr<Object>& obj, Order* oa, Order* ob)
+    GiveObject(const std::string& name, const BT::NodeConfiguration& config, std::shared_ptr<Object>& obj, Order& oa, Order& ob)
             : BT::SyncActionNode(name, config), object(obj), order_a(oa), order_b(ob) {}
 
     BT::NodeStatus tick() override {
@@ -24,10 +24,10 @@ public:
             return NodeStatus::FAILURE;
         }
 
-        if (person == order_a->recipient) {
-            order_a->delivered = true;
-        } else if (person == order_b->recipient) {
-            order_b->delivered = true;
+        if (person == order_a.recipient) {
+            order_a.delivered = true;
+        } else if (person == order_b.recipient) {
+            order_b.delivered = true;
         } else {
             std::cout << "GiveObject: incorrect input" << std::endl;
             return NodeStatus::FAILURE;
@@ -41,8 +41,8 @@ public:
         return{ BT::InputPort<std::string>("person") };
     }
 private:
-    Order* order_a;
-    Order* order_b;
+    Order& order_a;
+    Order& order_b;
     std::shared_ptr<Object> object;
 };
 

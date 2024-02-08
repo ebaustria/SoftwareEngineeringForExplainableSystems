@@ -10,8 +10,8 @@ using namespace BT;
 
 class PickUpObject : public BT::SyncActionNode {
 public:
-    PickUpObject(const std::string& name, const BT::NodeConfiguration& config, std::shared_ptr<Object>& picked)
-            : BT::SyncActionNode(name, config), picked_object(picked) {}
+    PickUpObject(const std::string& name, const BT::NodeConfiguration& config, std::shared_ptr<Object>& picked, bool& found)
+            : BT::SyncActionNode(name, config), picked_object(picked), object_found(found) {}
 
     BT::NodeStatus tick() override {
         Object object;
@@ -29,6 +29,7 @@ public:
             if (obj.name == object.name && obj.category == object.category) {
                 std::cout << "PickUpObject: " << obj.name << std::endl;
                 *picked_object = obj;
+                object_found = true;
                 return BT::NodeStatus::SUCCESS;
             }
         }
@@ -39,6 +40,7 @@ public:
         return{ BT::InputPort<std::vector<Object>>("contents"), BT::InputPort<Object>("object") };
     }
 private:
+    bool& object_found;
     std::shared_ptr<Object> picked_object;
 };
 

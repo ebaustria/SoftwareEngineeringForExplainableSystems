@@ -54,6 +54,8 @@ find_package(catkin REQUIRED COMPONENTS
 add_message_files(
     FILES
     Object.msg
+    BehaviorExplanation.msg
+    CausalityExplanation.msg
     ContrastExplanation.msg
 )
 

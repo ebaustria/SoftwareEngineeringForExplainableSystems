@@ -10,8 +10,8 @@ using namespace BT;
 
 class ScanTable : public BT::SyncActionNode {
 public:
-    ScanTable(const std::string& name, const BT::NodeConfiguration& config)
-            : BT::SyncActionNode(name, config) {}
+    ScanTable(const std::string& name, const BT::NodeConfiguration& config, int& unsearched_t)
+            : BT::SyncActionNode(name, config), unsearched_tables(unsearched_t) {}
 
     BT::NodeStatus tick() override {
         std::vector<Object> contents;
@@ -29,12 +29,15 @@ public:
 
         std::cout << "ScanTable: " << contents.at(0).name << ", " << contents.at(1).name << std::endl;
         setOutput<std::vector<Object>>("contents", contents);
+        unsearched_tables--;
         return NodeStatus::SUCCESS;
     }
 
     static BT::PortsList providedPorts() {
         return{ BT::InputPort<uint8_t>("table"), BT::OutputPort<std::vector<Object>>("contents") };
     }
+private:
+    int& unsearched_tables;
 };
 
 #endif //EXPLAINER_BT_SCAN_TABLE_H
