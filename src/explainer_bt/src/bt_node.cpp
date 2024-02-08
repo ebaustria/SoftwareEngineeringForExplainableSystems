@@ -19,6 +19,8 @@ int main(int argc, char **argv) {
     std::shared_ptr<Object> picked_object = std::make_shared<Object>();
     Object pringles { "pringles", ObjCategory::SNACK };
     Object fanta { "fanta", ObjCategory::BEVERAGE };
+    Order order_a { "person_a", fanta };
+    Order order_b { "person_b", pringles };
 
     BehaviorTreeFactory factory;
     UnsearchedTableChecker unsearched_table_checker;
@@ -28,50 +30,62 @@ int main(int argc, char **argv) {
     factory.registerNodeType<ScanTable>("ScanTable");
     factory.registerNodeType<PickUpObject>("PickUpObject", std::ref(picked_object));
     factory.registerNodeType<PickUpSubstitute>("PickUpSubstitute", std::ref(picked_object));
-    factory.registerNodeType<GiveObject>("GiveObject", std::ref(picked_object));
-    factory.registerNodeType<ExplainContrast>("ExplainContrastObjA", std::ref(fanta), std::ref(picked_object),
+    factory.registerNodeType<GiveObject>("GiveObject", std::ref(picked_object), &order_a, &order_b);
+    factory.registerNodeType<ExplainContrast>("ExplainContrastObjA", std::ref(order_a.object), std::ref(picked_object),
                                               std::ref(pub_contrast));
-    factory.registerNodeType<ExplainContrast>("ExplainContrastObjB", std::ref(pringles),
+    factory.registerNodeType<ExplainContrast>("ExplainContrastObjB", std::ref(order_b.object),
                                               std::ref(picked_object), std::ref(pub_contrast));
     factory.registerSimpleCondition("CheckUnsearchedTables", [&](TreeNode&){ return unsearched_table_checker.check(); });
     factory.registerSimpleCondition("CheckObjectARetrieved",
-        [&picked_object, &fanta](TreeNode&){
+        [&picked_object, &order_a](TreeNode&){
         if (!picked_object) {
             return NodeStatus::FAILURE;
         }
-        if (picked_object->name == fanta.name && picked_object->category == fanta.category) {
+        if (picked_object->name == order_a.object.name && picked_object->category == order_a.object.category) {
             std::cout << "Fanta has been picked!" << std::endl;
             return NodeStatus::SUCCESS;
         }
         return NodeStatus::FAILURE;
     });
     factory.registerSimpleCondition("CheckObjectBRetrieved",
-    [&picked_object, &pringles](TreeNode&){
+    [&picked_object, &order_b](TreeNode&){
         if (!picked_object) {
             return NodeStatus::FAILURE;
         }
-        if (picked_object->name == pringles.name && picked_object->category == pringles.category) {
+        if (picked_object->name == order_b.object.name && picked_object->category == order_b.object.category) {
             std::cout << "Pringles have been picked!" << std::endl;
             return NodeStatus::SUCCESS;
         }
         return NodeStatus::FAILURE;
     });
-    factory.registerSimpleCondition("CheckObjectADelivered",
-    [&picked_object, &fanta](TreeNode&){
-        if (picked_object->name == fanta.name && picked_object->category == fanta.category) {
+    factory.registerSimpleCondition("CheckRealObjectADelivered",
+    [&picked_object, &order_a](TreeNode&){
+        if (picked_object->name == order_a.object.name && picked_object->category == order_a.object.category) {
             std::cout << "Fanta has been delivered!" << std::endl;
-            picked_object = std::make_shared<Object>();
-            std::cout << "New picked object: " << picked_object << std::endl;
+            return NodeStatus::SUCCESS;
+        }
+        return NodeStatus::FAILURE;
+    });
+    factory.registerSimpleCondition("CheckRealObjectBDelivered",
+    [&picked_object, &order_b](TreeNode&){
+        if (picked_object->name == order_b.object.name && picked_object->category == order_b.object.category) {
+            std::cout << "Pringles have been delivered!" << std::endl;
+            return NodeStatus::SUCCESS;
+        }
+        return NodeStatus::FAILURE;
+    });
+    factory.registerSimpleCondition("CheckObjectADelivered",
+    [&order_a](TreeNode&){
+        if (order_a.delivered) {
+            std::cout << "Fanta has been delivered! Handling pringles" << std::endl;
             return NodeStatus::SUCCESS;
         }
         return NodeStatus::FAILURE;
     });
     factory.registerSimpleCondition("CheckObjectBDelivered",
-    [&picked_object, &pringles](TreeNode&){
-        if (picked_object->name == pringles.name && picked_object->category == pringles.category) {
-            std::cout << "Pringles have been delivered!" << std::endl;
-            picked_object = std::make_shared<Object>();
-            std::cout << "New picked object: " << picked_object << std::endl;
+    [&order_b](TreeNode&){
+        if (order_b.delivered) {
+            std::cout << "Pringles have been delivered! Handling fanta" << std::endl;
             return NodeStatus::SUCCESS;
         }
         return NodeStatus::FAILURE;

@@ -20,6 +20,12 @@ struct Object {
     ObjCategory category;
 };
 
+struct Order {
+    std::string recipient;
+    Object object;
+    bool delivered = false;
+};
+
 struct Table {
     uint8_t id;
     std::vector<Object> contents;
@@ -35,7 +41,6 @@ struct Orientation {
 
 namespace BT {
     template <> inline ObjCategory convertFromString(StringView str) {
-        ObjCategory output;
         std::string cat_string(str);
         int cat = std::stoi(cat_string);
         if (cat == 0) {

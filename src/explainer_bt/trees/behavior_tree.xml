@@ -12,6 +12,11 @@
                 <SubTree ID="DeliverObjectA" />
                 <SubTree ID="DeliverObjectB" />
             </Fallback>
+
+            <Fallback>
+                <SubTree ID="HandleObjectA" />
+                <SubTree ID="HandleObjectB" />
+            </Fallback>
         </Sequence>
     </BehaviorTree>
 
