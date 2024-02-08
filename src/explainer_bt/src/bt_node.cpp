@@ -7,6 +7,7 @@
 #include "tree_nodes/pick_up_substitute.h"
 #include "tree_nodes/give_object.h"
 #include "tree_nodes/explain_contrast.h"
+#include "tree_nodes/explain_causality_behavior.h"
 #include <tree_loader.h>
 
 using namespace BT;
@@ -14,7 +15,9 @@ using namespace BT;
 int main(int argc, char **argv) {
     ros::init(argc, argv, "bt_node");
     ros::NodeHandle nh;
-    ros::Publisher pub_contrast = nh.advertise<delivery_bot_explainer_msgs::ContrastExplanation>("explanations", 1000);
+    ros::Publisher pub_contrast = nh.advertise<delivery_bot_explainer_msgs::ContrastExplanation>("/explanations/contrast", 1000);
+    ros::Publisher pub_causality = nh.advertise<delivery_bot_explainer_msgs::CausalityExplanation>("/explanations/causality", 1000);
+    ros::Publisher pub_behavior = nh.advertise<delivery_bot_explainer_msgs::BehaviorExplanation>("/explanations/behavior", 1000);
 
     bool object_found = false;
     int unsearched_tables = 2;
@@ -39,6 +42,8 @@ int main(int argc, char **argv) {
                                               std::ref(pub_contrast));
     factory.registerNodeType<ExplainContrast>("ExplainContrastObjB", std::ref(order_b.object),
                                               std::ref(picked_object), std::ref(pub_contrast));
+    factory.registerNodeType<ExplainCausalityBehavior>("ExplainCausalityBehavior", std::ref(unsearched_tables),
+                                                       std::ref(pub_causality), std::ref(pub_behavior));
     factory.registerSimpleCondition("CheckObjectFound",
     [&object_found](TreeNode&){
         if (object_found) {

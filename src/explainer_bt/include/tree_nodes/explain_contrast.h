@@ -52,7 +52,7 @@ public:
     }
 
     static BT::PortsList providedPorts() {
-        return{ BT::InputPort<uint8_t>("table"), BT::OutputPort<std::vector<Object>>("contents") };
+        return{ };
     }
 private:
     Object ordered_object;
