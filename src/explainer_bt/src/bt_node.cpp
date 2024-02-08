@@ -41,7 +41,7 @@ int main(int argc, char **argv) {
         if (!picked_object) {
             return NodeStatus::FAILURE;
         }
-        if (picked_object->name == order_a.object.name && picked_object->category == order_a.object.category) {
+        if (picked_object->category == order_a.object.category) {
             std::cout << "Fanta has been picked!" << std::endl;
             return NodeStatus::SUCCESS;
         }
@@ -52,7 +52,7 @@ int main(int argc, char **argv) {
         if (!picked_object) {
             return NodeStatus::FAILURE;
         }
-        if (picked_object->name == order_b.object.name && picked_object->category == order_b.object.category) {
+        if (picked_object->category == order_b.object.category) {
             std::cout << "Pringles have been picked!" << std::endl;
             return NodeStatus::SUCCESS;
         }
