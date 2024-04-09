@@ -6,4 +6,5 @@ logs/
 
 src/*
 !src/tutorial_se4es_XHRI/
+!src/hospital_gazebo_test/
 
