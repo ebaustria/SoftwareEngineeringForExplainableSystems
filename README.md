@@ -1,7 +1,20 @@
-# SE4ES_Project
+# SE4ES_Project_2024
+## Update 09.04.2024
+Add new hospital world files into the repo under /hospital_gazebo_test.
+
+You can check and test the new world without launching the Tiago robot.
+
+```
+roslaunch hospital_gazebo_test hospital_gazebo_test.launch 
+```
+
+If you would like to run the Tiago robot in this hospital world, you need to copy all files udner /hospital_gazebo_test/models/ into /pal_gazebo_worlds/models/.
+Then copy /hospital_gazebo_test/worlds/hospital.world into /pal_gazebo_worlds/worlds/.
+
+If there is an existing hospital.world in /pal_gazebo_words/, replace it or rename it.
 
 
-
+# SE4ES_Project_2023
 ## Installation ROS noetic
 
 Make sure you have finished the installation of ROS. Please check [the official website](https://wiki.ros.org/noetic/Installation/Ubuntu).
