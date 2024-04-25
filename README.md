@@ -1,7 +1,20 @@
-# SE4ES_Project
+# SE4ES_Project_2024
+## Update 09.04.2024
+Add new hospital world files into the repo under /hospital_gazebo_test.
+
+You can check and test the new world without launching the Tiago robot.
+
+```
+roslaunch hospital_gazebo_test hospital_gazebo_test.launch 
+```
+
+If you would like to run the Tiago robot in this hospital world, you need to copy all files udner /hospital_gazebo_test/models/ into /pal_gazebo_worlds/models/.
+Then copy /hospital_gazebo_test/worlds/hospital.world into /pal_gazebo_worlds/worlds/.
+
+If there is an existing hospital.world in /pal_gazebo_words/, replace it or rename it.
 
 
-
+# SE4ES_Project_2023
 ## Installation ROS noetic
 
 Make sure you have finished the installation of ROS. Please check [the official website](https://wiki.ros.org/noetic/Installation/Ubuntu).
@@ -11,6 +24,23 @@ Make sure you have finished the installation of ROS. Please check [the official 
 Now you can start install the project workspace.
 
 First, use `git clone` to clone this repository to your computer.
+
+Then, set up ROS package sources and set up the required keys. Check https://wiki.ros.org/Robots/TIAGo/Tutorials for details.
+
+```
+sudo apt update
+sudo apt install lsb-release # if you haven't already installed lsb-release
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt install curl gnupg # if you haven't already installed curl or gnupg
+curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+```
+
+Install the following ROS packages:
+
+```
+sudo apt-get update
+sudo apt-get install git wget ipython3 python3-rosinstall ros-noetic-desktop-full python3-catkin-tools python3-rosdep python-is-python3 ros-noetic-actionlib-tools ros-noetic-moveit-commander
+```
 
 Then, download Tiago packages:
 
