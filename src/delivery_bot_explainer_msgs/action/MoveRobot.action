@@ -1,0 +1,5 @@
+geometry_msgs/PoseStamped goal
+---
+geometry_msgs/PoseStamped end_position
+---
+geometry_msgs/PoseStamped current_position

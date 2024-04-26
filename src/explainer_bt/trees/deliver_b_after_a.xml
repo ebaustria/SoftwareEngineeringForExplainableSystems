@@ -1,0 +1,16 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="DeliverBAfterA">
+        <Sequence>
+            <CheckObjectBRetrieved />
+            <GoToIntermediateGoal server_name="move_bot" goal="1.568;4.170;0.0"
+                                  orientation="0.0;0.0;-0.709;0.705" end_location="{end_loc}" />
+            <GoToHuman server_name="move_bot" goal="-0.449;-2.145;0.0"
+                       orientation="0.0;0.0;0.999;0.013" end_location="{end_loc}" />
+            <GiveObject person="person_b" />
+            <Fallback>
+                <CheckRealObjectBDelivered />
+                <ExplainContrastObjB />
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+</root>

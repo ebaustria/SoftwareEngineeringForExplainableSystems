@@ -1,0 +1,9 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="HandleObjectB">
+        <Sequence>
+            <CheckObjectADelivered />
+            <SubTree ID="SearchForObjectB" />
+            <SubTree ID="DeliverBAfterA" />
+        </Sequence>
+    </BehaviorTree>
+</root>

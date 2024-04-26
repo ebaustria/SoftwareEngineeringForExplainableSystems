@@ -1,0 +1,32 @@
+<package format="3">
+    <name>explainer_bt</name>
+    <version>0.1.0</version>
+    <description>Dummy project to check compiling</description>
+
+    <maintainer email="eric.bush@mailbox.tu-dresden.de">Eric Bush</maintainer>
+    <license>MIT</license>
+    <author>Eric Bush</author>
+
+    <buildtool_depend>catkin</buildtool_depend>
+
+    <depend>roscpp</depend>
+    <depend>rospy</depend>
+    <depend>behaviortree_cpp</depend>
+    <depend>delivery_bot_explainer_msgs</depend>
+    <depend>actionlib</depend>
+    <depend>std_msgs</depend>
+    <depend>geometry_msgs</depend>
+    <depend>nav_msgs</depend>
+    <depend>actionlib_msgs</depend>
+
+    <build_depend>message_generation</build_depend>
+
+    <build_export_depend>message_runtime</build_export_depend>
+
+    <exec_depend>message_runtime</exec_depend>
+
+    <export>
+        <build_type>catkin</build_type>
+    </export>
+
+</package>

@@ -1,73 +1,109 @@
+#include <queue>
 #include <ros/ros.h>
-#include <delivery_bot_explainer_msgs/InitService.h>
-#include <delivery_bot_explainer_msgs/RequestOrder.h>
+#include <world_state.h>
+#include <delivery_bot_explainer_msgs/GoalService.h>
+#include <delivery_bot_explainer_msgs/OrderService.h>
 
 
-void move_to_goal(const ros::Publisher &pub_nav, const geometry_msgs::PoseStamped &goal) {
-    ros::Rate loop_rate(5);
+void move_to_goal(ros::Publisher& pub, std::queue<geometry_msgs::PoseStamped>& goal_queue) {
     int num = 0;
+    ros::Rate loop_rate(5);
 
     while (ros::ok() && num < 10) {
-        ROS_INFO("[DELIVERY_BOT] Moving to goal...");
-        pub_nav.publish(goal);
+        pub.publish(goal_queue.front());
         ros::spinOnce();
-        ros::Duration(1.25).sleep();
+        ros::Duration(0.5).sleep();
         loop_rate.sleep();
         num++;
     }
 }
 
-geometry_msgs::PoseStamped  make_goal() {
-    geometry_msgs::PoseStamped goal;
-    goal.header.stamp = ros::Time::now();
-    goal.header.frame_id = "map";
-
-    goal.pose.position.x = -1.91;
-    goal.pose.position.y = -0.53;
-    goal.pose.position.z = 0.0;
-
-    goal.pose.orientation.x = 0.0;
-    goal.pose.orientation.y = 0.0;
-    goal.pose.orientation.z = -0.62;
-    goal.pose.orientation.w = 0.78;
-
-    return goal;
+void call_goal_service(ros::ServiceClient& client,
+                       delivery_bot_explainer_msgs::GoalService& service,
+                       ros::Publisher& pub,
+                       std::queue<geometry_msgs::PoseStamped>& goal_queue) {
+    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
+    // TODO Make this a try/catch or something
+    if (client.call(service)) {
+        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to %s...", service.request.person.data());
+        goal_queue.push(service.response.goal);
+        move_to_goal(pub, goal_queue);
+    } else {
+        ROS_ERROR("[DELIVERY_BOT] Failed to call goal service");
+    }
 }
 
+inline bool check_dim_proximity(double pos_dim, double goal_dim) {
+    return abs(pos_dim - goal_dim) < 0.15;
+}
+
+bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const>& current_pos,
+                        const geometry_msgs::PoseStamped& goal) {
+    if (!current_pos) {
+        return false;
+    }
+
+    bool x_reached = check_dim_proximity(current_pos->pose.position.x, goal.pose.position.x);
+    bool y_reached = check_dim_proximity(current_pos->pose.position.y, goal.pose.position.y);
+    bool z_reached = check_dim_proximity(current_pos->pose.position.z, goal.pose.position.z);
+
+    return x_reached && y_reached && z_reached;
+}
 
 int main(int argc, char **argv) {
     ros::init(argc, argv, "delivery_bot");
     ros::NodeHandle nh;
-    ros::ServiceClient init_client = nh.serviceClient<delivery_bot_explainer_msgs::InitService>("init");
-    ros::ServiceClient order_client = nh.serviceClient<delivery_bot_explainer_msgs::RequestOrder>("request_order");
+    boost::shared_ptr<geometry_msgs::PoseStamped const> robot_position;
+    std::queue<geometry_msgs::PoseStamped> goal_queue;
+    bool at_goal = false;
+
+    ros::ServiceClient goal_client = nh.serviceClient<delivery_bot_explainer_msgs::GoalService>("init");
+    ros::ServiceClient order_client = nh.serviceClient<delivery_bot_explainer_msgs::OrderService>("order_service");
     ros::Publisher pub_nav = nh.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
-    ros::Rate loop_rate(5);
 
     ROS_INFO("[DELIVERY_BOT] Ready to deliver objects");
-    delivery_bot_explainer_msgs::InitService init_service;
-    delivery_bot_explainer_msgs::RequestOrder order_service;
+    delivery_bot_explainer_msgs::GoalService goal_service;
+    delivery_bot_explainer_msgs::OrderService order_service;
+    goal_service.request.person = "person_a";
+    order_service.request.person = "person_a";
 
-    init_client.waitForExistence();
+    goal_client.waitForExistence();
+    order_client.waitForExistence();
+    call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
 
-    ROS_INFO("[DELIVERY_BOT] Requesting goal from nav_director...");
-    if (init_client.call(init_service)) {
-        ROS_INFO("[DELIVERY_BOT] Goal received. Moving to person A...");
-        move_to_goal(pub_nav, init_service.response.goal);
-    } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service init");
-        return 1;
-    }
+    ros::Subscriber pos_sub = nh.subscribe<geometry_msgs::PoseStamped>("robot_position", 1000,
+        [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {
+            robot_position = msg;
+    });
 
-    ROS_INFO("[DELIVERY_BOT] Requesting order from person A...");
-    if (order_client.call(order_service)) {
-        ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for person A...",
-                 order_service.response.item.data());
-        geometry_msgs::PoseStamped goal = make_goal();
-        move_to_goal(pub_nav, goal);
-    } else {
-        ROS_ERROR("[DELIVERY_BOT] Failed to call service request_order");
-        return 1;
-    }
+    ros::Timer timer = nh.createTimer(ros::Duration(0.25), [&](
+            const ros::TimerEvent &event){
+        if (!goal_queue.empty() && !at_goal) {
+            at_goal = check_goal_reached(robot_position, goal_queue.front());
+            return;
+        }
+        if (at_goal) {
+            goal_queue.pop();
+
+            ROS_INFO("[DELIVERY_BOT] Requesting order from nav_director...");
+            if (order_client.call(order_service)) {
+                ROS_INFO("[DELIVERY_BOT] Order received. Fetching %s for %s...", order_service.response.item.data(), order_service.request.person.data());
+            } else {
+                ROS_ERROR("[DELIVERY_BOT] Failed to call order service");
+            }
+
+            if (goal_service.request.person == "person_a") {
+                goal_service.request.person = "person_b";
+                order_service.request.person = "person_b";
+                call_goal_service(goal_client, goal_service, pub_nav, goal_queue);
+            } else {
+                // Do something
+                timer.stop();
+                // nh.shutdown();
+            }
+            at_goal = false;
+        }
+    });
 
     ros::spin();
     return 0;

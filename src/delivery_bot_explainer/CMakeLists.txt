@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(delivery_bot_explainer)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 ## Compile as C++11, supported in ROS Kinetic and newer
 # add_compile_options(-std=c++11)
 
@@ -13,6 +16,8 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
   std_msgs
+  tf
+  explainer_bt
   delivery_bot_explainer_msgs
 )
 
@@ -108,7 +113,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES delivery_bot_explainer
- CATKIN_DEPENDS delivery_bot_explainer_msgs
+ CATKIN_DEPENDS delivery_bot_explainer_msgs explainer_bt behaviortree_cpp
 #  DEPENDS system_lib
 )
 
@@ -119,8 +124,9 @@ catkin_package(
 ## Specify additional locations of header files
 ## Your package locations should be listed before other locations
 include_directories(
-# include
-  # ../../devel/include
+  include
+  ../explainer_bt/include
+  ../../devel/include
   ${catkin_INCLUDE_DIRS}
 )
 
@@ -154,6 +160,7 @@ add_dependencies(nav_director ${delivery_bot_explainer_EXPORTED_TARGETS} ${catki
 ## Specify libraries to link a library or executable target against
 target_link_libraries(delivery_bot
   ${catkin_LIBRARIES}
+  ${explainer_bt_LIBRARIES}
 )
 target_link_libraries(nav_director
   ${catkin_LIBRARIES}

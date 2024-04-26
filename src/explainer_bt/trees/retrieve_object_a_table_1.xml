@@ -1,0 +1,8 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="RetrieveObjectATable1">
+        <Fallback>
+            <PickUpObject object="fanta,1" contents="pringles,0;chips,0" />
+            <PickUpSubstitute object="fanta,1" contents="pringles,0;chips,0" />
+        </Fallback>
+    </BehaviorTree>
+</root>

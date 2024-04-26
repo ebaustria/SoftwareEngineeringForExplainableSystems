@@ -1,0 +1,4 @@
+delivery_bot_explainer_msgs/Object ordered_object
+delivery_bot_explainer_msgs/Object delivered_object
+string photo
+string reason

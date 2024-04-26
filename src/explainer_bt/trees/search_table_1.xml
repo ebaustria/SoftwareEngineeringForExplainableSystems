@@ -1,0 +1,17 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="SearchTable1">
+        <Sequence>
+            <GoToTable1 server_name="move_bot" goal="1.222;-1.707;0.0"
+                       orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
+            <ScanTable table="1" contents="{table_items}" />
+
+            <Fallback>
+                <SubTree ID="RetrieveObjectATable1" />
+                <SubTree ID="RetrieveObjectBTable1" />
+                <CheckUnsearchedTables />
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+
+</root>

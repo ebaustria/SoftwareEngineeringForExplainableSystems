@@ -14,6 +14,7 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
   std_msgs
+  actionlib_msgs
 )
 
 ## System dependencies are found with CMake's conventions
@@ -50,25 +51,26 @@ find_package(catkin REQUIRED COMPONENTS
 ##   * add every package in MSG_DEP_SET to generate_messages(DEPENDENCIES ...)
 
 ## Generate messages in the 'msg' folder
-# add_message_files(
-#   FILES
-#   Message1.msg
-#   Message2.msg
-# )
+add_message_files(
+    FILES
+    Object.msg
+    BehaviorExplanation.msg
+    CausalityExplanation.msg
+    ContrastExplanation.msg
+)
 
 ## Generate services in the 'srv' folder
 add_service_files(
     FILES
-    InitService.srv
-    RequestOrder.srv
+    GoalService.srv
+    OrderService.srv
 )
 
 ## Generate actions in the 'action' folder
-# add_action_files(
-#   FILES
-#   Action1.action
-#   Action2.action
-# )
+add_action_files(
+    DIRECTORY action
+    FILES MoveRobot.action
+)
 
 ## Generate added messages and services with any dependencies listed here
 generate_messages(
@@ -76,6 +78,7 @@ generate_messages(
     geometry_msgs
     nav_msgs
     std_msgs
+    actionlib_msgs
 )
 
 ################################################
@@ -110,7 +113,7 @@ generate_messages(
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES delivery_bot_explainer_msgs
- CATKIN_DEPENDS geometry_msgs message_generation nav_msgs roscpp rospy std_msgs
+ CATKIN_DEPENDS geometry_msgs message_generation nav_msgs roscpp rospy std_msgs actionlib_msgs
 #  DEPENDS system_lib
 )
 

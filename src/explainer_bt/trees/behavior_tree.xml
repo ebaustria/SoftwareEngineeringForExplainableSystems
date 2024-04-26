@@ -1,0 +1,23 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="MainTree">
+        <Sequence name="root">
+            <SubTree ID="SearchTable1" />
+            <Fallback>
+                <CheckObjectFound />
+                <SubTree ID="SearchTable2" />
+            </Fallback>
+
+            <Fallback>
+                <SubTree ID="DeliverObjectA" />
+                <SubTree ID="DeliverObjectB" />
+            </Fallback>
+
+            <Fallback>
+                <SubTree ID="HandleObjectA" />
+                <SubTree ID="HandleObjectB" />
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+
+</root>
