@@ -58,8 +58,10 @@ rosdep install -y --from-paths src --ignore-src --rosdistro noetic --skip-keys "
 ```
 
 
-After this, you can build the code.
-
+After this, you can build the code. <br>
+You may need to source another file depending on which shell you are using.
+If you use ZSH please source ```setup.zsh``` instead of ```setup.bash```
+(applies to all setup files in this guide).
 ```
 source /opt/ros/noetic/setup.bash
 catkin build -DCATKIN_ENABLE_TESTING=0 -j $(expr `nproc` / 2)
@@ -80,10 +82,21 @@ But first, copy the SE4ES_tutorial.world file into the following directory:
 cp ~/se4es_project/src/tutorial_se4es_XHRI/worlds/SE4ES_tutorial.world ~/se4es_project/src/pal_gazebo_worlds/worlds/
 ```
 
- Then run the following launch file (remember to change the env $HOME to your own path):
+ Then run <b>ONE</b> of the following commands:
+
+ #### 1) Using the full command 
+* remember to change the env $HOME to your own path
 
 ```
 roslaunch tiago_2dnav_gazebo tiago_navigation.launch public_sim:=true map:=$HOME/se4es_project/src/tutorial_se4es_XHRI/tiago_maps/configurations/tutorial_map world:=SE4ES_tutorial
+```
+
+#### 2) Using the created launch file
+* you have to be in the project root directory
+* implicitly executes the command from above by including the tiago_navigation.launch file and passing the required arguments
+
+```
+roslaunch se4es.launch
 ```
 
 You should have launched both Gazebo and Rviz. You can set the navigation destination in Rviz. Check the demo video for details:
