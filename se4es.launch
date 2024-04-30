@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    <include file="$(find tiago_2dnav_gazebo)/launch/tiago_navigation.launch">
+        <arg name="public_sim" value="true"/>
+        <arg name="map" value="$(dirname)/src/tutorial_se4es_XHRI/tiago_maps/configurations/tutorial_map"/>
+        <arg name="world" value="SE4ES_tutorial"/>
+    </include>
+</launch>
