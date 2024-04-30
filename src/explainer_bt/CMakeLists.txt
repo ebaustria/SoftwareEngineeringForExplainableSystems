@@ -9,7 +9,7 @@ find_package(catkin REQUIRED COMPONENTS roscpp rospy behaviortree_cpp actionlib 
 
 catkin_package(
     INCLUDE_DIRS include
-    LIBRARIES world_state move_bot tree_loader ros_action_node
+    LIBRARIES world_state move_bot tree_loader
     CATKIN_DEPENDS behaviortree_cpp delivery_bot_explainer_msgs actionlib_msgs
 )
 
