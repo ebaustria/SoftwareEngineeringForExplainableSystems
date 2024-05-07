@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    <include file="$(find tiago_2dnav_gazebo)/launch/tiago_navigation.launch">
+        <arg name="public_sim" value="true"/>
+        <!-- Map needs to be created by the robot -->
+        <!--<arg name="map" value="$(find hospital)/map"/>-->
+        <arg name="world" value="hospital"/>
+    </include>
+</launch>
