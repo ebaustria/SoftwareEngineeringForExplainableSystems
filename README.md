@@ -14,6 +14,19 @@ Then copy /hospital_gazebo_test/worlds/hospital.world into /pal_gazebo_worlds/wo
 If there is an existing hospital.world in /pal_gazebo_words/, replace it or rename it.
 
 
+To create the map run the following command:
+```
+roslaunch tiago_2dnav_gazebo tiago_mapping.launch public_sim:=true world:=hospital gzpose:="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 2.106882"
+```
+
+The map can be saved following the commands on this site:
+http://wiki.ros.org/Robots/TIAGo/Tutorials/Navigation/Mapping
+
+There is also a launch file for the project which uses the updated start coords of the robot:
+```
+roslaunch hospital hospital.launch
+```
+
 # SE4ES_Project_2023
 ## Installation ROS noetic
 
