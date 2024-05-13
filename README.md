@@ -35,8 +35,11 @@ Three basic prerequisites must be met in order for a machine to successfully run
 3. Discrete GPU and/or high-end CPU
 
 In the event that a machine does not meet the first two requirements but is able to meet the third requirement,
-the project can still be run with the help of the included Dockerfile. The image can be built and run with the
-following commands:
+the project can still be run with the help of the included Dockerfile. Be sure to install the NVIDIA Container Toolkit
+before continuing with the Docker container setup[^1]. Installation instructions can be found at:
+https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+
+The image can be built and run with the following commands:
 
 ```
 docker buildx build --ssh default=$SSH_AUTH_SOCK -t hospital .
@@ -56,7 +59,7 @@ If you have trouble getting the GUIs for RViz and Gazebo to open while in the co
 some of the steps on the page at the following link: http://wiki.ros.org/docker/Tutorials/GUI. Pay special attention
 to section 1.
 
-The Dockerfile currently only supports Nvidia GPUs. If you have a different kind of GPU, you may be able to find
+[^1]: The Dockerfile currently only supports Nvidia GPUs. If you have a different kind of GPU, you may be able to find
 information on how to integrate it into this project at the following link:
 http://wiki.ros.org/action/login/docker/Tutorials/Hardware%20Acceleration. The information that is provided there may
 be outdated, however, as is the case with the section on Nvidia GPUs.
