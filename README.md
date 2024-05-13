@@ -27,6 +27,40 @@ There is also a launch file for the project which uses the updated start coords 
 roslaunch hospital hospital.launch
 ```
 
+### Docker
+Three basic prerequisites must be met in order for a machine to successfully run this project:
+
+1. Ubuntu 20.04
+2. ROS Noetic
+3. Discrete GPU and/or high-end CPU
+
+In the event that a machine does not meet the first two requirements but is able to meet the third requirement,
+the project can still be run with the help of the included Dockerfile. The image can be built and run with the
+following commands:
+
+```
+docker buildx build --ssh default=$SSH_AUTH_SOCK -t hospital .
+docker run -it --gpus all --env="DISPLAY" --env="QT_X11_NO_MITSHM=1" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" hospital bash
+```
+
+Once inside the image, you can `cd` into the repository, source the environment, and (for example) begin mapping
+the hospital world:
+
+```
+cd se4es_project
+source devel/setup.bash
+roslaunch tiago_2dnav_gazebo tiago_mapping.launch public_sim:=true world:=hospital gzpose:="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 2.106882"
+```
+
+If you have trouble getting the GUIs for RViz and Gazebo to open while in the container, you may need to follow
+some of the steps on the page at the following link: http://wiki.ros.org/docker/Tutorials/GUI. Pay special attention
+to section 1.
+
+The Dockerfile currently only supports Nvidia GPUs. If you have a different kind of GPU, you may be able to find
+information on how to integrate it into this project at the following link:
+http://wiki.ros.org/action/login/docker/Tutorials/Hardware%20Acceleration. The information that is provided there may
+be outdated, however, as is the case with the section on Nvidia GPUs.
+
 # SE4ES_Project_2023
 ## Installation ROS noetic
 
