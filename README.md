@@ -43,7 +43,7 @@ The image can be built and run with the following commands:
 
 ```
 docker buildx build --ssh default=$SSH_AUTH_SOCK -t hospital .
-docker run -it --gpus all --env="DISPLAY" --env="QT_X11_NO_MITSHM=1" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" hospital bash
+docker run -it --rm --gpus all --env="DISPLAY" --env="QT_X11_NO_MITSHM=1" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" hospital bash
 ```
 
 Once inside the image, you can `cd` into the repository, source the environment, and (for example) begin mapping
