@@ -6,6 +6,29 @@ ENV PATH /usr/local/nvidia/bin:${PATH}
 ENV LD_LIBRARY_PATH /usr/local/nvidia/lib:/usr/local/nvidia/lib64:${LD_LIBRARY_PATH}
 ENV NVIDIA_DRIVER_CAPABILITIES=all
 
+RUN apt-get update && apt-get -y install tzdata
+
+RUN apt-get update \
+    && apt-get install -y build-essential \
+    gcc \
+    g++ \
+    gdb \
+    clang \
+    make \
+    ninja-build \
+    cmake \
+    autoconf \
+    automake \
+    libtool \
+    valgrind \
+    locales-all \
+    dos2unix \
+    rsync \
+    tar \
+    python \
+    python-dev \
+    && apt-get clean
+
 # Set up ROS package sources and set up the required keys.
 RUN apt-get update && \
     apt-get install -y lsb-release && \
