@@ -1,5 +1,8 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
+#include "tree_loader.h"
+
+using namespace BT;
 
 int main(int argc, char* argv[])
 {
@@ -8,7 +11,9 @@ int main(int argc, char* argv[])
 
 	BehaviorTreeFactory factory;
 
-	factory.registerSimpleAction("SomeSimpleActionNode", [](){ return NodeStatus::SUCCESS; });
+	factory.registerSimpleAction("SomeSimpleActionNode", [](TreeNode&){ return NodeStatus::SUCCESS; });
+
+    TreeLoader::register_trees(factory);
 
     ROS_INFO("Hello, World!");
 

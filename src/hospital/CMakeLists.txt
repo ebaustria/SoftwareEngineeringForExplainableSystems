@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(hospital)
 
+set(CMAKE_CXX_STANDARD 17)
+
 ## Compile as C++11, supported in ROS Kinetic and newer
 # add_compile_options(-std=c++11)
 
@@ -119,14 +121,14 @@ catkin_package(
 ## Specify additional locations of header files
 ## Your package locations should be listed before other locations
 include_directories(
-# include
+  include
   ${catkin_INCLUDE_DIRS}
 )
 
 ## Declare a C++ library
-# add_library(${PROJECT_NAME}
-#   src/${PROJECT_NAME}/hospital.cpp
-# )
+add_library(tree_loader
+  src/tree_loader.cpp
+)
 
 ## Add cmake target dependencies of the library
 ## as an example, code may need to be generated before libraries
@@ -150,7 +152,7 @@ add_executable(hospital_node src/hospital_node.cpp)
 # add_dependencies(${PROJECT_NAME}_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 
 ## Specify libraries to link a library or executable target against
-target_link_libraries(hospital_node ${catkin_LIBRARIES})
+target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader)
 
 #############
 ## Install ##
