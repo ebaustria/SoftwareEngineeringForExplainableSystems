@@ -18,7 +18,7 @@ AbstractTiagoTask* PriorityScheduler::dequeue() {
     return returnValue;
 }
 
-void PriorityScheduler::schedule() {
+void PriorityScheduler::run() {
     std::cout << "Beginning to schedule tasks..." << std::endl;
 
     while (!_queue.empty()) {

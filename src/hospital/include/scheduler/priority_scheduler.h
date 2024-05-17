@@ -29,7 +29,7 @@ class PriorityScheduler {
 
         AbstractTiagoTask* dequeue();
 
-        void schedule();
+        void run();
 };
 
 #endif //PRIORITY_SCHEDULER_H

@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
      * Add additional startup tasks here
      */
 
-    priorityScheduler.schedule(); // start the scheduling
+    priorityScheduler.run(); // start the scheduling
 
     /* Here be dragons */
     return 0;
