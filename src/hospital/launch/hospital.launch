@@ -7,4 +7,6 @@
         <arg name="map" value="$(find hospital)/map"/>
         <arg name="world" value="hospital"/>
     </include>
+
+    <node pkg="hospital" type="hospital_main" name="hospital_main" />
 </launch>
