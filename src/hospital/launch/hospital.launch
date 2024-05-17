@@ -9,5 +9,6 @@
         <arg name="gzpose" value="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 2.106882"/>
     </include>
 
-    <node name="hospital_node" pkg="hospital" type="hospital_node"/>
+<!-- TODO Maybe parameterize this for the time being. -->
+<!--     <node name="hospital_node" pkg="hospital" type="hospital_node"/> -->
 </launch>

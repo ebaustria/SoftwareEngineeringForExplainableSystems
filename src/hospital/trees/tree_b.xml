@@ -2,8 +2,8 @@
 
     <BehaviorTree ID="TreeB">
         <Sequence name="root">
-            <SomeSimpleActionNode />
-            <SomeSimpleActionNode />
+            <SomeSimpleActionNode is_terminal="false" is_execution_complete="{complete}" />
+            <SomeSimpleActionNode is_terminal="true" is_execution_complete="{complete}" />
         </Sequence>
     </BehaviorTree>
 

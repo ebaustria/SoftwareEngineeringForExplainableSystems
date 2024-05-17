@@ -108,10 +108,9 @@ find_package(catkin REQUIRED COMPONENTS
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES hospital
-#  CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs
-#  DEPENDS system_lib
+  INCLUDE_DIRS include
+  LIBRARIES tree_loader task nodes
+  CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs
 )
 
 ###########
@@ -129,6 +128,25 @@ include_directories(
 add_library(tree_loader
   src/tree_loader.cpp
 )
+target_link_libraries(tree_loader
+  ${catkin_LIBRARIES}
+)
+
+add_library(task
+  src/task.cpp
+)
+target_link_libraries(task
+  ${catkin_LIBRARIES}
+  tree_loader
+)
+
+add_library(nodes
+  ${catkin_LIBRARIES}
+  src/some_simple_action_node.cpp
+)
+target_link_libraries(nodes
+  ${catkin_LIBRARIES}
+)
 
 ## Add cmake target dependencies of the library
 ## as an example, code may need to be generated before libraries
@@ -139,7 +157,8 @@ add_library(tree_loader
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
-add_executable(hospital_node src/hospital_node.cpp)
+add_executable(hospital_node src/hospital_node.cpp src/task.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
+target_include_directories(hospital_node PRIVATE ${catkin_INCLUDE_DIRS})
 
 ## Rename C++ executable without prefix
 ## The above recommended prefix causes long target names, the following renames the
@@ -152,7 +171,7 @@ add_executable(hospital_node src/hospital_node.cpp)
 # add_dependencies(${PROJECT_NAME}_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 
 ## Specify libraries to link a library or executable target against
-target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader)
+target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader task nodes)
 
 #############
 ## Install ##
