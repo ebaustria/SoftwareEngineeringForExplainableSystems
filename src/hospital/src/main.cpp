@@ -5,15 +5,15 @@
 int main(int argc, char *argv[]) {
     ros::init(argc, argv, "hospital_main"); // create the node with the given arguments and a name
 
-    PriorityScheduler priorityScheduler = PriorityScheduler();
-    IdleTiagoTask idleTask = IdleTiagoTask("IDLE_TASK");
-    priorityScheduler.enqueue(&idleTask);
+    PriorityScheduler priority_scheduler;
+    IdleTiagoTask idle_task("IDLE_TASK");
+    priority_scheduler.enqueue(&idle_task);
 
     /*
      * Add additional startup tasks here
      */
 
-    priorityScheduler.run(); // start the scheduling
+    priority_scheduler.run(); // start the scheduling
 
     /* Here be dragons */
     return 0;

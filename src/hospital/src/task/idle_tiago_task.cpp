@@ -12,7 +12,6 @@ IdleTiagoTask::IdleTiagoTask(const std::string name) : TiagoTask(Priority::IDLE,
 }
 
 void IdleTiagoTask::execute(){
-
     TiagoTask::execute();
     ros::Time::init();
 

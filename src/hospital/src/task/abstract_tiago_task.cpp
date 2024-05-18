@@ -4,9 +4,7 @@ AbstractTiagoTask::AbstractTiagoTask(const Priority initial_priority) {
     _priority = initial_priority;
 }
 
-AbstractTiagoTask::~AbstractTiagoTask() {
-
-}
+AbstractTiagoTask::~AbstractTiagoTask() = default;
 
 
 
