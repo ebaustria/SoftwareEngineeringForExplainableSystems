@@ -148,10 +148,18 @@ target_link_libraries(nodes
   ${catkin_LIBRARIES}
 )
 
-## Add cmake target dependencies of the library
-## as an example, code may need to be generated before libraries
-## either from message generation or dynamic reconfigure
-# add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+set(hospital_scheduler_sources
+        src/scheduler/priority.cpp
+        src/scheduler/priority_scheduler.cpp
+)
+set(hospital_task_sources
+        src/task/abstract_tiago_task.cpp
+        src/task/tiago_task.cpp
+        src/task/idle_tiago_task.cpp
+)
+
+add_library(hospital_scheduler ${hospital_scheduler_sources})
+target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
@@ -159,71 +167,19 @@ target_link_libraries(nodes
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
 add_executable(hospital_node src/hospital_node.cpp src/task.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
 target_include_directories(hospital_node PRIVATE ${catkin_INCLUDE_DIRS})
-
-## Rename C++ executable without prefix
-## The above recommended prefix causes long target names, the following renames the
-## target back to the shorter version for ease of user use
-## e.g. "rosrun someones_pkg node" instead of "rosrun someones_pkg someones_pkg_node"
-# set_target_properties(${PROJECT_NAME}_node PROPERTIES OUTPUT_NAME node PREFIX "")
-
-## Add cmake target dependencies of the executable
-## same as for the library above
-# add_dependencies(${PROJECT_NAME}_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-
-## Specify libraries to link a library or executable target against
 target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader task nodes)
 
-#############
-## Install ##
-#############
+add_library(hospital_tasks ${hospital_task_sources})
+target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
-# all install targets should use catkin DESTINATION variables
-# See http://ros.org/doc/api/catkin/html/adv_user_guide/variables.html
+add_executable(hospital_main src/main.cpp)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} hospital_scheduler hospital_tasks)
 
-## Mark executable scripts (Python etc.) for installation
-## in contrast to setup.py, you can choose the destination
-# catkin_install_python(PROGRAMS
-#   scripts/my_python_script
-#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-# )
+###########
+## Test ###
+###########
 
-## Mark executables for installation
-## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_executables.html
-# install(TARGETS ${PROJECT_NAME}_node
-#   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-# )
-
-## Mark libraries for installation
-## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_libraries.html
-# install(TARGETS ${PROJECT_NAME}
-#   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-#   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-#   RUNTIME DESTINATION ${CATKIN_GLOBAL_BIN_DESTINATION}
-# )
-
-## Mark cpp header files for installation
-# install(DIRECTORY include/${PROJECT_NAME}/
-#   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
-#   FILES_MATCHING PATTERN "*.h"
-#   PATTERN ".svn" EXCLUDE
-# )
-
-## Mark other files for installation (e.g. launch and bag files, etc.)
-# install(FILES
-#   # myfile1
-#   # myfile2
-#   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
-# )
-
-#############
-## Testing ##
-#############
-
-## Add gtest based cpp test target and link libraries
-# catkin_add_gtest(${PROJECT_NAME}-test test/test_hospital.cpp)
-# if(TARGET ${PROJECT_NAME}-test)
-#   target_link_libraries(${PROJECT_NAME}-test ${PROJECT_NAME})
-# endif()
-
-## Add folders to be run by python nosetests
-# catkin_add_nosetests(test)
+if(CATKIN_ENABLE_TESTING)
+    catkin_add_gtest(hospital_scheduler-test test/scheduler/priority_scheduler_test.cpp)
+    target_link_libraries(hospital_scheduler-test ${catkin_LIBRARIES} gtest gtest_main hospital_scheduler hospital_tasks)
+endif ()
