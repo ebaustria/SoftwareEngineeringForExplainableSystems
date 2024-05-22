@@ -13,16 +13,8 @@ Task::Task(const char* name, Priority initial_priority, BehaviorTreeFactory& fac
     _description = description;
 }
 
-std::string Task::name() {
-    return _name;
-}
-
 std::string Task::description() {
     return _description;
-}
-
-void Task::name(std::string name) {
-    _name = std::move(name);
 }
 
 void Task::description(std::string description) {
@@ -32,6 +24,6 @@ void Task::description(std::string description) {
 void Task::execute() {
     std::cout << "Executing Task: " << _name << std::endl;
     if(!_description.empty()) {
-        std::cout << _name << " is being described as the following: " << _description << std::endl;
+        std::cout << _name << " has the following description: " << _description << std::endl;
     }
 }

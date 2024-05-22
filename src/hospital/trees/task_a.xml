@@ -1,6 +1,6 @@
 <root BTCPP_format="4">
 
-    <BehaviorTree ID="TreeA">
+    <BehaviorTree ID="TaskA">
         <Sequence name="root">
             <SomeSimpleActionNode is_terminal="false" is_execution_complete="{complete}" />
             <SomeSimpleActionNode is_terminal="true" is_execution_complete="{complete}" />

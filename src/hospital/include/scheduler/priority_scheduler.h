@@ -38,11 +38,13 @@ class PriorityScheduler {
         void enqueue(AbstractTask* tiago_task);
 
         /**
-         * Dequeues an TiagoTask thread-safe from the priority_queue
+         * Dequeues a TiagoTask thread-safe from the priority_queue
          * @return top element of the priority_queue, if the priority_queue is not empty
          * @return nullptr otherwise
          */
         AbstractTask* dequeue();
+
+        AbstractTask* top();
 
         /**
          * Checks if the priority_queue is empty, thread-safe
@@ -50,11 +52,6 @@ class PriorityScheduler {
          * @return false otherwise
          */
         bool is_empty();
-
-        /**
-         * Executes the scheduled tasks thread-safe, starts the PriorityScheduler
-         */
-        void run();
 };
 
 #endif //PRIORITY_SCHEDULER_H

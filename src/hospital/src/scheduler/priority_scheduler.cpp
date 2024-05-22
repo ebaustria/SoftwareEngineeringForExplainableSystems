@@ -28,16 +28,7 @@ bool PriorityScheduler::is_empty() {
     return _queue.empty();
 }
 
-
-void PriorityScheduler::run() {
-    std::cout << "Beginning to schedule tasks..." << std::endl;
-    std::unique_lock<std::mutex> unique_lock(_mutex_priority_queue);
-
-    while (!is_empty()) {
-        AbstractTask* current_task = dequeue();
-        current_task->execute();
-    }
-
-    std::cout << "PANIC: No more tasks in queue, node will stop!";
+AbstractTask *PriorityScheduler::top() {
+    std::lock_guard<std::mutex> lock(_mutex_priority_queue);
+    return _queue.top();
 }
-

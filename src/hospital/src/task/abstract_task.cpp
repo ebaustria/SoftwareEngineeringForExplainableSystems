@@ -9,6 +9,14 @@ AbstractTask::AbstractTask(const char* name, Priority initial_priority, Behavior
 
 AbstractTask::~AbstractTask() = default;
 
+std::string AbstractTask::name() {
+    return _name;
+}
+
+void AbstractTask::name(std::string name) {
+    _name = std::move(name);
+}
+
 NodeStatus AbstractTask::tick_tree() {
     ROS_INFO("TICKING TREE");
     return _tree.tickOnce();

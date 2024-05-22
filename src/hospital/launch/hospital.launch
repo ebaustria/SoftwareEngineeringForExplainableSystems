@@ -10,5 +10,5 @@
     </include>
 <!-- TODO Maybe parameterize this for the time being. -->
 <!--     <node name="hospital_node" pkg="hospital" type="hospital_node"/> -->
-    <node pkg="hospital" type="hospital_main" name="hospital_main" />
+<!--     <node pkg="hospital" type="hospital_main" name="hospital_main" /> -->
 </launch>

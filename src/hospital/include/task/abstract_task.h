@@ -17,6 +17,9 @@ public:
 
     virtual void execute() = 0;
 
+    std::string name();
+    void name(std::string name);
+
     NodeStatus tick_tree();
     Blackboard::Ptr get_blackboard();
 private:

@@ -160,12 +160,9 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
-add_executable(hospital_main src/main.cpp)
-target_link_libraries(hospital_main ${catkin_LIBRARIES} hospital_scheduler hospital_tasks)
-
-add_executable(hospital_node src/hospital_node.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
-target_include_directories(hospital_node PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader hospital_tasks nodes)
+add_executable(hospital_main src/main.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
+target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler nodes)
 
 ###########
 ## Test ###
