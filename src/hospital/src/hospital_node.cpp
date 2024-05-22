@@ -1,7 +1,8 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <deque>
-#include "task.h"
+#include "task/task.h"
+#include "scheduler/priority.h"
 #include "tree_loader.h"
 #include "tree_nodes/some_simple_action_node.h"
 
@@ -16,8 +17,8 @@ int main(int argc, char* argv[]) {
     factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
 
     TreeLoader::register_trees(factory);
-    Task task_a{factory, "TreeA"};
-    Task task_b{factory, "TreeB"};
+    Task task_a{"TreeA", Priority::LOW, factory};
+    Task task_b{"TreeB", Priority::HIGH, factory};
 
     std::deque<Task*> task_queue;
     task_queue.push_back(&task_a);

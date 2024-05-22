@@ -1,18 +1,18 @@
 #include <random>
-#include "task/idle_tiago_task.h"
+#include "task/idle_task.h"
 #include "ros/ros.h"
 
 #include <iostream>
 
-IdleTiagoTask::IdleTiagoTask(const std::string name) : TiagoTask(Priority::IDLE, name) {
+IdleTask::IdleTask(const char* name, BehaviorTreeFactory& factory) : Task(name, Priority::IDLE, factory) {
     description("This task is the IDLE Task. It should be the only one in the task queue. \n"
                 "If there is only the idle task left in the task queue, the idle task will be executed, "
                 "creating a specific amount of new random tasks. \n"
                 "Finally this task is reenqueued into the queue.");
 }
 
-void IdleTiagoTask::execute(){
-    TiagoTask::execute();
+void IdleTask::execute(){
+    Task::execute();
     ros::Time::init();
 
     std::random_device rd;

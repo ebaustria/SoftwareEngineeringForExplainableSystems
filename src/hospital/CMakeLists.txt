@@ -109,7 +109,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
   INCLUDE_DIRS include
-  LIBRARIES tree_loader task nodes
+  LIBRARIES tree_loader nodes
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs
 )
 
@@ -132,14 +132,6 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
-add_library(task
-  src/task.cpp
-)
-target_link_libraries(task
-  ${catkin_LIBRARIES}
-  tree_loader
-)
-
 add_library(nodes
   ${catkin_LIBRARIES}
   src/some_simple_action_node.cpp
@@ -153,9 +145,9 @@ set(hospital_scheduler_sources
         src/scheduler/priority_scheduler.cpp
 )
 set(hospital_task_sources
-        src/task/abstract_tiago_task.cpp
-        src/task/tiago_task.cpp
-        src/task/idle_tiago_task.cpp
+        src/task/abstract_task.cpp
+        src/task/task.cpp
+        src/task/idle_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})
@@ -165,15 +157,15 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
-add_executable(hospital_node src/hospital_node.cpp src/task.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
-target_include_directories(hospital_node PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader task nodes)
-
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp)
 target_link_libraries(hospital_main ${catkin_LIBRARIES} hospital_scheduler hospital_tasks)
+
+add_executable(hospital_node src/hospital_node.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
+target_include_directories(hospital_node PRIVATE ${catkin_INCLUDE_DIRS})
+target_link_libraries(hospital_node ${catkin_LIBRARIES} tree_loader hospital_tasks nodes)
 
 ###########
 ## Test ###

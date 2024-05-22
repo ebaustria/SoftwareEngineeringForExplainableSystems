@@ -5,18 +5,18 @@
 #include <mutex>
 #include <queue>
 #include <vector>
-#include "task/abstract_tiago_task.h"
+#include "task/abstract_task.h"
 
 
 struct Compare {
-    bool operator()(const AbstractTiagoTask* a, const AbstractTiagoTask* b) const {
+    bool operator()(const AbstractTask* a, const AbstractTask* b) const {
         return  a->priority() < b->priority();
     }
 };
 
 class PriorityScheduler {
     private:
-        std::priority_queue<AbstractTiagoTask*, std::vector<AbstractTiagoTask*>, Compare> _queue;
+        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _queue;
 
         std::mutex _mutex_priority_queue;
 
@@ -28,21 +28,21 @@ class PriorityScheduler {
          * Returns a copy of the priority_queue
          * @return copy of priority_queue
          */
-        std::priority_queue<AbstractTiagoTask*, std::vector<AbstractTiagoTask*>, Compare> priority_queue();
+        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> priority_queue();
 
 
         /**
          * Enqueues a new TiagoTask thread-safe into the priority_queue
          * @param tiago_task a new TiagoTask to enqueue
          */
-        void enqueue(AbstractTiagoTask* tiago_task);
+        void enqueue(AbstractTask* tiago_task);
 
         /**
          * Dequeues an TiagoTask thread-safe from the priority_queue
          * @return top element of the priority_queue, if the priority_queue is not empty
          * @return nullptr otherwise
          */
-        AbstractTiagoTask* dequeue();
+        AbstractTask* dequeue();
 
         /**
          * Checks if the priority_queue is empty, thread-safe

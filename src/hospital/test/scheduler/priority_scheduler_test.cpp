@@ -4,9 +4,9 @@
 #include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
 
-#include <task/tiago_task.h>
+#include <task/task.h>
 
-#include "task/abstract_tiago_task.h"
+#include "task/abstract_task.h"
 
 
 TEST(PrioritySchedulerTestSuite, EnqueueTaskTest) {
