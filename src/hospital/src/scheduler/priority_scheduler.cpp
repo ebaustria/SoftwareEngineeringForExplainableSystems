@@ -1,6 +1,7 @@
 #include "scheduler/priority_scheduler.h"
 
 #include <iostream>
+#include <task/idle_tiago_task.h>
 
 std::priority_queue<AbstractTiagoTask*, std::vector<AbstractTiagoTask*>, Compare>
     PriorityScheduler::priority_queue() {
@@ -31,7 +32,6 @@ bool PriorityScheduler::is_empty() {
 
 void PriorityScheduler::run() {
     std::cout << "Beginning to schedule tasks..." << std::endl;
-    std::unique_lock<std::mutex> unique_lock(_mutex_priority_queue);
 
     while (!is_empty()) {
         AbstractTiagoTask* current_task = dequeue();

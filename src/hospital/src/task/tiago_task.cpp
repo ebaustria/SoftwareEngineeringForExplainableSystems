@@ -2,12 +2,12 @@
 
 #include <iostream>
 
-TiagoTask::TiagoTask(const Priority initial_priority, const std::string name) : AbstractTiagoTask(initial_priority) {
+TiagoTask::TiagoTask(const Priority initial_priority, PriorityScheduler* priority_scheduler, const std::string name) : AbstractTiagoTask(initial_priority, priority_scheduler) {
     this->name(name);
     std::cout << "Created new Task: " << name << " with initial priority: " << static_cast<int>(initial_priority) << std::endl;
 }
 
-TiagoTask::TiagoTask(const Priority initial_priority, const std::string name, const std::string description) : TiagoTask(initial_priority, name) {
+TiagoTask::TiagoTask(const Priority initial_priority, PriorityScheduler* priority_scheduler, const std::string name, const std::string description) : TiagoTask(initial_priority, priority_scheduler, name) {
     this->description(description);
 }
 

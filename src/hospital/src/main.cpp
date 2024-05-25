@@ -6,8 +6,9 @@ int main(int argc, char *argv[]) {
     ros::init(argc, argv, "hospital_main"); // create the node with the given arguments and a name
 
     PriorityScheduler priority_scheduler;
-    IdleTiagoTask idle_task("IDLE_TASK");
-    priority_scheduler.enqueue(&idle_task);
+    IdleTiagoTask idle_tiago_task(&priority_scheduler, "IDLE_TASK");
+
+    priority_scheduler.enqueue(&idle_tiago_task);
 
     /*
      * Add additional startup tasks here

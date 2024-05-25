@@ -12,8 +12,8 @@ private:
     std::string _description;
 
 public:
-    TiagoTask(Priority initial_priority, std::string name);
-    TiagoTask(Priority initia_priority, std::string name, std::string description);
+    TiagoTask(Priority initial_priority, PriorityScheduler* priority_scheduler, std::string name);
+    TiagoTask(Priority initial_priority, PriorityScheduler* priority_scheduler, std::string name, std::string description);
 
     std::string name();
     std::string desctiption();
