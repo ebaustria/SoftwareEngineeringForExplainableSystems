@@ -7,7 +7,6 @@
 #include <vector>
 #include "task/abstract_task.h"
 
-
 struct Compare {
     bool operator()(const AbstractTask* a, const AbstractTask* b) const {
         return  a->priority() < b->priority();
