@@ -3,29 +3,32 @@
 
 #include "scheduler/priority.h"
 #include "behaviortree_cpp/bt_factory.h"
-#include "tree_loader.h"
 
 using namespace BT;
 
+class PriorityScheduler;
+
 class AbstractTask {
 public:
-    AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory);
+    AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
 
     virtual ~AbstractTask();
 
     [[nodiscard]] Priority priority() const { return _priority;}
 
-    virtual void execute() = 0;
+    PriorityScheduler* priority_scheduler;
+
+    virtual NodeStatus execute() = 0;
 
     std::string name();
     void name(std::string name);
 
-    NodeStatus tick_tree();
-    Blackboard::Ptr get_blackboard();
+    // NodeStatus tick_tree();
+    Blackboard::Ptr blackboard();
 private:
     Priority _priority;
-    Tree _tree;
 protected:
+    Tree _tree; // TODO: Probably better to put into Task Class?
     std::string _name;
 };
 

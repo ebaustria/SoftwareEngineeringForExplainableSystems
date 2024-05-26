@@ -11,13 +11,13 @@ private:
     std::string _description;
 
 public:
-    Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory);
-    Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, const std::string& description);
+    Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
+    Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler, const std::string& description);
 
     std::string description();
     void description(std::string description);
 
-    void execute() override;
+    NodeStatus execute() override;
 
 };
 

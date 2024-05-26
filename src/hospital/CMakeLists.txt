@@ -148,6 +148,7 @@ set(hospital_task_sources
         src/task/abstract_task.cpp
         src/task/task.cpp
         src/task/idle_task.cpp
+        src/task/introduce_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})

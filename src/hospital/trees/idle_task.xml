@@ -1,0 +1,10 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="IdleTask">
+        <Sequence name="root">
+        <!-- TODO Run execute method of IdleTask -->
+            <SomeSimpleActionNode is_terminal="true" is_execution_complete="{complete}" />
+        </Sequence>
+    </BehaviorTree>
+
+</root>

@@ -1,7 +1,7 @@
 #include "scheduler/priority_scheduler.h"
 
 #include <iostream>
-#include <task/idle_tiago_task.h>
+#include <task/idle_task.h>
 
 std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare>
     PriorityScheduler::priority_queue() {
@@ -38,6 +38,10 @@ void PriorityScheduler::run() {
     std::cout << "Beginning to schedule tasks..." << std::endl;
 
     while (!is_empty()) {
-        AbstractTiagoTask* current_task = dequeue();
+        AbstractTask* current_task = dequeue();
         current_task->execute();
     }
+
+    std::cout << "PANIC: No more tasks in queue, node will stop!";
+}
+

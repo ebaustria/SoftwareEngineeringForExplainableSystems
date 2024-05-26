@@ -1,12 +1,10 @@
 #include "task/introduce_task.h"
 #include <iostream>
 
-IntroduceTask::IntroduceTask(PriorityScheduler* priority_scheduler, std::string name) : TiagoTask(Priority::LOW, priority_scheduler, name) {
-
+IntroduceTask::IntroduceTask(PriorityScheduler* priority_scheduler, const char* name, BehaviorTreeFactory& factory) : Task(name, Priority::LOW, factory, priority_scheduler) {
 }
 
-void IntroduceTask::execute() {
+NodeStatus IntroduceTask::execute() {
     std::cout << "Executing Task: " << this->name() << std::endl;
-    TiagoTask::execute();
+    return Task::execute();
 }
-

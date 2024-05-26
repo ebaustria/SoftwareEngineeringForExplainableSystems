@@ -51,6 +51,12 @@ class PriorityScheduler {
          * @return false otherwise
          */
         bool is_empty();
+
+        /**
+         * Executes the scheduled tasks thread-safe, starts the PriorityScheduler
+         */
+        void run();
+
 };
 
 #endif //PRIORITY_SCHEDULER_H

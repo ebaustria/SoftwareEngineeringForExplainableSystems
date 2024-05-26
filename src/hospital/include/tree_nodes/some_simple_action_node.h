@@ -16,7 +16,7 @@ public:
         bool is_terminal = false;
         if (!getInput<bool>("is_terminal", is_terminal)) {
             std::cout << "is_terminal not received as input" << std::endl;
-            return BT::NodeStatus::FAILURE;
+            return NodeStatus::FAILURE;
         }
 
         if (is_terminal) {

@@ -1,15 +1,15 @@
-#ifndef INTRODUCE_YOURSELF_TASK_H
-#define INTRODUCE_YOURSELF_TASK_H
+#ifndef INTRODUCE_TASK_H
+#define INTRODUCE_TASK_H
 
-#include "task/tiago_task.h"
+#include "task/task.h"
 
-class IntroduceTask : public TiagoTask {
+class IntroduceTask : public Task {
 public:
-    IntroduceTask(PriorityScheduler* priority_scheduler, std::string name);
+    IntroduceTask(PriorityScheduler* priority_scheduler, const char* name, BehaviorTreeFactory& factory);
 
-    void execute() override;
+    NodeStatus execute() override;
 };
 
 
 
-#endif //INTRODUCE_YOURSELF_TASK_H
+#endif //INTRODUCE_TASK_H
