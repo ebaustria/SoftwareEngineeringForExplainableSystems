@@ -4,7 +4,11 @@
 AbstractTask::AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler) {
     _name = name;
     _priority = initial_priority;
+
+    // TODO: Causing problems when running tests as there are no trees
+    // We probably should create a separate method for the behaviour-tree attribute
     _tree = factory.createTree(name);
+
     this->priority_scheduler = priority_scheduler;
 }
 
