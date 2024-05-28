@@ -1,6 +1,6 @@
 #include <random>
 #include "task/idle_task.h"
-#include "task/introduce_task.h"
+#include "task/introduction_task.h"
 #include <scheduler/priority_scheduler.h>
 #include "ros/ros.h"
 
@@ -25,7 +25,7 @@ IdleTask::IdleTask(PriorityScheduler* priority_scheduler, const char* name, Beha
         }else {
             strcpy(name_buf, "TaskB");
         }
-        task_gate[i] = new IntroduceTask(priority_scheduler, name_buf, behavior_tree_factory);
+        task_gate[i] = new IntroductionTask(name_buf, behavior_tree_factory, priority_scheduler);
     }
 
     std::cout << sizeof task_gate / 64 << std::endl;

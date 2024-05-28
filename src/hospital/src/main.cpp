@@ -2,6 +2,8 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <deque>
 #include <task/idle_task.h>
+#include <task/introduction_task.h>
+#include <tree_nodes/introduction_action_node.h>
 
 #include "task/task.h"
 #include "scheduler/priority.h"
@@ -54,6 +56,7 @@ int main(int argc, char* argv[]) {
     /* Behavior tree setup */
 	BehaviorTreeFactory factory;
     factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
+    factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
@@ -61,10 +64,12 @@ int main(int argc, char* argv[]) {
     IdleTask idle_task(&priority_scheduler, "IdleTask", factory);
     Task task_a("TaskA", Priority::LOW, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
+    IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
 
-    priority_scheduler.enqueue(&idle_task); //TODO: Create a Tree for the Idle Task which should be just executing the execute method of the IdleTask class
+    //priority_scheduler.enqueue(&idle_task); //TODO: Create a Tree for the Idle Task which should be just executing the execute method of the IdleTask class
     priority_scheduler.enqueue(&task_a);
     priority_scheduler.enqueue(&task_b);
+    priority_scheduler.enqueue(&introduction_task);
 
     run(priority_scheduler);
 
