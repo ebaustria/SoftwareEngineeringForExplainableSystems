@@ -18,12 +18,11 @@ public:
 
     PriorityScheduler* priority_scheduler;
 
-    virtual NodeStatus execute() = 0;
+    virtual NodeStatus tick_tree() = 0;
 
     std::string name();
     void name(std::string name);
 
-    // NodeStatus tick_tree();
     Blackboard::Ptr blackboard();
 private:
     Priority _priority;

@@ -11,13 +11,14 @@ private:
     std::string _description;
 
 public:
+    // TODO Why do we pass the priority scheduler to all the tasks? It is only used in IdleTask but the other subclasses also have to receive it even though they don't need it.
     Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
     Task(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler, const std::string& description);
 
     std::string description();
     void description(std::string description);
 
-    NodeStatus execute() override;
+    NodeStatus tick_tree() override;
 
 };
 

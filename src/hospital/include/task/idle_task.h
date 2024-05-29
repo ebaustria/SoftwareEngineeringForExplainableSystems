@@ -15,7 +15,7 @@ public:
 
     Task* task_gate[_RANDOM_ARRAY_BUFFER_SIZE] = {};
 
-    NodeStatus execute() override;
+    NodeStatus tick_tree() override;
 };
 
 

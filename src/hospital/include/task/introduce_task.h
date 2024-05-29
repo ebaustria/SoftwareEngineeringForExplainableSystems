@@ -7,7 +7,7 @@ class IntroduceTask : public Task {
 public:
     IntroduceTask(PriorityScheduler* priority_scheduler, const char* name, BehaviorTreeFactory& factory);
 
-    NodeStatus execute() override;
+    NodeStatus tick_tree() override;
 };
 
 

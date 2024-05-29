@@ -33,15 +33,3 @@ AbstractTask *PriorityScheduler::top() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     return _queue.top();
 }
-
-void PriorityScheduler::run() {
-    std::cout << "Beginning to schedule tasks..." << std::endl;
-
-    while (!is_empty()) {
-        AbstractTask* current_task = dequeue();
-        current_task->execute();
-    }
-
-    std::cout << "PANIC: No more tasks in queue, node will stop!";
-}
-

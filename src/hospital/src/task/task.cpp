@@ -21,7 +21,7 @@ void Task::description(std::string description) {
     _description = std::move(description);
 }
 
-NodeStatus Task::execute() {
+NodeStatus Task::tick_tree() {
     std::cout << "Executing Task: " << _name << std::endl;
     if(!_description.empty()) {
         std::cout << _name << " has the following description: " << _description << std::endl;
