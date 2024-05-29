@@ -13,3 +13,4 @@ src/*
 !tutorial_se4es_XHRI
 !hospital_gazebo_test
 !hospital
+!hospital_msgs
