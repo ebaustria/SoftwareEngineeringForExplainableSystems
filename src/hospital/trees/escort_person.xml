@@ -1,0 +1,8 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="EscortPerson">
+        <MoveToGoal server_name="move_bot" goal="1.222;-1.707;0.0"
+                    orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
+    </BehaviorTree>
+
+</root>

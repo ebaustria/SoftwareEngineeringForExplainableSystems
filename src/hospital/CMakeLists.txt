@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(hospital)
+project(hospital LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -110,7 +110,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
   INCLUDE_DIRS include
-  LIBRARIES tree_loader nodes
+  LIBRARIES tree_loader move_bot nodes
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
 )
 
@@ -141,15 +141,23 @@ target_link_libraries(nodes
   ${catkin_LIBRARIES}
 )
 
+add_library(move_bot
+  src/tree_nodes/move_bot.cpp
+)
+target_link_libraries(move_bot
+  ${catkin_LIBRARIES}
+)
+
 set(hospital_scheduler_sources
-        src/scheduler/priority.cpp
-        src/scheduler/priority_scheduler.cpp
+  src/scheduler/priority.cpp
+  src/scheduler/priority_scheduler.cpp
 )
 set(hospital_task_sources
-        src/task/abstract_task.cpp
-        src/task/task.cpp
-        src/task/idle_task.cpp
-        src/task/introduce_task.cpp
+  src/task/abstract_task.cpp
+  src/task/task.cpp
+  src/task/idle_task.cpp
+  src/task/introduce_task.cpp
+  src/task/escort_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})
@@ -164,7 +172,11 @@ target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler nodes)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler nodes move_bot)
+
+add_executable(movement_action_server src/movement_action_server.cpp)
+target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS})
+target_link_libraries(movement_action_server ${catkin_LIBRARIES})
 
 ###########
 ## Test ###
