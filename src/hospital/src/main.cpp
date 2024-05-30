@@ -1,6 +1,7 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
-#include <task/idle_task.h>
+#include <tf/transform_listener.h>
+#include "task/idle_task.h"
 #include "task/task.h"
 #include "task/escort_task.h"
 #include "scheduler/priority.h"
@@ -12,12 +13,25 @@
 
 using namespace BT;
 
-void run(PriorityScheduler& priority_scheduler) {
+void update_position(tf::TransformListener& listener, tf::StampedTransform& transform) {
+    try {
+        ros::Time now = ros::Time::now();
+        listener.waitForTransform("/map", "/base_footprint", now, ros::Duration(10.0));
+        listener.lookupTransform("/map", "/base_footprint", now, transform);
+    }
+    catch (tf::TransformException ex) {
+        ROS_ERROR("%s", ex.what());
+        ros::Duration(1.0).sleep();
+    }
+}
+
+void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, tf::StampedTransform& current_transform) {
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
     while (ros::ok() && !priority_scheduler.is_empty() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
         ros::spinOnce();
+        update_position(listener, current_transform);
 
         // Only set new current task if last task is finished
         if (!current_task) {
@@ -52,11 +66,21 @@ void run(PriorityScheduler& priority_scheduler) {
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
+    tf::TransformListener tf_listener;
+    tf::StampedTransform current_transform;
+    update_position(tf_listener, current_transform);
 
     /* Behavior tree setup */
 	BehaviorTreeFactory factory;
     factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
+    factory.registerSimpleCondition("AtStartPoint",
+    [&current_transform](TreeNode&){
+        if (1) {
+            return NodeStatus::SUCCESS;
+        }
+        return NodeStatus::FAILURE;
+    });
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
@@ -71,7 +95,7 @@ int main(int argc, char* argv[]) {
     priority_scheduler.enqueue(&task_b);
     priority_scheduler.enqueue(&escort_task);
 
-    run(priority_scheduler);
+    run(priority_scheduler, tf_listener, current_transform);
 
     ROS_INFO("Tree execution finished.");
 
