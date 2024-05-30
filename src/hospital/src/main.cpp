@@ -3,6 +3,7 @@
 #include <deque>
 #include <task/idle_task.h>
 #include <task/introduction_task.h>
+#include <tree_nodes/idle_action_node.h>
 #include <tree_nodes/introduction_action_node.h>
 
 #include "task/task.h"
@@ -24,19 +25,21 @@ void run(PriorityScheduler& priority_scheduler) {
         if (!current_task) {
             current_task = priority_scheduler.dequeue();
         }
-        // TODO: Consider pushing the tick_tree() method and its contents into the execute method of a task
-        // TODO: The execute method should be the method that will be ran after the task has been dequeued
-        // This can be combined with the 'TODO' below
         status = current_task->execute();
 
         Blackboard::Ptr blackboard = current_task->blackboard();
         std::vector<StringView> keys = blackboard->getKeys();
 
+        /*
         if (!keys.empty() && blackboard->get<bool>("complete") && isStatusCompleted(status)) {
 //        if (isStatusCompleted(status)) {
            // AbstractTask* dequeued_task = priority_scheduler.dequeue();
             current_task = nullptr;
-            // std::cout << "Dequeuing task with name " << dequeued_task->name() << std::endl;
+        }
+        */
+
+        if(isStatusCompleted(status)) {
+            current_task = nullptr;
         }
 
         if (!priority_scheduler.is_empty()) {
@@ -44,8 +47,7 @@ void run(PriorityScheduler& priority_scheduler) {
         }
 
         ros::Duration sleep_time(1);
-        std::cout << "Sleeping" << std::endl;
-        sleep_time.sleep();
+        bool sleep = sleep_time.sleep();
     }
 }
 
@@ -57,19 +59,20 @@ int main(int argc, char* argv[]) {
 	BehaviorTreeFactory factory;
     factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
     factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
+    factory.registerNodeType<IdleActionNode>("IdleActionNode");
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    IdleTask idle_task(&priority_scheduler, "IdleTask", factory);
-    Task task_a("TaskA", Priority::LOW, factory, &priority_scheduler);
+    IdleTask idle_task("IdleTask", factory, &priority_scheduler);
+    Task task_a("TaskA", Priority::MEDIUM, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
     IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
 
-    //priority_scheduler.enqueue(&idle_task); //TODO: Create a Tree for the Idle Task which should be just executing the execute method of the IdleTask class
+    priority_scheduler.enqueue(&idle_task);
     priority_scheduler.enqueue(&task_a);
     priority_scheduler.enqueue(&task_b);
-    priority_scheduler.enqueue(&introduction_task);
+    //priority_scheduler.enqueue(&introduction_task);
 
     run(priority_scheduler);
 

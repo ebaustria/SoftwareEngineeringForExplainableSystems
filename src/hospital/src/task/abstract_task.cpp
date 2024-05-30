@@ -1,4 +1,3 @@
-#include "ros/ros.h"
 #include "task/abstract_task.h"
 
 AbstractTask::AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler) {

@@ -136,6 +136,7 @@ add_library(nodes
   ${catkin_LIBRARIES}
         src/tree_nodes/some_simple_action_node.cpp
         src/tree_nodes/introduction_action_node.cpp
+        src/tree_nodes/idle_action_node.cpp
 
 )
 target_link_libraries(nodes

@@ -12,9 +12,9 @@ public:
 
 private:
     const std::string _introduction_text =
-            "Hello, I'm MedBot 2074, an automated assistant here to support patients and medical staff.\n"
+            "Hello, I'm Tiago, an automated assistant here to support patients and medical staff.\n"
             "I monitor patients, manage medications, facilitate communication and respect everyone's privacy and dignity.\n"
-            "If you have any questions or need assistance, feel free to ask.";
+            "If you have any questions or need assistance, feel free to ask me or the supervisor.\n";
 
 };
 

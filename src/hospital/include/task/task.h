@@ -5,6 +5,7 @@
 
 #include "task/abstract_task.h"
 #include "scheduler/priority.h"
+#include "ros/ros.h";
 
 class Task : public AbstractTask {
 private:

@@ -4,9 +4,7 @@ IntroductionActionNode::IntroductionActionNode(const std::string &name, const BT
 
 BT::NodeStatus IntroductionActionNode::tick() {
     std::cout << "+--------------------------------+" << std::endl;
-    std::cout << std::endl;
     std::cout << _introduction_text << std::endl;
-    std::cout << std::endl;
     std::cout << "+--------------------------------+" << std::endl;
     return BT::NodeStatus::SUCCESS;
 }
