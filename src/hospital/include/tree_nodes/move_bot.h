@@ -4,25 +4,14 @@
 #include "tree_nodes/ros_action_node.h"
 #include "common_structs.h"
 #include <hospital_msgs/MoveRobotAction.h>
+#include "nav_utils.h"
 
 using namespace BT;
-
-inline bool check_dim_proximity(double pos_dim, double goal_dim) {
-    return std::abs(pos_dim - goal_dim) < 0.15;
-}
 
 class MoveBot: public RosActionNode<hospital_msgs::MoveRobotAction> {
 public:
     MoveBot(ros::NodeHandle& handle, const std::string& name, const NodeConfiguration & conf):
             RosActionNode<hospital_msgs::MoveRobotAction>(handle, name, conf) {}
-
-    [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos) const {
-        bool x_reached = check_dim_proximity(current_pos.pose.position.x, expected_result.x);
-        bool y_reached = check_dim_proximity(current_pos.pose.position.y, expected_result.y);
-        bool z_reached = check_dim_proximity(current_pos.pose.position.z, expected_result.z);
-
-        return x_reached && y_reached && z_reached;
-    }
 
     static PortsList providedPorts() {
         return {
@@ -68,7 +57,7 @@ public:
         move_bot_result.y = res.end_position.pose.position.y;
         move_bot_result.z = res.end_position.pose.position.z;
 
-        bool reached = check_goal_reached(res.end_position);
+        bool reached = check_goal_reached(res.end_position, expected_result);
 
         if (reached) {
             setOutput<Position3D>("end_location", move_bot_result);

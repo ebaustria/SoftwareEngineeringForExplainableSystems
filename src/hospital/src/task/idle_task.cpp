@@ -40,7 +40,7 @@ IdleTask::~IdleTask() {
 
 
 NodeStatus IdleTask::tick_tree(){
-
+    /*
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> dis(0, 9);
@@ -56,6 +56,7 @@ NodeStatus IdleTask::tick_tree(){
     sleep_rate.sleep();
 
     std::cout << "Tasks created in total: " << task_counter << std::endl;
+    */
 
     // Enqueue into priority queue
     this->priority_scheduler->enqueue(this);

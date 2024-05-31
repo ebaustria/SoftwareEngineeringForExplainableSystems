@@ -1,6 +1,7 @@
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <tf/transform_listener.h>
+#include "nav_utils.h"
 #include "task/idle_task.h"
 #include "task/task.h"
 #include "task/escort_task.h"
@@ -13,25 +14,39 @@
 
 using namespace BT;
 
-void update_position(tf::TransformListener& listener, tf::StampedTransform& transform) {
+void update_position(tf::TransformListener& listener, geometry_msgs::PoseStamped& pose_stamped, ros::Publisher& pose_pub) {
+    tf::StampedTransform transform;
     try {
-        ros::Time now = ros::Time::now();
-        listener.waitForTransform("/map", "/base_footprint", now, ros::Duration(10.0));
-        listener.lookupTransform("/map", "/base_footprint", now, transform);
+        listener.waitForTransform("/map", "/base_footprint", ros::Time(0), ros::Duration(10.0));
+        listener.lookupTransform("/map", "/base_footprint", ros::Time(0), transform);
     }
     catch (tf::TransformException ex) {
         ROS_ERROR("%s", ex.what());
         ros::Duration(1.0).sleep();
     }
+
+    pose_stamped.header.stamp = ros::Time::now();
+    pose_stamped.header.frame_id = "base_footprint";
+
+    pose_stamped.pose.position.x = transform.getOrigin().x();
+    pose_stamped.pose.position.y = transform.getOrigin().y();
+    pose_stamped.pose.position.z = transform.getOrigin().z();
+
+    pose_stamped.pose.orientation.x = transform.getRotation().x();
+    pose_stamped.pose.orientation.y = transform.getRotation().y();
+    pose_stamped.pose.orientation.z = transform.getRotation().z();
+    pose_stamped.pose.orientation.w = transform.getRotation().w();
+
+    pose_pub.publish(pose_stamped);
 }
 
-void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, tf::StampedTransform& current_transform) {
+void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, geometry_msgs::PoseStamped& pose_stamped, ros::Publisher& pose_pub) {
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
     while (ros::ok() && !priority_scheduler.is_empty() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
         ros::spinOnce();
-        update_position(listener, current_transform);
+        update_position(listener, pose_stamped, pose_pub);
 
         // Only set new current task if last task is finished
         if (!current_task) {
@@ -50,7 +65,6 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         if (isStatusCompleted(status)) {
            // AbstractTask* dequeued_task = priority_scheduler.dequeue();
             current_task = nullptr;
-            // std::cout << "Dequeuing task with name " << dequeued_task->name() << std::endl;
         }
 
         if (!priority_scheduler.is_empty()) {
@@ -58,7 +72,6 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         }
 
         ros::Duration sleep_time(1);
-        std::cout << "Sleeping" << std::endl;
         sleep_time.sleep();
     }
 }
@@ -66,19 +79,24 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
+    ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
     tf::TransformListener tf_listener;
-    tf::StampedTransform current_transform;
-    update_position(tf_listener, current_transform);
+    geometry_msgs::PoseStamped current_pos;
+    update_position(tf_listener, current_pos, pose_pub);
 
     /* Behavior tree setup */
 	BehaviorTreeFactory factory;
     factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
+    RegisterRosAction<MoveBot>(factory, "MoveToStart", nh);
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
     factory.registerSimpleCondition("AtStartPoint",
-    [&current_transform](TreeNode&){
-        if (1) {
+    [&current_pos](TreeNode&) {
+        // TODO Get rid of this
+        Position3D start_point{ 3.98, -2.47, 0.0 };
+        if (check_goal_reached(current_pos, start_point)) {
             return NodeStatus::SUCCESS;
         }
+
         return NodeStatus::FAILURE;
     });
     TreeLoader::register_trees(factory);
@@ -86,7 +104,7 @@ int main(int argc, char* argv[]) {
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
     IdleTask idle_task(&priority_scheduler, "IdleTask", factory);
-    EscortTask escort_task("EscortPerson", Priority::MEDIUM, factory, &priority_scheduler, "empty description");
+    EscortTask escort_task("EscortPerson", Priority::MEDIUM, factory, &priority_scheduler);
     Task task_a("TaskA", Priority::LOW, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
 
@@ -95,7 +113,7 @@ int main(int argc, char* argv[]) {
     priority_scheduler.enqueue(&task_b);
     priority_scheduler.enqueue(&escort_task);
 
-    run(priority_scheduler, tf_listener, current_transform);
+    run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
     ROS_INFO("Tree execution finished.");
 

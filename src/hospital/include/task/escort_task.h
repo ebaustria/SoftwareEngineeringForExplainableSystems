@@ -8,7 +8,7 @@
 
 class EscortTask : public Task {
 public:
-    EscortTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler, const std::string& description);
+    EscortTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
 };
 
 #endif //ESCORT_TASK_H
