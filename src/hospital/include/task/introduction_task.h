@@ -3,9 +3,9 @@
 
 #include "task/task.h"
 
-class IntroduceTask : public Task {
+class IntroductionTask : public Task {
 public:
-    IntroduceTask(PriorityScheduler* priority_scheduler, const char* name, BehaviorTreeFactory& factory);
+    IntroductionTask(const char* name,  BehaviorTreeFactory& factory,  PriorityScheduler* priority_scheduler);
 
     NodeStatus execute() override;
 };

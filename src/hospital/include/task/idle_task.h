@@ -8,7 +8,7 @@ class IdleTask : public Task {
 private:
     static constexpr int _RANDOM_ARRAY_BUFFER_SIZE = 10;
 public:
-    IdleTask(PriorityScheduler* priority_scheduler, const char* name, BehaviorTreeFactory& behavior_tree_factory);
+    IdleTask(const char* name, BehaviorTreeFactory& behavior_tree_factory, PriorityScheduler* priority_scheduler);
     ~IdleTask() override;
 
     int task_counter = 0;
