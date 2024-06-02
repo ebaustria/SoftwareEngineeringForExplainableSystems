@@ -76,7 +76,7 @@ int main(int argc, char* argv[]) {
 
     run(priority_scheduler);
 
-    ROS_INFO("Tree execution finished.");
+    ROS_WARN("Tree execution finished!");
 
     return 0;
 }
