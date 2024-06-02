@@ -67,12 +67,14 @@ int main(int argc, char* argv[]) {
     IdleTask idle_task("IdleTask", factory, &priority_scheduler);
     Task task_a("TaskA", Priority::MEDIUM, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
-    IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
 
+    // TODO: Remove the next two (second) line to disable idle task and its functionality to create random tasks
+    IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
     priority_scheduler.enqueue(&idle_task);
+
     priority_scheduler.enqueue(&task_a);
     priority_scheduler.enqueue(&task_b);
-    //priority_scheduler.enqueue(&introduction_task);
+    priority_scheduler.enqueue(&introduction_task);
 
     run(priority_scheduler);
 
