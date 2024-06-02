@@ -62,17 +62,9 @@ int main(int argc, char* argv[]) {
     Task task_a("TaskA", Priority::LOW, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
 
-    priority_scheduler.enqueue(&idle_task); //TODO: Create a Tree for the Idle Task which should be just executing the execute method of the IdleTask class
     priority_scheduler.enqueue(&task_a);
+    priority_scheduler.enqueue(&idle_task);
     priority_scheduler.enqueue(&task_b);
-
-    ROS_WARN("Name of Tasks: ");
-    std::cout << priority_scheduler.size() << std::endl;
-    std::cout << "---------------------" << std::endl;
-    for(int i = 0; i < priority_scheduler.size(); i++){
-        std::cout << priority_scheduler.index(i)->name() << std::endl;
-    }
-    std::cout << "---------------------" << std::endl;
 
     run(priority_scheduler);
 

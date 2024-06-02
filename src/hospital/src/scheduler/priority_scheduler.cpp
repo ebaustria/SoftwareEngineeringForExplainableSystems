@@ -34,6 +34,7 @@ int PriorityScheduler::size() {
     return static_cast<int>(_queue.size());
 }
 
+/*
 AbstractTask *PriorityScheduler::index(const int index) {
     if(index < 0 || index > _queue.size() - 1) {
         throw std::out_of_range("Invalid parameter index: " + std::to_string(index));
@@ -41,13 +42,15 @@ AbstractTask *PriorityScheduler::index(const int index) {
 
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
 
-    boost::heap::priority_queue<AbstractTask*, boost::heap::compare<Compare>>::iterator queue_iterator = _queue.begin();
+
     std::advance(queue_iterator, index);
 
     AbstractTask* return_value = *queue_iterator;
 
-    return return_value;
+
+    return nullptr;
 }
+*/
 
 AbstractTask *PriorityScheduler::top() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);

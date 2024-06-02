@@ -3,7 +3,6 @@
 #define PRIORITY_SCHEDULER_H
 
 #include <mutex>
-#include <boost/heap/priority_queue.hpp>
 #include "task/abstract_task.h"
 
 struct Compare {
@@ -26,7 +25,7 @@ struct HistoryTask {
 
 class PriorityScheduler {
     private:
-        boost::heap::priority_queue<AbstractTask*, boost::heap::compare<Compare>> _queue;
+        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _queue;
 
         std::mutex _mutex_priority_queue;
         std::mutex _mutex_history;
