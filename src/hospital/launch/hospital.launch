@@ -4,9 +4,9 @@
     <include file="$(find tiago_2dnav_gazebo)/launch/tiago_navigation.launch">
         <arg name="public_sim" value="true"/>
         <!-- Map needs to be created by the robot -->
-        <arg name="map" value="$(find hospital)/map"/>
+        <arg name="map" value="$(find hospital)/updated_map"/>
         <arg name="world" value="hospital"/>
-        <arg name="gzpose" value="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 2.106882"/>
+        <arg name="gzpose" value="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 1.5708"/>
     </include>
 <!-- TODO Maybe parameterize this for the time being. -->
 <!--     <node name="hospital_node" pkg="hospital" type="hospital_node"/> -->

@@ -2,13 +2,27 @@
 #define ESCORT_TASK_H
 
 #include <string>
+#include "gazebo_msgs/ModelStates.h"
 
+#include "common_structs.h"
+#include "nav_utils.h"
 #include "task/task.h"
 #include "scheduler/priority.h"
 
 class EscortTask : public Task {
 public:
-    EscortTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
+    EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, std::shared_ptr<gazebo_msgs::ModelStates>& model_states,
+    Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
+
+    std::string start_location();
+    std::string goal_location();
+
+    NodeStatus tick_tree() override;
+    void set_blackboard_values();
+private:
+    std::string _start_location;
+    std::string _goal_location;
+    std::shared_ptr<gazebo_msgs::ModelStates> _model_states;
 };
 
 #endif //ESCORT_TASK_H

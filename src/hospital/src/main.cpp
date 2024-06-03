@@ -1,3 +1,4 @@
+#include <memory>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
 #include <tf/transform_listener.h>
@@ -11,6 +12,7 @@
 #include "tree_nodes/some_simple_action_node.h"
 #include "tree_nodes/ros_action_node.h"
 #include "tree_nodes/move_bot.h"
+#include "gazebo_msgs/ModelStates.h"
 
 using namespace BT;
 
@@ -79,7 +81,11 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
+    std::shared_ptr<gazebo_msgs::ModelStates> model_states = std::make_shared<gazebo_msgs::ModelStates>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
+    ros::Subscriber gazebo_model_sub = nh.subscribe<gazebo_msgs::ModelStates>("gazebo/model_states", 1000, [&model_states](const gazebo_msgs::ModelStates::ConstPtr& msg) {
+        *model_states = *msg;
+    });
     tf::TransformListener tf_listener;
     geometry_msgs::PoseStamped current_pos;
     update_position(tf_listener, current_pos, pose_pub);
@@ -92,7 +98,7 @@ int main(int argc, char* argv[]) {
     factory.registerSimpleCondition("AtStartPoint",
     [&current_pos](TreeNode&) {
         // TODO Get rid of this
-        Position3D start_point{ 3.98, -2.47, 0.0 };
+        Position3D start_point{ -6.394, 0.815, 0.0 };
         if (check_goal_reached(current_pos, start_point)) {
             return NodeStatus::SUCCESS;
         }
@@ -104,7 +110,7 @@ int main(int argc, char* argv[]) {
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
     IdleTask idle_task(&priority_scheduler, "IdleTask", factory);
-    EscortTask escort_task("EscortPerson", Priority::MEDIUM, factory, &priority_scheduler);
+    EscortTask escort_task("EscortPerson", "OpScrubs_2", "VendingMachine_1", model_states, Priority::MEDIUM, factory, &priority_scheduler);
     Task task_a("TaskA", Priority::LOW, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
 

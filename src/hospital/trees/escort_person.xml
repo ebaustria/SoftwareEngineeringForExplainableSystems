@@ -4,10 +4,10 @@
         <Sequence>
             <Fallback>
                 <AtStartPoint />
-                <MoveToStart server_name="move_bot" goal="3.98;-2.47;0.0"
+                <MoveToStart server_name="move_bot" goal="{start_goal}"
                     orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
             </Fallback>
-            <MoveToGoal server_name="move_bot" goal="1.222;-1.707;0.0"
+            <MoveToGoal server_name="move_bot" goal="{end_goal}"
                         orientation="0.0;0.0;-0.212;0.977" end_location="{end_loc}" />
         </Sequence>
     </BehaviorTree>

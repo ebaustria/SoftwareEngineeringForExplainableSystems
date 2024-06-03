@@ -14,7 +14,7 @@ public:
 
     virtual ~AbstractTask();
 
-    [[nodiscard]] Priority priority() const { return _priority;}
+    [[nodiscard]] Priority priority() const { return _priority; }
 
     PriorityScheduler* priority_scheduler;
 

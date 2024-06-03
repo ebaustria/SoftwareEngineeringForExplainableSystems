@@ -17,6 +17,7 @@ find_package(catkin REQUIRED COMPONENTS
   rospy
   tf
   std_msgs
+  gazebo_msgs
   hospital_msgs
 )
 
