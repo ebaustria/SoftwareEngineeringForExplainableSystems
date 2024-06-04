@@ -3,15 +3,12 @@
 struct NavData {
     double x_offset;
     double y_offset;
-    double or_x;
-    double or_y;
-    double or_z;
-    double or_w;
+    Orientation orientation;
 };
 
 std::map<std::string, NavData> nav_data_map{
-    { "OpScrubs_2", { -1.0, 0.0, 0.0, 0.0, 0.0, 1.0 } },
-    { "VendingMachine_1", { 0.0, -1.0, 0.0, 0.0, 1.0, 1.0 } },
+    { "OpScrubs_2", { -1.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "VendingMachine_1", { 0.0, -1.0, { 0.0, 0.0, 1.0, 1.0 } } },
 };
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
@@ -40,8 +37,8 @@ std::string position_string(std::string goal_name, geometry_msgs::Point& point) 
 }
 
 std::string orientation_string(std::string goal_name) {
-    NavData goal_data = nav_data_map.find(goal_name)->second;
-    return std::to_string(goal_data.or_x) + ";" + std::to_string(goal_data.or_y) + ";" + std::to_string(goal_data.or_z) + ";" + std::to_string(goal_data.or_w);
+    Orientation orientation = nav_data_map.find(goal_name)->second.orientation;
+    return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);
 }
 
 double round_coord(double value) {
