@@ -17,7 +17,7 @@ TEST(PrioritySchedulerTestSuite, EnqueueTaskTest) {
     Task mock_task("Medium-Task", Priority::MEDIUM, factory, &scheduler);
     scheduler.enqueue(&mock_task);
 
-    ASSERT_EQ(1, scheduler.priority_queue().size());
+    ASSERT_EQ(1, scheduler.size());
 }
 
 TEST(PrioritySchedulerTestSuite, DequeueTaskTest) {
@@ -27,7 +27,7 @@ TEST(PrioritySchedulerTestSuite, DequeueTaskTest) {
     scheduler.enqueue(&mock_task);
     AbstractTask* next_task = scheduler.dequeue();
 
-    ASSERT_EQ(0, scheduler.priority_queue().size());
+    ASSERT_EQ(0, scheduler.size());
     ASSERT_NE(nullptr, next_task);
 }
 
@@ -45,19 +45,19 @@ TEST(PrioritySchedulerTestSuite, CorrectSortedAndOrderedTest) {
     scheduler.enqueue(&mock_task_high);
     scheduler.enqueue(&mock_task_emergency);
 
-    ASSERT_EQ(Priority::EMERGENCY, scheduler.priority_queue().top()->priority());
+    ASSERT_EQ(Priority::EMERGENCY, scheduler.top()->priority());
     scheduler.dequeue();
 
-    ASSERT_EQ(Priority::HIGH, scheduler.priority_queue().top()->priority());
+    ASSERT_EQ(Priority::HIGH, scheduler.top()->priority());
     scheduler.dequeue();
 
-    ASSERT_EQ(Priority::MEDIUM, scheduler.priority_queue().top()->priority());
+    ASSERT_EQ(Priority::MEDIUM, scheduler.top()->priority());
     scheduler.dequeue();
 
-    ASSERT_EQ(Priority::LOW, scheduler.priority_queue().top()->priority());
+    ASSERT_EQ(Priority::LOW, scheduler.top()->priority());
     scheduler.dequeue();
 
-    ASSERT_EQ(Priority::IDLE, scheduler.priority_queue().top()->priority());
+    ASSERT_EQ(Priority::IDLE, scheduler.top()->priority());
     scheduler.dequeue();
 
     // TODO: Check that if more than one of a Task with the same priority are in
@@ -76,5 +76,5 @@ TEST(PrioritySchedulerTestSuite, CorrectSortedAndOrderedTest) {
     scheduler.dequeue(); // Dequeue first emergency mock task
 
     // Check that second emergency mock task matches
-    ASSERT_EQ("Emergency-Task-2", dynamic_cast<Task*>(scheduler.priority_queue().top())->name());
+    ASSERT_EQ("Emergency-Task-2", dynamic_cast<Task*>(scheduler.top())->name());
 }

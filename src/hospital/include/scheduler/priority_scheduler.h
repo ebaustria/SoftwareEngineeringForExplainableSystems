@@ -3,8 +3,6 @@
 #define PRIORITY_SCHEDULER_H
 
 #include <mutex>
-#include <queue>
-#include <vector>
 #include "task/abstract_task.h"
 
 struct Compare {
@@ -13,22 +11,37 @@ struct Compare {
     }
 };
 
+struct HistoryTask {
+    HistoryTask(const std::string& name, const Priority priority, const NodeStatus status) {
+        this->name = name;
+        this->priority = priority;
+        this->status = status;
+    }
+
+    std::string name;
+    Priority priority;
+    NodeStatus status;
+};
+
 class PriorityScheduler {
     private:
         std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _queue;
 
         std::mutex _mutex_priority_queue;
+        std::mutex _mutex_history;
+
+        std::deque<HistoryTask> _history;
 
     public:
         PriorityScheduler() = default;
         PriorityScheduler(const PriorityScheduler&) = delete;
 
         /**
-         * Returns a copy of the priority_queue
-         * @return copy of priority_queue
-         */
-        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> priority_queue();
-
+        * Returns a copy of the history.
+        * The last task executed is the first element in the history deque.
+        * @return copy of history
+        */
+        std::deque<HistoryTask> history();
 
         /**
          * Enqueues a new TiagoTask thread-safe into the priority_queue
@@ -43,6 +56,8 @@ class PriorityScheduler {
          */
         AbstractTask* dequeue();
 
+        AbstractTask* index(int index);
+
         AbstractTask* top();
 
         /**
@@ -51,6 +66,12 @@ class PriorityScheduler {
          * @return false otherwise
          */
         bool is_empty();
+
+        /**
+        * Returns the size of the priority_queue.
+        * @return size of priority_queue as int
+        */
+        int size();
 };
 
 #endif //PRIORITY_SCHEDULER_H

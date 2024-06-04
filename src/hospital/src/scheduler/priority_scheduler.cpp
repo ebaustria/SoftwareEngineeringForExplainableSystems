@@ -3,11 +3,6 @@
 #include <iostream>
 #include <task/idle_task.h>
 
-std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare>
-    PriorityScheduler::priority_queue() {
-    return _queue; // Copy of queue to make _queue readonly from outside
-}
-
 void PriorityScheduler::enqueue(AbstractTask* tiago_task) {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     _queue.push(tiago_task);
@@ -24,10 +19,38 @@ AbstractTask* PriorityScheduler::dequeue() {
     return return_value;
 }
 
+std::deque<HistoryTask> PriorityScheduler::history() {
+    std::lock_guard<std::mutex> lock(_mutex_history);
+    return _history;
+}
+
 bool PriorityScheduler::is_empty() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     return _queue.empty();
 }
+
+int PriorityScheduler::size() {
+    std::lock_guard<std::mutex> lock(_mutex_priority_queue);
+    return static_cast<int>(_queue.size());
+}
+
+/*
+AbstractTask *PriorityScheduler::index(const int index) {
+    if(index < 0 || index > _queue.size() - 1) {
+        throw std::out_of_range("Invalid parameter index: " + std::to_string(index));
+    }
+
+    std::lock_guard<std::mutex> lock(_mutex_priority_queue);
+
+
+    std::advance(queue_iterator, index);
+
+    AbstractTask* return_value = *queue_iterator;
+
+
+    return nullptr;
+}
+*/
 
 AbstractTask *PriorityScheduler::top() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
