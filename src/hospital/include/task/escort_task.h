@@ -11,7 +11,7 @@
 
 class EscortTask : public Task {
 public:
-    EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, std::shared_ptr<gazebo_msgs::ModelStates>& model_states,
+    EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, std::shared_ptr<geometry_msgs::PoseStamped>& current_pos, std::shared_ptr<gazebo_msgs::ModelStates>& model_states,
     Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler);
 
     std::string start_location();
@@ -23,6 +23,7 @@ private:
     std::string _start_location;
     std::string _goal_location;
     std::shared_ptr<gazebo_msgs::ModelStates> _model_states;
+    std::shared_ptr<geometry_msgs::PoseStamped> _current_pos;
 };
 
 #endif //ESCORT_TASK_H

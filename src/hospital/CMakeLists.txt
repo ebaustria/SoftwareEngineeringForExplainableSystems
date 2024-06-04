@@ -138,8 +138,11 @@ target_link_libraries(tree_loader
 add_library(tree_nodes
   ${catkin_LIBRARIES}
   src/some_simple_action_node.cpp
+  src/tree_nodes/move_bot.cpp
+  src/tree_nodes/start_point_condition.cpp
 )
 target_link_libraries(tree_nodes
+  nav_utils
   ${catkin_LIBRARIES}
 )
 
@@ -147,14 +150,6 @@ add_library(nav_utils
   src/nav_utils.cpp
 )
 target_link_libraries(nav_utils
-  ${catkin_LIBRARIES}
-)
-
-add_library(move_bot
-  src/tree_nodes/move_bot.cpp
-)
-target_link_libraries(move_bot
-  nav_utils
   ${catkin_LIBRARIES}
 )
 
@@ -182,7 +177,7 @@ target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/tree_loader.cpp src/some_simple_action_node.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils move_bot)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS})

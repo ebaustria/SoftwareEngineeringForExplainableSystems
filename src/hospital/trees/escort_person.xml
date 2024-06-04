@@ -3,7 +3,7 @@
     <BehaviorTree ID="EscortPerson">
         <Sequence>
             <Fallback>
-                <AtStartPoint />
+                <StartPointCondition goal="{start_goal}" current_pos="{position}" />
                 <MoveToStart server_name="move_bot" goal="{start_goal}"
                     orientation="{start_orientation}" end_location="{end_loc}" />
             </Fallback>

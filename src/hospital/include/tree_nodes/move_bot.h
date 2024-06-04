@@ -15,9 +15,10 @@ public:
 
     static PortsList providedPorts() {
         return {
-                InputPort<Position3D>("goal"),
-                InputPort<Orientation>("orientation"),
-                OutputPort<Position3D>("end_location")};
+            InputPort<Position3D>("goal"),
+            InputPort<Orientation>("orientation"),
+            OutputPort<Position3D>("end_location")
+        };
     }
 
     bool sendGoal(GoalType& goal) override {
