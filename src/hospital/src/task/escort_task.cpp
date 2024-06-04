@@ -28,11 +28,18 @@ void EscortTask::set_blackboard_values() {
         ++index;
     }
 
-    std::string start_goal = position_string(_model_states->pose[start_loc_ind].position);
-    std::string end_goal = position_string(_model_states->pose[goal_loc_ind].position);
+    geometry_msgs::Pose start_pose = _model_states->pose[start_loc_ind];
+    geometry_msgs::Pose end_pose = _model_states->pose[goal_loc_ind];
+
+    std::string start_goal = position_string(_start_location, start_pose.position);
+    std::string end_goal = position_string(_goal_location, end_pose.position);
+    std::string start_orientation = orientation_string(_start_location);
+    std::string end_orientation = orientation_string(_goal_location);
     
     blackboard->set("start_goal", start_goal);
     blackboard->set("end_goal", end_goal);
+    blackboard->set("start_orientation", start_orientation);
+    blackboard->set("end_orientation", end_orientation);
 }
 
 NodeStatus EscortTask::tick_tree() {

@@ -1,5 +1,19 @@
 #include "nav_utils.h"
 
+struct NavData {
+    double x_offset;
+    double y_offset;
+    double or_x;
+    double or_y;
+    double or_z;
+    double or_w;
+};
+
+std::map<std::string, NavData> nav_data_map{
+    { "OpScrubs_2", { -1.0, 0.0, 0.0, 0.0, 0.0, 1.0 } },
+    { "VendingMachine_1", { 0.0, -1.0, 0.0, 0.0, 1.0, 1.0 } },
+};
+
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;
 }
@@ -14,11 +28,20 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return x_reached && y_reached && z_reached;
 }
 
-std::string position_string(geometry_msgs::Point& point) {
+std::string position_string(std::string goal_name, geometry_msgs::Point& point) {
+    NavData goal_data = nav_data_map.find(goal_name)->second;
     Position3D position{ round_coord(point.x), round_coord(point.y), round_coord(point.z) };
     Position3D converted_pos = convert_coords(position);
 
+    converted_pos.x += goal_data.x_offset;
+    converted_pos.y += goal_data.y_offset;
+
     return std::to_string(converted_pos.x) + ";" + std::to_string(converted_pos.y) + ";" + std::to_string(converted_pos.z);
+}
+
+std::string orientation_string(std::string goal_name) {
+    NavData goal_data = nav_data_map.find(goal_name)->second;
+    return std::to_string(goal_data.or_x) + ";" + std::to_string(goal_data.or_y) + ";" + std::to_string(goal_data.or_z) + ";" + std::to_string(goal_data.or_w);
 }
 
 double round_coord(double value) {
