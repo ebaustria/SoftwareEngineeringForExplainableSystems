@@ -6,6 +6,7 @@ struct NavData {
     Orientation orientation;
 };
 
+// TODO Add more people/objects to this
 std::map<std::string, NavData> nav_data_map{
     { "OpScrubs_2", { -1.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
     { "VendingMachine_1", { 0.0, -1.0, { 0.0, 0.0, 1.0, 1.0 } } },

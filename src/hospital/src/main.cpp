@@ -101,14 +101,15 @@ int main(int argc, char* argv[]) {
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
+    // TODO Change destination from vending machine to something else
     EscortTask escort_task("EscortPerson", "OpScrubs_2", "VendingMachine_1", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
-    IdleTask idle_task("IdleTask", factory, &priority_scheduler);
+    // IdleTask idle_task("IdleTask", factory, &priority_scheduler);
     Task task_a("TaskA", Priority::MEDIUM, factory, &priority_scheduler);
     Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
 
     // TODO: Remove the next two (second) line to disable idle task and its functionality to create random tasks
     IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
-    priority_scheduler.enqueue(&idle_task);
+    // priority_scheduler.enqueue(&idle_task);
 
     priority_scheduler.enqueue(&task_a);
     priority_scheduler.enqueue(&task_b);
