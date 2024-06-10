@@ -129,7 +129,7 @@ include_directories(
 
 ## Declare a C++ library
 add_library(tree_loader
-  src/tree_loader.cpp
+        src/core/tree_loader.cpp
 )
 target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
@@ -149,7 +149,7 @@ target_link_libraries(tree_nodes
 )
 
 add_library(nav_utils
-  src/nav_utils.cpp
+        src/core/nav_utils.cpp
 )
 target_link_libraries(nav_utils
   ${catkin_LIBRARIES}
@@ -177,7 +177,7 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
-add_executable(hospital_main src/main.cpp src/tree_loader.cpp src/tree_nodes/some_simple_action_node.cpp)
+add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp src/tree_nodes/some_simple_action_node.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
 target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
 
@@ -191,5 +191,5 @@ target_link_libraries(movement_action_server ${catkin_LIBRARIES})
 
 if(CATKIN_ENABLE_TESTING)
     catkin_add_gtest(hospital_scheduler-test test/scheduler/priority_scheduler_test.cpp)
-    target_link_libraries(hospital_scheduler-test ${catkin_LIBRARIES} gtest gtest_main hospital_scheduler hospital_tasks)
+    target_link_libraries(hospital_scheduler-test ${catkin_LIBRARIES} gtest gtest_main hospital_scheduler hospital_tasks nav_utils tree_nodes tree_loader)
 endif ()

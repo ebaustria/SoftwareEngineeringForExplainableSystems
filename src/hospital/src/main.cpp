@@ -4,8 +4,8 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <tf/transform_listener.h>
 #include "gazebo_msgs/ModelStates.h"
-#include "nav_utils.h"
-#include "tree_loader.h"
+#include "core/nav_utils.h"
+#include "core/tree_loader.h"
 #include "task/idle_task.h"
 #include "task/introduction_task.h"
 #include "task/task.h"
@@ -56,7 +56,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         update_position(listener, pose_stamped, pose_pub);
 
         // Only set new current task if last task is finished
-        if (!current_task) {
+        if (!current_task) {;
             current_task = priority_scheduler.dequeue();
         }
         status = current_task->tick_tree();

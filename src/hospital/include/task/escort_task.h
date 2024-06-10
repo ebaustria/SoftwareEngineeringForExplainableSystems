@@ -4,8 +4,8 @@
 #include <string>
 #include "gazebo_msgs/ModelStates.h"
 
-#include "common_structs.h"
-#include "nav_utils.h"
+#include "core/common_structs.h"
+#include "core/nav_utils.h"
 #include "task/task.h"
 #include "scheduler/priority.h"
 

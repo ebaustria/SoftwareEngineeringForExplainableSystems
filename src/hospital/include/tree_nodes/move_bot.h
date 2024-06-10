@@ -2,9 +2,9 @@
 #define HOSPITAL_MOVE_BOT_H
 
 #include "tree_nodes/ros_action_node.h"
-#include "common_structs.h"
+#include "core/common_structs.h"
 #include <hospital_msgs/MoveRobotAction.h>
-#include "nav_utils.h"
+#include "core/nav_utils.h"
 
 using namespace BT;
 
