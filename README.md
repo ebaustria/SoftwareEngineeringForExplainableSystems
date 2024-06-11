@@ -16,7 +16,7 @@ If there is an existing hospital.world in /pal_gazebo_words/, replace it or rena
 
 To create the map run the following command:
 ```
-roslaunch tiago_2dnav_gazebo tiago_mapping.launch public_sim:=true world:=hospital gzpose:="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 2.106882"
+roslaunch tiago_2dnav_gazebo tiago_mapping.launch public_sim:=true world:=hospital gzpose:="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 1.5708"
 ```
 
 The map can be saved following the commands on this site:
