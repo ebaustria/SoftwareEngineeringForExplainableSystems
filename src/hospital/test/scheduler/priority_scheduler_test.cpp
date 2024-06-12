@@ -81,3 +81,15 @@ TEST_F(PrioritySchedulerTestSuite, CorrectSortedAndOrderedTest) {
     ASSERT_EQ(Priority::IDLE, scheduler.top()->priority());
     scheduler.dequeue();
 }
+
+TEST_F(PrioritySchedulerTestSuite, CorrectAccessedIndexTest) {
+    PriorityScheduler scheduler;
+
+    Task mock_task_low("TaskA", Priority::LOW, factory, &scheduler);
+    Task mock_task_medium("TaskB", Priority::MEDIUM, factory, &scheduler);
+
+    scheduler.enqueue(&mock_task_low);
+    scheduler.enqueue(&mock_task_medium);
+
+    ASSERT_EQ("TaskA", scheduler.index(1)->name());
+}

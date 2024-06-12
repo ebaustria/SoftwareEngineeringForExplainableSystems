@@ -27,10 +27,14 @@ class PriorityScheduler {
     private:
         std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _queue;
 
+        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _priority_queue();
+
         std::mutex _mutex_priority_queue;
         std::mutex _mutex_history;
 
         std::deque<HistoryTask> _history;
+
+
 
     public:
         PriorityScheduler() = default;
@@ -56,6 +60,12 @@ class PriorityScheduler {
          */
         AbstractTask* dequeue();
 
+        /**
+         * Returns a pointer (AbstractTask*) to the task at the accessed index
+         * @param index the index to access
+         * @return AbstractTask*, pointer of the task at the accessed index
+         * @throws std::out_of_range if the accessed index is greater than the current size of the priority_queue or less than 0
+         */
         AbstractTask* index(int index);
 
         AbstractTask* top();
