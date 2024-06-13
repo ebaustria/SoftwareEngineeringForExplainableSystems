@@ -8,8 +8,31 @@ struct NavData {
 
 // TODO Add more people/objects to this
 std::map<std::string, NavData> nav_data_map{
+    { "OpScrubs_1", { -1.0, -1.0, { 0.0, 0.0, 0.0, 1.0 } } },
     { "OpScrubs_2", { -1.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "OpScrubs_3", { 1.0, 0.0, { 0.0, 0.0, 1.0, 0.0 } } },
+    { "OpScrubs_5", { 1.0, 0.5, { 0.0, 0.0, 1.0, 0.0 } } },
+    { "MaleVisitorOnPhone_1", { 1.0, 0.0, { 0.0, 0.0, 1.0, 0.0 } } },
+    { "MaleVisitorSit_1", { 0.0, 2.0, { 0.0, 0.0, -0.7, 0.7 } } },
+    { "MaleVisitorSit_2", { 0.0, -2.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "FemaleVisitor_1", { 1.0, 0.0, { 0.0, 0.0, 1.0, 0.0 } } },
+    { "FemaleVisitorSit_2", { -2.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "MalePatientBed_1", { 0.0, 2.0, { 0.0, 0.0, -0.7, 0.7 } } },
+    { "ElderMalePatient_1", { 0.0, -2.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "ElderLadyPatient_2", { 0.0, -2.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "ElderMalePatient_2", { 0.0, -2.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "ElderLadyPatient_1", { 0.0, -2.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "PatientFSit_1", { 1.0, 0.0, { 0.0, 0.0, 1.0, 0.0 } } },
+    { "PatientWheelChair_1", { -1.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
     { "VendingMachine_1", { 0.0, -1.0, { 0.0, 0.0, 1.0, 1.0 } } },
+    { "VendingMachine_2", { 0.0, 1.0, { 0.0, 0.0, -0.7, 0.7 } } },
+    { "Toilet_1", { 0.0, -1.0, { 0.0, 0.0, 0.7, 0.7 } } },
+    { "Toilet_2", { 0.0, 1.0, { 0.0, 0.0, -0.7, 0.7 } } },
+    { "Toilet_3", { -2.0, 0.2, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "Toilet_4", { -2.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "Toilet_5", { -2.0, 0.2, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "Toilet_6", { -2.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
+    { "MopCart3_1", { 0.0, -1.0, { 0.0, 0.0, 0.7, 0.7 } } }
 };
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
