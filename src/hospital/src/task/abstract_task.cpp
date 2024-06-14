@@ -1,13 +1,13 @@
 #include "task/abstract_task.h"
 
-AbstractTask::AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory& factory, PriorityScheduler* priority_scheduler) {
+#include <rosconsole/macros_generated.h>
+
+AbstractTask::AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler) {
     _name = name;
     _priority = initial_priority;
+    _tree = factory->createTree(name);
 
-    // TODO: Causing problems when running tests as there are no trees
-    // We probably should create a separate method for the behaviour-tree attribute
-    _tree = factory.createTree(name);
-
+    this->behavior_tree_factory = factory;
     this->priority_scheduler = priority_scheduler;
 }
 
@@ -21,13 +21,19 @@ void AbstractTask::name(std::string name) {
     _name = std::move(name);
 }
 
-/*
-NodeStatus AbstractTask::tick_tree() {
-    ROS_INFO("TICKING TREE");
-    return _tree.tickOnce();
+std::string AbstractTask::description() {
+    return _description;
 }
-*/
+
+void AbstractTask::description(std::string description) {
+    _description = std::move(_description);
+}
 
 Blackboard::Ptr AbstractTask::blackboard() {
     return _tree.rootBlackboard();
+}
+
+NodeStatus AbstractTask::tick_tree() {
+    ROS_INFO("Executing Task: %s", name().c_str());
+    return _tree.tickOnce();
 }

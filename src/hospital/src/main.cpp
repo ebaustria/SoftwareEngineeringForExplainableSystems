@@ -2,17 +2,19 @@
 #include <deque>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
+#include <task/simple_task.h>
 #include <tf/transform_listener.h>
+#include <tree_nodes/simple_task_action_node.h>
+
 #include "gazebo_msgs/ModelStates.h"
 #include "core/nav_utils.h"
 #include "core/tree_loader.h"
 #include "task/idle_task.h"
 #include "task/introduction_task.h"
-#include "task/task.h"
+#include "task/abstract_task.h"
 #include "task/escort_task.h"
 #include "tree_nodes/idle_action_node.h"
 #include "tree_nodes/introduction_action_node.h"
-#include "tree_nodes/some_simple_action_node.h"
 #include "tree_nodes/ros_action_node.h"
 #include "tree_nodes/move_bot.h"
 #include "tree_nodes/start_point_condition.h"
@@ -91,10 +93,10 @@ int main(int argc, char* argv[]) {
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
-    factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
     factory.registerNodeType<StartPointCondition>("StartPointCondition");
     factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
     factory.registerNodeType<IdleActionNode>("IdleActionNode");
+    factory.registerNodeType<SimpleTaskActionNode>("SimpleTaskActionNode");
     RegisterRosAction<MoveBot>(factory, "MoveToStart", nh);
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
     TreeLoader::register_trees(factory);
@@ -102,13 +104,12 @@ int main(int argc, char* argv[]) {
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
     // TODO Change destination from vending machine to something else
-    EscortTask escort_task("EscortPerson", "OpScrubs_2", "VendingMachine_1", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
+    EscortTask escort_task("EscortPerson", "OpScrubs_2", "VendingMachine_1", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
     // IdleTask idle_task("IdleTask", factory, &priority_scheduler);
-    Task task_a("TaskA", Priority::MEDIUM, factory, &priority_scheduler);
-    Task task_b("TaskB", Priority::HIGH, factory, &priority_scheduler);
+    SimpleTask task_a("SimpleTask", Priority::LOW, &factory, &priority_scheduler);
+    SimpleTask task_b("SimpleTask", Priority::HIGH, &factory, &priority_scheduler);
 
-    // TODO: Remove the next two (second) line to disable idle task and its functionality to create random tasks
-    IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
+    IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
     // priority_scheduler.enqueue(&idle_task);
 
     priority_scheduler.enqueue(&task_a);

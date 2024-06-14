@@ -137,11 +137,11 @@ target_link_libraries(tree_loader
 
 add_library(tree_nodes
   ${catkin_LIBRARIES}
-  src/tree_nodes/some_simple_action_node.cpp
-  src/tree_nodes/introduction_action_node.cpp
+        src/tree_nodes/introduction_action_node.cpp
   src/tree_nodes/idle_action_node.cpp
   src/tree_nodes/move_bot.cpp
   src/tree_nodes/start_point_condition.cpp
+        src/tree_nodes/simple_task_action_node.cpp
 )
 target_link_libraries(tree_nodes
   nav_utils
@@ -161,10 +161,10 @@ set(hospital_scheduler_sources
 )
 set(hospital_task_sources
   src/task/abstract_task.cpp
-  src/task/task.cpp
-  src/task/idle_task.cpp
+        src/task/idle_task.cpp
   src/task/introduction_task.cpp
   src/task/escort_task.cpp
+        src/task/simple_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})
@@ -177,7 +177,7 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
-add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp src/tree_nodes/some_simple_action_node.cpp)
+add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
 target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
 

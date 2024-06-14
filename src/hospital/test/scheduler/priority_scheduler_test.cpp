@@ -4,13 +4,15 @@
 #include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
 
+#include <task/introduction_task.h>
+#include <task/simple_task.h>
+
 #include "core/tree_loader.h"
 
-#include "tree_nodes/some_simple_action_node.h"
 #include "tree_nodes/introduction_action_node.h"
 
-#include <task/task.h>
 #include <tree_nodes/idle_action_node.h>
+#include <tree_nodes/simple_task_action_node.h>
 
 #include "task/abstract_task.h"
 
@@ -20,9 +22,9 @@ class PrioritySchedulerTestSuite : public ::testing::Test {
 protected:
     static void SetUpTestCase() {
         std::cout << "Preparing Tests" << std::endl;
-        factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
         factory.registerNodeType<IdleActionNode>("IdleActionNode");
-        factory.registerNodeType<SomeSimpleActionNode>("IntroductionActionNode");
+        factory.registerNodeType<SimpleTaskActionNode>("SimpleTaskActionNode");
+        factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
         TreeLoader::register_trees(factory);
     }
 
@@ -34,7 +36,7 @@ protected:
 TEST_F(PrioritySchedulerTestSuite, EnqueueTaskTest) {
     PriorityScheduler scheduler;
 
-    Task mock_task("TaskA", Priority::MEDIUM, factory, &scheduler);
+    SimpleTask mock_task("SimpleTask", Priority::MEDIUM, &factory, &scheduler);
     scheduler.enqueue(&mock_task);
 
     ASSERT_EQ(1, scheduler.size());
@@ -44,7 +46,7 @@ TEST_F(PrioritySchedulerTestSuite, EnqueueTaskTest) {
 TEST_F(PrioritySchedulerTestSuite, DequeueTaskTest) {
     PriorityScheduler scheduler;
 
-    Task mock_task("TaskA", Priority::MEDIUM, factory, &scheduler);
+    SimpleTask mock_task("SimpleTask", Priority::MEDIUM, &factory, &scheduler);
     scheduler.enqueue(&mock_task);
     AbstractTask* next_task = scheduler.dequeue();
 
@@ -54,11 +56,11 @@ TEST_F(PrioritySchedulerTestSuite, DequeueTaskTest) {
 
 TEST_F(PrioritySchedulerTestSuite, CorrectSortedAndOrderedTest) {
     PriorityScheduler scheduler;
-    Task mock_task_idle("IdleTask", Priority::IDLE, factory, &scheduler);
-    Task mock_task_low("TaskA", Priority::LOW, factory, &scheduler);
-    Task mock_task_medium("TaskB", Priority::MEDIUM, factory, &scheduler);
-    Task mock_task_high("IntroductionTask", Priority::HIGH, factory, &scheduler);
-    Task mock_task_emergency("TaskA", Priority::EMERGENCY, factory, &scheduler);
+    SimpleTask mock_task_idle("SimpleTask", Priority::IDLE, &factory, &scheduler);
+    SimpleTask mock_task_low("SimpleTask", Priority::LOW, &factory, &scheduler);
+    SimpleTask mock_task_medium("SimpleTask", Priority::MEDIUM, &factory, &scheduler);
+    SimpleTask mock_task_high("SimpleTask", Priority::HIGH, &factory, &scheduler);
+    SimpleTask mock_task_emergency("SimpleTask", Priority::EMERGENCY, &factory, &scheduler);
 
     scheduler.enqueue(&mock_task_idle);
     scheduler.enqueue(&mock_task_low);
@@ -85,11 +87,11 @@ TEST_F(PrioritySchedulerTestSuite, CorrectSortedAndOrderedTest) {
 TEST_F(PrioritySchedulerTestSuite, CorrectAccessedIndexTest) {
     PriorityScheduler scheduler;
 
-    Task mock_task_low("TaskA", Priority::LOW, factory, &scheduler);
-    Task mock_task_medium("TaskB", Priority::MEDIUM, factory, &scheduler);
+    SimpleTask mock_task_low("SimpleTask", Priority::LOW, &factory, &scheduler);
+    SimpleTask mock_task_medium("SimpleTask", Priority::MEDIUM, &factory, &scheduler);
 
     scheduler.enqueue(&mock_task_low);
     scheduler.enqueue(&mock_task_medium);
 
-    ASSERT_EQ("TaskA", scheduler.index(1)->name());
+    ASSERT_EQ(Priority::LOW, scheduler.index(1)->priority());
 }
