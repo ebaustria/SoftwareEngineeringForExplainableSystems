@@ -21,7 +21,7 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
 }
 
 std::string NavUtil::position_string(std::string goal_name, geometry_msgs::Point& point) {
-    NavData* goal_data = nav_data_map.find(goal_name)->second;
+    NavData* goal_data = _nav_data_map.find(goal_name)->second;
     ModelNavData* model_goal = dynamic_cast<ModelNavData*>(goal_data);
 
     assert(model_goal != 0);
@@ -36,7 +36,7 @@ std::string NavUtil::position_string(std::string goal_name, geometry_msgs::Point
 }
 
 std::string NavUtil::position_string(std::string goal_name) {
-    NavData* goal_data = nav_data_map.find(goal_name)->second;
+    NavData* goal_data = _nav_data_map.find(goal_name)->second;
     RoomNavData* room_goal = dynamic_cast<RoomNavData*>(goal_data);
 
     assert(room_goal != 0);
@@ -45,7 +45,7 @@ std::string NavUtil::position_string(std::string goal_name) {
 }
 
 std::string NavUtil::orientation_string(std::string goal_name) {
-    Orientation orientation = nav_data_map.find(goal_name)->second->orientation;
+    Orientation orientation = _nav_data_map.find(goal_name)->second->orientation;
     return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);
 }
 
