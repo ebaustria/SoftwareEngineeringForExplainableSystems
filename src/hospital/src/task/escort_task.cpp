@@ -14,37 +14,12 @@ std::string EscortTask::goal_location() {
 
 void EscortTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
-    int start_loc_ind = -1;
-    int goal_loc_ind = -1;
-    int index = 0;
-
-    for (auto name : _model_states->name) {
-        if (name == _start_location) {
-            start_loc_ind = index;
-        }
-        if (name == _goal_location) {
-            goal_loc_ind = index;
-        }
-        ++index;
-    }
+    auto [ start_ind, goal_ind ] = NavUtil::find_location_indices(_model_states, _start_location, _goal_location);
 
     geometry_msgs::Point point = _current_pos->pose.position;
 
-    std::string start_goal;
-    std::string end_goal;
-
-    if (start_loc_ind != -1) {
-        geometry_msgs::Pose start_pose = _model_states->pose[start_loc_ind];
-        start_goal = NavUtil::position_string(_start_location, start_pose.position);
-    } else {
-        start_goal = NavUtil::position_string(_start_location);
-    }
-    if (goal_loc_ind != -1) {
-        geometry_msgs::Pose end_pose = _model_states->pose[goal_loc_ind];
-        end_goal = NavUtil::position_string(_goal_location, end_pose.position);
-    } else {
-        end_goal = NavUtil::position_string(_goal_location);
-    }
+    std::string start_goal = NavUtil::derive_position(_model_states, _start_location, start_ind);
+    std::string end_goal = NavUtil::derive_position(_model_states, _goal_location, goal_ind);
 
     std::string start_orientation = NavUtil::orientation_string(_start_location);
     std::string end_orientation = NavUtil::orientation_string(_goal_location);

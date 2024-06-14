@@ -20,6 +20,33 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return x_reached && y_reached && z_reached;
 }
 
+std::tuple<int, int> NavUtil::find_location_indices(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string start_loc, std::string goal_loc) {
+    int start_ind = -1;
+    int goal_ind = -1;
+    int current_index = 0;
+
+    // Index is found if the location is a model in the Gazebo world
+    for (auto name : model_states->name) {
+        if (name == start_loc) {
+            start_ind = current_index;
+        }
+        if (name == goal_loc) {
+            goal_ind = current_index;
+        }
+        ++current_index;
+    }
+
+    return { start_ind, goal_ind };
+}
+
+std::string NavUtil::derive_position(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string goal_name, int goal_index) {
+    if (goal_index != -1) {
+        geometry_msgs::Pose start_pose = model_states->pose[goal_index];
+        return NavUtil::position_string(goal_name, start_pose.position);
+    }
+    return NavUtil::position_string(goal_name);
+}
+
 std::string NavUtil::position_string(std::string goal_name, geometry_msgs::Point& point) {
     NavData* goal_data = _nav_data_map.find(goal_name)->second;
     ModelNavData* model_goal = dynamic_cast<ModelNavData*>(goal_data);

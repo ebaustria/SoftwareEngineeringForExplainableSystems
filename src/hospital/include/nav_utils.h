@@ -1,10 +1,12 @@
 #ifndef NAV_UTILS_H
 #define NAV_UTILS_H
 
+#include <tuple>
 #include <ros/ros.h>
 #include "tf/transform_listener.h"
 #include "common_structs.h"
 #include "geometry_msgs/Quaternion.h"
+#include "gazebo_msgs/ModelStates.h"
 
 struct NavData {
     NavData(Orientation o): orientation{o} {}
@@ -57,6 +59,8 @@ public:
             delete it->second;
         }
     }
+    static std::tuple<int, int> find_location_indices(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string start_loc, std::string goal_loc);
+    static std::string derive_position(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string goal_name, int goal_index);
     static std::string position_string(std::string goal_name, geometry_msgs::Point& point);
     static std::string position_string(std::string goal_name);
     static std::string orientation_string(std::string goal_name);
