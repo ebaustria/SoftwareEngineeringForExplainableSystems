@@ -30,13 +30,24 @@ void EscortTask::set_blackboard_values() {
 
     geometry_msgs::Point point = _current_pos->pose.position;
 
-    geometry_msgs::Pose start_pose = _model_states->pose[start_loc_ind];
-    geometry_msgs::Pose end_pose = _model_states->pose[goal_loc_ind];
+    std::string start_goal;
+    std::string end_goal;
 
-    std::string start_goal = position_string(_start_location, start_pose.position);
-    std::string end_goal = position_string(_goal_location, end_pose.position);
-    std::string start_orientation = orientation_string(_start_location);
-    std::string end_orientation = orientation_string(_goal_location);
+    if (start_loc_ind != -1) {
+        geometry_msgs::Pose start_pose = _model_states->pose[start_loc_ind];
+        start_goal = NavUtil::position_string(_start_location, start_pose.position);
+    } else {
+        start_goal = NavUtil::position_string(_start_location);
+    }
+    if (goal_loc_ind != -1) {
+        geometry_msgs::Pose end_pose = _model_states->pose[goal_loc_ind];
+        end_goal = NavUtil::position_string(_goal_location, end_pose.position);
+    } else {
+        end_goal = NavUtil::position_string(_goal_location);
+    }
+
+    std::string start_orientation = NavUtil::orientation_string(_start_location);
+    std::string end_orientation = NavUtil::orientation_string(_goal_location);
     std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);
     
     blackboard->set("position", current_pos_str);

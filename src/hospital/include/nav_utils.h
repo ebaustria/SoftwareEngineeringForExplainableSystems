@@ -3,15 +3,67 @@
 #include "common_structs.h"
 #include "geometry_msgs/Quaternion.h"
 
-struct NavData;
-extern std::map<std::string, NavData> nav_data_map;
+struct NavData {
+    NavData(Orientation o): orientation{o} {}
+    virtual ~NavData() = 0;
+    Orientation orientation;
+};
+
+struct ModelNavData : NavData {
+    ModelNavData(Orientation orientation, double x, double y): NavData{orientation}, x_offset{x}, y_offset{y} { }
+    double x_offset;
+    double y_offset;
+};
+
+struct RoomNavData : NavData {
+    RoomNavData(Orientation orientation, Position3D pos): NavData{orientation}, position{pos} { }
+    Position3D position;
+};
+
+class NavUtil {
+public:
+    NavUtil() {
+        nav_data_map["OpScrubs_1"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -1.0, -1.0);
+        nav_data_map["OpScrubs_2"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0);
+        nav_data_map["OpScrubs_3"] = new ModelNavData({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+        nav_data_map["OpScrubs_5"] = new ModelNavData({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.5);
+        nav_data_map["MaleVisitorOnPhone_1"] = new ModelNavData({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+        nav_data_map["MaleVisitorSit_1"] = new ModelNavData({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0);
+        nav_data_map["MaleVisitorSit_2"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+        nav_data_map["FemaleVisitor_1"] = new ModelNavData({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+        nav_data_map["FemaleVisitorSit_2"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+        nav_data_map["MalePatientBed_1"] = new ModelNavData({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0);
+        nav_data_map["ElderMalePatient_1"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+        nav_data_map["ElderLadyPatient_2"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+        nav_data_map["ElderMalePatient_2"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+        nav_data_map["ElderLadyPatient_1"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+        nav_data_map["PatientFSit_1"] = new ModelNavData({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+        nav_data_map["PatientWheelChair_1"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0);
+        nav_data_map["VendingMachine_1"] = new ModelNavData({ 0.0, 0.0, 1.0, 1.0 }, 0.0, -1.0);
+        nav_data_map["VendingMachine_2"] = new ModelNavData({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
+        nav_data_map["Toilet_1"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+        nav_data_map["Toilet_2"] = new ModelNavData({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
+        nav_data_map["Toilet_3"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
+        nav_data_map["Toilet_4"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+        nav_data_map["Toilet_5"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
+        nav_data_map["Toilet_6"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+        nav_data_map["MopCart3_1"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+    }
+    ~NavUtil() {
+        for (std::map<std::string, NavData*>::iterator it = nav_data_map.begin(); it != nav_data_map.end(); ++it) {
+            delete it->second;
+        }
+    }
+    static std::string position_string(std::string goal_name, geometry_msgs::Point& point);
+    static std::string position_string(std::string goal_name);
+    static std::string orientation_string(std::string goal_name);
+private:
+    static std::map<std::string, NavData*> nav_data_map;
+};
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim);
 [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos, Position3D& goal);
 [[nodiscard]] bool check_goal_reached(Position3D& current_pos, Position3D& goal);
-
-std::string position_string(std::string goal_name, geometry_msgs::Point& point);
-std::string orientation_string(std::string goal_name);
 
 double round_coord(double value);
 

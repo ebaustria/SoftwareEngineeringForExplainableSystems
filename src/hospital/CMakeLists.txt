@@ -175,7 +175,7 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
 add_library(hospital_tasks ${hospital_task_sources})
-target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
+target_link_libraries(hospital_tasks nav_utils ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/tree_loader.cpp src/tree_nodes/some_simple_action_node.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
