@@ -1,6 +1,7 @@
 #include "task/abstract_task.h"
 
 #include <rosconsole/macros_generated.h>
+#include <scheduler/priority_scheduler.h>
 
 AbstractTask::AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler) {
     _name = name;

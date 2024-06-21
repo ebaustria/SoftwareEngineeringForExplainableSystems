@@ -95,3 +95,18 @@ TEST_F(PrioritySchedulerTestSuite, CorrectAccessedIndexTest) {
 
     ASSERT_EQ(Priority::LOW, scheduler.index(1)->priority());
 }
+
+TEST_F(PrioritySchedulerTestSuite, TaskCompletedEnqueuedIntoHistoryQueue) {
+    PriorityScheduler scheduler;
+
+    SimpleTask mock_task("SimpleTask", Priority::LOW, &factory, &scheduler);
+
+    scheduler.enqueue(&mock_task);
+
+    AbstractTask* current_task = scheduler.dequeue();
+    // TODO: Test that it gets automatically enqueued into the history queue
+
+    scheduler.enqueue_history_task(new HistoryTask(current_task->name(), current_task->priority(), NodeStatus::SUCCESS));
+
+    ASSERT_EQ(1, scheduler.history().size());
+}

@@ -67,6 +67,8 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         std::vector<StringView> keys = blackboard->getKeys();
 
         if(isStatusCompleted(status)) {
+            HistoryTask* history_task = new HistoryTask(current_task->name(), current_task->priority(), status);
+            priority_scheduler.enqueue_history_task(history_task);
             current_task = nullptr;
         }
 

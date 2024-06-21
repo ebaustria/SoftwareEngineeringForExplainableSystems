@@ -19,10 +19,16 @@ AbstractTask* PriorityScheduler::dequeue() {
     return return_value;
 }
 
-std::deque<HistoryTask> PriorityScheduler::history() {
+std::deque<HistoryTask*> PriorityScheduler::history() {
     std::lock_guard<std::mutex> lock(_mutex_history);
     return _history;
 }
+
+void PriorityScheduler::enqueue_history_task(HistoryTask *history_task) {
+    std::lock_guard<std::mutex> lock(_mutex_history);
+    _history.push_front(history_task);
+}
+
 
 bool PriorityScheduler::is_empty() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
@@ -55,6 +61,16 @@ AbstractTask *PriorityScheduler::top() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     return _queue.top();
 }
+
+PriorityScheduler::~PriorityScheduler() {
+    for(HistoryTask* history_task : _history) {
+        delete history_task;
+        history_task = nullptr;
+    }
+
+    _history.clear();
+}
+
 
 
 

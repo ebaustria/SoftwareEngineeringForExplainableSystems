@@ -32,26 +32,31 @@ class PriorityScheduler {
         std::mutex _mutex_priority_queue;
         std::mutex _mutex_history;
 
-        std::deque<HistoryTask> _history;
-
-
+        std::deque<HistoryTask*> _history;
 
     public:
         PriorityScheduler() = default;
         PriorityScheduler(const PriorityScheduler&) = delete;
+        ~PriorityScheduler();
 
         /**
         * Returns a copy of the history.
         * The last task executed is the first element in the history deque.
         * @return copy of history
         */
-        std::deque<HistoryTask> history();
+        std::deque<HistoryTask*> history();
 
         /**
-         * Enqueues a new TiagoTask thread-safe into the priority_queue
+         * Enqueues a new Task thread-safe into the priority_queue
          * @param tiago_task a new TiagoTask to enqueue
          */
         void enqueue(AbstractTask* tiago_task);
+
+        /**
+         * Enqueues a new HistoryTask (pointer) into the history queue, threadsafe
+         * @param history_task pointer to the new history task
+         */
+        void enqueue_history_task(HistoryTask* history_task);
 
         /**
          * Dequeues a TiagoTask thread-safe from the priority_queue
