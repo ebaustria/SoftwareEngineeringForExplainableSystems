@@ -14,3 +14,5 @@ src/*
 !hospital_gazebo_test
 !hospital
 !hospital_msgs
+!**/teb/local_planner_omni.yaml
+!**/teb/local_planner.yaml
