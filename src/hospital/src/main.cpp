@@ -105,10 +105,10 @@ int main(int argc, char* argv[]) {
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
-    EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
-    EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
-    EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", current_pos, model_states, &factory);
+    EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
+    EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
+    EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
     SimpleTask task_a("SimpleTask", Priority::LOW, &factory, &priority_scheduler);
     SimpleTask task_b("SimpleTask", Priority::HIGH, &factory, &priority_scheduler);
 

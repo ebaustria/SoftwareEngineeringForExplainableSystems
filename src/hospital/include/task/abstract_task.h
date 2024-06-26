@@ -12,11 +12,11 @@ class PriorityScheduler;
 class AbstractTask {
 public:
     AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler);
+    AbstractTask(const char* name, BehaviorTreeFactory* factory);
 
     virtual ~AbstractTask();
 
     PriorityScheduler* priority_scheduler;
-    BehaviorTreeFactory* behavior_tree_factory;
 
     [[nodiscard]] Priority priority() const { return _priority; }
 
@@ -30,11 +30,12 @@ public:
 
     Blackboard::Ptr blackboard();
 private:
-    Priority _priority;
+    BehaviorTreeFactory* _factory;
     std::string _description;
 
 protected:
     Tree _tree;
+    Priority _priority;
     std::string _name;
 };
 

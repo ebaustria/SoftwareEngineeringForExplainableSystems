@@ -144,11 +144,11 @@ target_link_libraries(nav_utils
 
 add_library(tree_nodes
   ${catkin_LIBRARIES}
-        src/tree_nodes/introduction_action_node.cpp
+  src/tree_nodes/introduction_action_node.cpp
   src/tree_nodes/idle_action_node.cpp
   src/tree_nodes/move_bot.cpp
   src/tree_nodes/start_point_condition.cpp
-        src/tree_nodes/simple_task_action_node.cpp
+  src/tree_nodes/simple_task_action_node.cpp
 )
 target_link_libraries(tree_nodes
   nav_utils
@@ -161,10 +161,11 @@ set(hospital_scheduler_sources
 )
 set(hospital_task_sources
   src/task/abstract_task.cpp
-        src/task/idle_task.cpp
+  src/task/idle_task.cpp
   src/task/introduction_task.cpp
   src/task/escort_task.cpp
-        src/task/simple_task.cpp
+  src/task/simple_task.cpp
+  src/task/check_patient_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})

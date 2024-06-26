@@ -12,7 +12,7 @@
 class EscortTask : public AbstractTask {
 public:
     EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, std::shared_ptr<geometry_msgs::PoseStamped>& current_pos, std::shared_ptr<gazebo_msgs::ModelStates>& model_states,
-    Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler);
+    BehaviorTreeFactory* factory);
 
     std::string start_location();
     std::string goal_location();
