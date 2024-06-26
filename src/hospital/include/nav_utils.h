@@ -66,6 +66,12 @@ private:
         nav_map["Toilet_5"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
         nav_map["Toilet_6"] = new ModelNavData({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
         nav_map["MopCart3_1"] = new ModelNavData({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+        nav_map["Room_A"] = new RoomNavData({ 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 });
+        nav_map["Room_B"] = new RoomNavData({ 0.0, 0.0 -0.7, 0.7 }, { -33.084, -7.04748, 0.0 });
+        nav_map["Room_C"] = new RoomNavData({ 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 });
+        nav_map["Room_D"] = new RoomNavData({ 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 });
+        nav_map["Room_E"] = new RoomNavData({ 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 });
+        nav_map["Room_F"] = new RoomNavData({ 0.0, 0.0, 0.7, 0.7 }, { -18.9124, 8.0539, 0.0 });
 
         return nav_map;
     }
