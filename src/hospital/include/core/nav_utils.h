@@ -4,7 +4,7 @@
 #include <tuple>
 #include <ros/ros.h>
 #include "tf/transform_listener.h"
-#include "common_structs.h"
+#include "core/common_structs.h"
 #include "geometry_msgs/Quaternion.h"
 #include "gazebo_msgs/ModelStates.h"
 

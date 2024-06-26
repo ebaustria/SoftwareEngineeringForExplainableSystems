@@ -1,4 +1,4 @@
-#include "nav_utils.h"
+#include "core/nav_utils.h"
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;

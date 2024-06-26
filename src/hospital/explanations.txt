@@ -1,0 +1,12 @@
+- grundlegend: SAT-Modell
+- auf Roboter-Ebene:
+    - index() und history() zum Zugreifen auf alte und nächste Tasks
+- States / Checkpoints in Tasks um granularer entscheiden zu können, was passierte oder was passieren wird?
+        --> Implementation mit Behaviour_CPP_Library
+- Hospital-Package bekommt Server, um Anfragen des Explainer-Packages zu beantworten, probably als extra node
+- Senden:
+    - Rolle des Fragesteller / Kategorie
+    - ID?
+    - Aufgabe, Unteraufgabe, Was passiert als nächtes, was vorher?
+    - Gescheitert?
+    -

@@ -2,17 +2,19 @@
 #include <deque>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
+#include <task/simple_task.h>
 #include <tf/transform_listener.h>
+#include <tree_nodes/simple_task_action_node.h>
+
 #include "gazebo_msgs/ModelStates.h"
-#include "nav_utils.h"
-#include "tree_loader.h"
+#include "core/nav_utils.h"
+#include "core/tree_loader.h"
 #include "task/idle_task.h"
 #include "task/introduction_task.h"
-#include "task/task.h"
+#include "task/abstract_task.h"
 #include "task/escort_task.h"
 #include "tree_nodes/idle_action_node.h"
 #include "tree_nodes/introduction_action_node.h"
-#include "tree_nodes/some_simple_action_node.h"
 #include "tree_nodes/ros_action_node.h"
 #include "tree_nodes/move_bot.h"
 #include "tree_nodes/start_point_condition.h"
@@ -56,7 +58,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         update_position(listener, pose_stamped, pose_pub);
 
         // Only set new current task if last task is finished
-        if (!current_task) {
+        if (!current_task) {;
             current_task = priority_scheduler.dequeue();
         }
         status = current_task->tick_tree();
@@ -65,6 +67,8 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         std::vector<StringView> keys = blackboard->getKeys();
 
         if(isStatusCompleted(status)) {
+            HistoryTask* history_task = new HistoryTask(current_task->name(), current_task->priority(), status);
+            priority_scheduler.enqueue_history_task(history_task);
             current_task = nullptr;
         }
 
@@ -91,26 +95,24 @@ int main(int argc, char* argv[]) {
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
-    factory.registerNodeType<SomeSimpleActionNode>("SomeSimpleActionNode");
     factory.registerNodeType<StartPointCondition>("StartPointCondition");
     factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
     factory.registerNodeType<IdleActionNode>("IdleActionNode");
+    factory.registerNodeType<SimpleTaskActionNode>("SimpleTaskActionNode");
     RegisterRosAction<MoveBot>(factory, "MoveToStart", nh);
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    // TODO Change destination from vending machine to something else
-    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
-    EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
-    EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
-    EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, Priority::MEDIUM, factory, &priority_scheduler);
-    // IdleTask idle_task("IdleTask", factory, &priority_scheduler);
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
+    EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
+    EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
+    EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
+    SimpleTask task_a("SimpleTask", Priority::LOW, &factory, &priority_scheduler);
+    SimpleTask task_b("SimpleTask", Priority::HIGH, &factory, &priority_scheduler);
 
-    // TODO: Remove the next two (second) line to disable idle task and its functionality to create random tasks
-    IntroductionTask introduction_task("IntroductionTask", factory, &priority_scheduler);
-    // priority_scheduler.enqueue(&idle_task);
+    IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
     priority_scheduler.enqueue(&introduction_task);
     priority_scheduler.enqueue(&escort_task_1);
