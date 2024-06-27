@@ -23,7 +23,7 @@
 
 using namespace BT;
 
-void update_position(tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub) {
+void update_position(tf::TransformListener& listener, PoseSharedPtr& pose_stamped, ros::Publisher& pose_pub) {
     tf::StampedTransform transform;
     try {
         listener.waitForTransform("/map", "/base_footprint", ros::Time(0), ros::Duration(10.0));
@@ -49,7 +49,7 @@ void update_position(tf::TransformListener& listener, std::shared_ptr<geometry_m
     pose_pub.publish(*pose_stamped);
 }
 
-void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub) {
+void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, PoseSharedPtr& pose_stamped, ros::Publisher& pose_pub) {
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
@@ -84,8 +84,8 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
-    std::shared_ptr<gazebo_msgs::ModelStates> model_states = std::make_shared<gazebo_msgs::ModelStates>();
-    std::shared_ptr<geometry_msgs::PoseStamped> current_pos = std::make_shared<geometry_msgs::PoseStamped>();
+    ModelsSharedPtr model_states = std::make_shared<gazebo_msgs::ModelStates>();
+    PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
     ros::Subscriber gazebo_model_sub = nh.subscribe<gazebo_msgs::ModelStates>("gazebo/model_states", 1000, [&model_states](const gazebo_msgs::ModelStates::ConstPtr& msg) {
         *model_states = *msg;

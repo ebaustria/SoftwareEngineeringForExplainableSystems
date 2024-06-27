@@ -1,6 +1,6 @@
 #include "task/escort_task.h"
 
-EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, std::shared_ptr<geometry_msgs::PoseStamped>& current_pos, std::shared_ptr<gazebo_msgs::ModelStates>& model_states,
+EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states,
 BehaviorTreeFactory* factory) : AbstractTask(name, factory), _start_location(start_loc), _goal_location(goal_loc), _current_pos(current_pos), _model_states(model_states) {
     _priority = Priority::MEDIUM;
 }

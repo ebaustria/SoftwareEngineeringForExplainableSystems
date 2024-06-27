@@ -4,7 +4,7 @@
 #include <tuple>
 #include <ros/ros.h>
 #include "tf/transform_listener.h"
-#include "core/common_structs.h"
+#include "core/common_types.h"
 #include "geometry_msgs/Quaternion.h"
 #include "gazebo_msgs/ModelStates.h"
 
@@ -33,8 +33,8 @@ public:
         }
     }
 
-    static std::tuple<int, int> find_location_indices(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string start_loc, std::string goal_loc);
-    static std::string derive_position(std::shared_ptr<gazebo_msgs::ModelStates> model_states, std::string goal_name, int goal_index);
+    static std::tuple<int, int> find_location_indices(ModelsSharedPtr model_states, std::string start_loc, std::string goal_loc);
+    static std::string derive_position(ModelsSharedPtr model_states, std::string goal_name, int goal_index);
     static std::string position_string(std::string goal_name, geometry_msgs::Point& point);
     static std::string position_string(std::string goal_name);
     static std::string orientation_string(std::string goal_name);

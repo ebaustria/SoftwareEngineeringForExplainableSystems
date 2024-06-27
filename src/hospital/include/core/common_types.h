@@ -6,6 +6,10 @@
 #include <vector>
 #include <behaviortree_cpp/bt_factory.h>
 
+
+typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
+typedef std::shared_ptr<gazebo_msgs::ModelStates> ModelsSharedPtr;
+
 struct Position3D {
     double x, y, z;
 };
