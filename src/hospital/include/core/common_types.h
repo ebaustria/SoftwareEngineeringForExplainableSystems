@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 #include <behaviortree_cpp/bt_factory.h>
+#include "gazebo_msgs/ModelStates.h"
+#include "geometry_msgs/PoseStamped.h"
 
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;

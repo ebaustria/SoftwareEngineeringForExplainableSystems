@@ -8,7 +8,7 @@ BehaviorTreeFactory* factory) : AbstractTask(name, factory), _patient_name(patie
 
 
 NodeStatus CheckPatientTask::tick_tree() {
-
+    return _tree.tickOnce();
 }
 
 void CheckPatientTask::set_blackboard_values() {

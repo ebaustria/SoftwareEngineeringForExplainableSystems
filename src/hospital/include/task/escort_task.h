@@ -2,7 +2,6 @@
 #define ESCORT_TASK_H
 
 #include <string>
-#include "gazebo_msgs/ModelStates.h"
 
 #include "core/common_types.h"
 #include "core/nav_utils.h"

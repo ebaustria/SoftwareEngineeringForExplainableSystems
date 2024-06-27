@@ -6,7 +6,6 @@
 #include "tf/transform_listener.h"
 #include "core/common_types.h"
 #include "geometry_msgs/Quaternion.h"
-#include "gazebo_msgs/ModelStates.h"
 
 struct NavData {
     NavData(Orientation o): orientation{o} {}

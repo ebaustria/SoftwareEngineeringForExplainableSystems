@@ -3,8 +3,6 @@
 
 #include "core/common_types.h"
 #include "task/abstract_task.h"
-#include "geometry_msgs/PoseStamped.h"
-#include "gazebo_msgs/ModelStates.h"
 
 class CheckPatientTask : public AbstractTask {
 public:
