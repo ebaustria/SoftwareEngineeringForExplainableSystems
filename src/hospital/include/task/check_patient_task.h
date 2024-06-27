@@ -2,6 +2,7 @@
 #define CHECK_PATIENT_TASK_H
 
 #include "core/common_types.h"
+#include "core/nav_utils.h"
 #include "task/abstract_task.h"
 
 class CheckPatientTask : public AbstractTask {

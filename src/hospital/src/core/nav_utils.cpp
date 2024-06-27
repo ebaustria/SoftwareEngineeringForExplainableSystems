@@ -20,6 +20,21 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return x_reached && y_reached && z_reached;
 }
 
+int NavUtil::find_location_index(ModelsSharedPtr model_states, std::string location) {
+    int loc_ind = -1;
+    int current_index = 0;
+
+    // Index is found if the location is a model in the Gazebo world
+    for (auto name : model_states->name) {
+        if (name == location) {
+            loc_ind = current_index;
+        }
+        ++current_index;
+    }
+
+    return loc_ind;
+}
+
 std::tuple<int, int> NavUtil::find_location_indices(ModelsSharedPtr model_states, std::string start_loc, std::string goal_loc) {
     int start_ind = -1;
     int goal_ind = -1;

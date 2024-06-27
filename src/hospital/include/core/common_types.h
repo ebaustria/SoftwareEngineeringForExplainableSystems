@@ -7,10 +7,14 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include "gazebo_msgs/ModelStates.h"
 #include "geometry_msgs/PoseStamped.h"
+#include <unordered_set>
 
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
 typedef std::shared_ptr<gazebo_msgs::ModelStates> ModelsSharedPtr;
+
+static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
+"ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });
 
 struct Position3D {
     double x, y, z;

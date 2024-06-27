@@ -1,0 +1,15 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="CheckPatient">
+        <Sequence>
+            <CheckPatientRegistration patient="{patient}" />
+            <Fallback>
+                <StartPointCondition goal="{goal}" current_pos="{position}" />
+                <MoveToPatient server_name="move_bot" goal="{goal}"
+                    orientation="{orientation}" end_location="{end_loc}" />
+            </Fallback>
+            <HandlePatientRequest request="{request}" state="{state}" />
+        </Sequence>
+    </BehaviorTree>
+
+</root>

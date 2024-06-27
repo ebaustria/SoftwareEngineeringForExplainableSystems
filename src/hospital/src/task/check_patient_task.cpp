@@ -6,11 +6,26 @@ BehaviorTreeFactory* factory) : AbstractTask(name, factory), _patient_name(patie
     _priority = Priority::HIGH;
 }
 
-
+// TODO Tick first node before setting blackboard values
 NodeStatus CheckPatientTask::tick_tree() {
+    set_blackboard_values();
     return _tree.tickOnce();
 }
 
 void CheckPatientTask::set_blackboard_values() {
+    Blackboard::Ptr blackboard = this->blackboard();
+    geometry_msgs::Point point = _current_pos->pose.position;
+    std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);
 
+    int loc_ind = NavUtil::find_location_index(_model_states, _patient_name);
+    std::string goal = NavUtil::derive_position(_model_states, _patient_name, loc_ind);
+    std::string orientation = NavUtil::orientation_string(_patient_name);
+
+    blackboard->set("patient", _patient_name);
+    blackboard->set("position", current_pos_str);
+    blackboard->set("goal", goal);
+    blackboard->set("orientation", orientation);
+    // TODO Fill these with real values
+    blackboard->set("request", "");
+    blackboard->set("state", "");
 }

@@ -1,0 +1,40 @@
+#ifndef HOSPITAL_CHECK_PATIENT_REGISTRATION_H
+#define HOSPITAL_CHECK_PATIENT_REGISTRATION_H
+
+#include "string"
+#include "core/common_types.h"
+#include "core/nav_utils.h"
+#include "behaviortree_cpp/bt_factory.h"
+
+
+using namespace BT;
+
+NodeStatus check_registration(std::string name) {
+    if (auto iter = patients.find(name); iter != patients.end()) {
+        return NodeStatus::SUCCESS;
+    }
+    return NodeStatus::FAILURE;
+}
+
+class CheckPatientRegistration : public SyncActionNode {
+public:
+    CheckPatientRegistration(const std::string& name, const NodeConfiguration& config)
+            : SyncActionNode(name, config) {}
+
+    NodeStatus tick() override {
+        std::string patient_container{};
+
+        if (!getInput<std::string>("patient", patient_container)) {
+            return NodeStatus::FAILURE;
+        }
+
+        return check_registration(patient_container);
+    }
+
+    static PortsList providedPorts() {
+        return{ InputPort<std::string>("patient") };
+    }
+private:
+};
+
+#endif //HOSPITAL_CHECK_PATIENT_REGISTRATION_H

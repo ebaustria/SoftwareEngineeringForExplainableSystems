@@ -13,11 +13,14 @@
 #include "task/introduction_task.h"
 #include "task/abstract_task.h"
 #include "task/escort_task.h"
+#include "task/check_patient_task.h"
 #include "tree_nodes/idle_action_node.h"
 #include "tree_nodes/introduction_action_node.h"
 #include "tree_nodes/ros_action_node.h"
 #include "tree_nodes/move_bot.h"
 #include "tree_nodes/start_point_condition.h"
+#include "tree_nodes/handle_patient_request.h"
+#include "tree_nodes/check_patient_registration.h"
 #include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
 
@@ -99,8 +102,11 @@ int main(int argc, char* argv[]) {
     factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
     factory.registerNodeType<IdleActionNode>("IdleActionNode");
     factory.registerNodeType<SimpleTaskActionNode>("SimpleTaskActionNode");
+    factory.registerNodeType<CheckPatientRegistration>("CheckPatientRegistration");
+    factory.registerNodeType<HandlePatientRequest>("HandlePatientRequest");
     RegisterRosAction<MoveBot>(factory, "MoveToStart", nh);
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
+    RegisterRosAction<MoveBot>(factory, "MoveToPatient", nh);
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
@@ -109,8 +115,7 @@ int main(int argc, char* argv[]) {
     EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
     EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
-    SimpleTask task_a("SimpleTask", Priority::LOW, &factory, &priority_scheduler);
-    SimpleTask task_b("SimpleTask", Priority::HIGH, &factory, &priority_scheduler);
+    CheckPatientTask check_patient_task("CheckPatient", "ElderLadyPatient_2", current_pos, model_states, &factory);
 
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
@@ -119,6 +124,7 @@ int main(int argc, char* argv[]) {
     priority_scheduler.enqueue(&escort_task_2);
     priority_scheduler.enqueue(&escort_task_3);
     priority_scheduler.enqueue(&escort_task_4);
+    priority_scheduler.enqueue(&check_patient_task);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
