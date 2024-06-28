@@ -14,22 +14,39 @@ public:
             : SyncActionNode(name, config) {}
 
     NodeStatus tick() override {
-        std::string request_container{};
-        std::string state_container{};
+        PatientRequest request{};
+        State state{};
 
-        if (!getInput<std::string>("request", request_container)) {
+        if (!getInput<PatientRequest>("request", request)) {
             return NodeStatus::FAILURE;
         }
-        if (!getInput<std::string>("state", state_container)) {
+        if (!getInput<State>("state", state)) {
             return NodeStatus::FAILURE;
         }
 
-        // TODO Actually deal with request
-        return NodeStatus::SUCCESS;
+        if (request == PatientRequest::snack) {
+            if (state.snacks > 0) {
+                --state.snacks;
+                // TODO Double check setOutput calls
+                setOutput("state", state);
+                return NodeStatus::SUCCESS;
+            }
+        }
+
+        if (request == PatientRequest::medication) {
+            if (state.meds > 0) {
+                --state.meds;
+                setOutput("state", state);
+                return NodeStatus::SUCCESS;
+            }
+        }
+
+        return NodeStatus::FAILURE;
     }
 
+    // TODO Update state with output ports
     static PortsList providedPorts() {
-        return{ InputPort<std::string>("request"), InputPort<std::string>("state") };
+        return{ InputPort<PatientRequest>("request"), BidirectionalPort<State>("state") };
     }
 private:
 };

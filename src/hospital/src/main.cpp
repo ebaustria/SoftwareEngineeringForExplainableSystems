@@ -115,7 +115,9 @@ int main(int argc, char* argv[]) {
     EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
     EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
-    CheckPatientTask check_patient_task("CheckPatient", "ElderLadyPatient_2", current_pos, model_states, &factory);
+
+    CheckPatientConfig config{ { 1, 1 }, PatientRequest::medication, "ElderMalePatient_2" };
+    CheckPatientTask check_patient_task("CheckPatient", config, current_pos, model_states, &factory);
 
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 

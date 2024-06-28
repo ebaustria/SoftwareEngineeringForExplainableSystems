@@ -16,6 +16,18 @@ typedef std::shared_ptr<gazebo_msgs::ModelStates> ModelsSharedPtr;
 static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
 "ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });
 
+enum PatientRequest { nurse, snack, medication, none };
+
+struct State {
+    int snacks, meds;
+};
+
+struct CheckPatientConfig {
+    State state;
+    PatientRequest request;
+    std::string patient_name;
+};
+
 struct Position3D {
     double x, y, z;
 };
@@ -25,13 +37,49 @@ struct Orientation {
 };
 
 namespace BT {
+    template <> inline State convertFromString(StringView str) {
+        auto parts = splitString(str, ';');
+        if (parts.size() != 2) {
+            throw RuntimeError("invalid input");
+        } else {
+            State output;
+
+            for (auto part : parts) {
+                auto key_val = splitString(part, '=');
+                if (key_val[0] == "snacks") {
+                    output.snacks = convertFromString<int>(key_val[1]);
+                }
+                if (key_val[0] == "meds") {
+                    output.meds = convertFromString<int>(key_val[1]);
+                }
+            }
+
+            return output;
+        }
+    }
+
+    template <> inline PatientRequest convertFromString(StringView str) {
+        if (str == "0") {
+            return PatientRequest::nurse;
+        }
+        if (str == "1") {
+            return PatientRequest::snack;
+        }
+        if (str == "2") {
+            return PatientRequest::medication;
+        }
+        if (str == "3") {
+            return PatientRequest::none;
+        }
+        throw RuntimeError("invalid input");
+    }
+
     template <> inline Position3D convertFromString(StringView str) {
         // We expect real numbers separated by semicolons
         auto parts = splitString(str, ';');
         if (parts.size() != 3) {
-            throw RuntimeError("invalid input)");
-        }
-        else {
+            throw RuntimeError("invalid input");
+        } else {
             Position3D output;
             output.x     = convertFromString<double>(parts[0]);
             output.y     = convertFromString<double>(parts[1]);
@@ -44,9 +92,8 @@ namespace BT {
         // We expect real numbers separated by semicolons
         auto parts = splitString(str, ';');
         if (parts.size() != 4) {
-            throw RuntimeError("invalid input)");
-        }
-        else {
+            throw RuntimeError("invalid input");
+        } else {
             Orientation output;
             output.x     = convertFromString<double>(parts[0]);
             output.y     = convertFromString<double>(parts[1]);
