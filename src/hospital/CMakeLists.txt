@@ -111,7 +111,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
-  INCLUDE_DIRS include
+  INCLUDE_DIRS include # TODO: Why is that necessary
   LIBRARIES tree_loader move_bot nodes
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
 )
@@ -159,6 +159,7 @@ set(hospital_scheduler_sources
   src/scheduler/priority.cpp
   src/scheduler/priority_scheduler.cpp
 )
+
 set(hospital_task_sources
   src/task/abstract_task.cpp
         src/task/idle_task.cpp
@@ -167,23 +168,36 @@ set(hospital_task_sources
         src/task/simple_task.cpp
 )
 
-add_library(hospital_scheduler ${hospital_scheduler_sources})
-target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
+set(hospital_explainer_server_sources
+        src/server/hospital_server.cpp
+)
 
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
+add_library(hospital_scheduler ${hospital_scheduler_sources})
+target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
+
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
+
+add_library(hospital_explainer_server_lib ${hospital_explainer_server_sources})
+target_link_libraries(hospital_explainer_server_lib ${catkin_LIBRARIES})
+
+######### Executables
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
 target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
-target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS})
+target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?
 target_link_libraries(movement_action_server ${catkin_LIBRARIES})
+
+add_executable(hospital_explainer_server src/hospital_explainer_server.cpp)
+target_include_directories(hospital_explainer_server PRIVATE ${catkin_INCLUDE_DIRS})
+target_link_libraries(hospital_explainer_server ${catkin_LIBRARIES} hospital_explainer_server_lib)
 
 ###########
 ## Test ###

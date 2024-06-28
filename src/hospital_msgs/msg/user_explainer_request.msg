@@ -1,0 +1,2 @@
+int8 request_type
+int8 permission_type
