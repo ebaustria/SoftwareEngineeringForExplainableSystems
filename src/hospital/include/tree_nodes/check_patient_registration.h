@@ -11,8 +11,10 @@ using namespace BT;
 
 NodeStatus check_registration(std::string name) {
     if (auto iter = patients.find(name); iter != patients.end()) {
+        std::cout << "Patient with name '" << name << "' was found." << std::endl;
         return NodeStatus::SUCCESS;
     }
+    std::cout << "No patient found with name '" << name << "'!" << std::endl;
     return NodeStatus::FAILURE;
 }
 

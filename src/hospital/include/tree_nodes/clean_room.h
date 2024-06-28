@@ -29,10 +29,13 @@ public:
                 // TODO Double check setOutput calls
                 --state.cleaning_supplies;
                 setOutput("state", state);
+                std::cout << "Room cleaning successful." << std::endl;
                 return NodeStatus::SUCCESS;
             }
+            return NodeStatus::SKIPPED;
         }
 
+        std::cout << "Failed to clean room. cleaning_supplies: " << state.cleaning_supplies << std::endl;
         return NodeStatus::FAILURE;
     }
 

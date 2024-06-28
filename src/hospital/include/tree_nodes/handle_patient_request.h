@@ -29,6 +29,7 @@ public:
                 --state.snacks;
                 // TODO Double check setOutput calls
                 setOutput("state", state);
+                std::cout << "Finished providing snack to patient." << std::endl;
                 return NodeStatus::SUCCESS;
             }
         }
@@ -37,10 +38,14 @@ public:
             if (state.meds > 0) {
                 --state.meds;
                 setOutput("state", state);
+                std::cout << "Finished providing medication to patient." << std::endl;
                 return NodeStatus::SUCCESS;
             }
         }
 
+        std::cout << "Unable to provide patient with assistance!" << std::endl;
+        std::cout << "snacks: " << state.snacks << std::endl;
+        std::cout << "meds: " << state.meds << std::endl;
         return NodeStatus::FAILURE;
     }
 
