@@ -32,6 +32,7 @@ public:
                 std::cout << "Room cleaning successful." << std::endl;
                 return NodeStatus::SUCCESS;
             }
+            std::cout << "Skipping room." << std::endl;
             return NodeStatus::SKIPPED;
         }
 

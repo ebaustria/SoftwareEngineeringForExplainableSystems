@@ -2,7 +2,6 @@
 
     <BehaviorTree ID="CleanRoom">
         <Sequence>
-            <!--<CheckPatientRegistration patient="{patient}" />-->
             <Fallback>
                 <StartPointCondition goal="{goal}" current_pos="{position}" />
                 <MoveToRoom server_name="move_bot" goal="{goal}"

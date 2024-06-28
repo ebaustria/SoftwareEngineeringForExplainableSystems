@@ -4,10 +4,10 @@
 CleaningTask::CleaningTask(const char* name, CleanRoomConfig& config, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states,
 BehaviorTreeFactory* factory) : AbstractTask(name, factory), _config(config), _current_pos(current_pos), _model_states(model_states) {
     _priority = Priority::MEDIUM;
-    set_blackboard_values();
 }
 
 NodeStatus CleaningTask::tick_tree() {
+    set_blackboard_values();
     return _tree.tickOnce();
 }
 
@@ -21,6 +21,7 @@ void CleaningTask::set_blackboard_values() {
     std::string orientation = NavUtil::orientation_string(_config.room_name);
 
     std::string state_string = NavUtil::state_string(_config.state);
+    blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);
     blackboard->set("position", current_pos_str);
     blackboard->set("is_dirty", _config.is_dirty);

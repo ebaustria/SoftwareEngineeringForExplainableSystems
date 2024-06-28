@@ -4,11 +4,11 @@
 CheckPatientTask::CheckPatientTask(const char* name, CheckPatientConfig& config, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states,
 BehaviorTreeFactory* factory) : AbstractTask(name, factory), _config(config), _current_pos(current_pos), _model_states(model_states) {
     _priority = Priority::HIGH;
-    set_blackboard_values();
 }
 
 // TODO Tick first node before setting blackboard values
 NodeStatus CheckPatientTask::tick_tree() {
+    set_blackboard_values();
     return _tree.tickOnce();
 }
 

@@ -1,7 +1,7 @@
 #include "core/nav_utils.h"
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
-    return std::abs(pos_dim - goal_dim) < 0.15;
+    return std::abs(pos_dim - goal_dim) < 0.2;
 }
 
 std::string NavUtil::state_string(State& state) {

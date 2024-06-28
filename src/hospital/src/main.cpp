@@ -58,7 +58,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
-    while (ros::ok() && !priority_scheduler.is_empty() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
+    while (ros::ok() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
         ros::spinOnce();
         update_position(listener, pose_stamped, pose_pub);
 
@@ -127,13 +127,13 @@ int main(int argc, char* argv[]) {
     CleaningTask cleaning_task("CleanRoom", clean_config, current_pos, model_states, &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
-    priority_scheduler.enqueue(&introduction_task);
+    // priority_scheduler.enqueue(&introduction_task);
     priority_scheduler.enqueue(&cleaning_task);
-    priority_scheduler.enqueue(&escort_task_1);
+    // priority_scheduler.enqueue(&escort_task_1);
     // priority_scheduler.enqueue(&escort_task_2);
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);
-    priority_scheduler.enqueue(&check_patient_task);
+    // priority_scheduler.enqueue(&check_patient_task);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
