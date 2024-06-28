@@ -167,6 +167,7 @@ set(hospital_task_sources
   src/task/escort_task.cpp
   src/task/simple_task.cpp
   src/task/check_patient_task.cpp
+  src/task/cleaning_task.cpp
 )
 
 add_library(hospital_scheduler ${hospital_scheduler_sources})

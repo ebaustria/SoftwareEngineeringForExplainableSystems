@@ -28,6 +28,12 @@ struct CheckPatientConfig {
     std::string patient_name;
 };
 
+struct CleanRoomConfig {
+    State state;
+    std::string room_name;
+    bool is_dirty;
+};
+
 struct Position3D {
     double x, y, z;
 };
