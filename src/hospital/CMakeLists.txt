@@ -135,6 +135,9 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
+add_library(knowledge_base src/core/knowledge_base.cpp)
+target_link_libraries(knowledge_base ${catkin_LIBRARIES})
+
 add_library(nav_utils
   src/core/nav_utils.cpp
 )
