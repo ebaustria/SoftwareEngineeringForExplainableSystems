@@ -1,0 +1,46 @@
+#ifndef HOSPITAL_CLEAN_ROOM_H
+#define HOSPITAL_CLEAN_ROOM_H
+
+#include <string>
+#include <core/nav_utils.h>
+#include <behaviortree_cpp/bt_factory.h>
+
+
+using namespace BT;
+
+class CleanRoom : public SyncActionNode {
+public:
+    CleanRoom(const std::string& name, const NodeConfiguration& config)
+            : SyncActionNode(name, config) {}
+
+    NodeStatus tick() override {
+        bool is_dirty;
+        State state{};
+
+        if (!getInput<bool>("is_dirty", is_dirty)) {
+            return NodeStatus::FAILURE;
+        }
+        if (!getInput<State>("state", state)) {
+            return NodeStatus::FAILURE;
+        }
+
+        if (is_dirty) {
+            if (state.cleaning_supplies > 0) {
+                // TODO Double check setOutput calls
+                --state.cleaning_supplies;
+                setOutput("state", state);
+                return NodeStatus::SUCCESS;
+            }
+        }
+
+        return NodeStatus::FAILURE;
+    }
+
+    // TODO Update state with output ports
+    static PortsList providedPorts() {
+        return{ InputPort<bool>("is_dirty"), BidirectionalPort<State>("state") };
+    }
+private:
+};
+
+#endif //HOSPITAL_CLEAN_ROOM_H

@@ -27,6 +27,6 @@ void CheckPatientTask::set_blackboard_values() {
     blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);
     blackboard->set("request", _config.request);
-    std::string state_string = "snacks=" + std::to_string(_config.state.snacks) + ";" + "meds=" + std::to_string(_config.state.meds);
+    std::string state_string = NavUtil::state_string(_config.state);
     blackboard->set("state", state_string);
 }

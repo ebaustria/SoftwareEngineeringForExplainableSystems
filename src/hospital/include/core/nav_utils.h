@@ -32,6 +32,7 @@ public:
         }
     }
 
+    static std::string state_string(State& state);
     static int find_location_index(ModelsSharedPtr model_states, std::string location);
     static std::tuple<int, int> find_location_indices(ModelsSharedPtr model_states, std::string start_loc, std::string goal_loc);
     static std::string derive_position(ModelsSharedPtr model_states, std::string goal_name, int goal_index);

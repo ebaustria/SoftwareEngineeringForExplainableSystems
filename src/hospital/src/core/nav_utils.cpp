@@ -4,6 +4,10 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.15;
 }
 
+std::string NavUtil::state_string(State& state) {
+    return "snacks=" + std::to_string(state.snacks) + ";" + "meds=" + std::to_string(state.meds) + ";" + "cleaning_supplies=" + std::to_string(state.cleaning_supplies);
+}
+
 [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos, Position3D& goal) {
     bool x_reached = check_dim_proximity(current_pos.pose.position.x, goal.x);
     bool y_reached = check_dim_proximity(current_pos.pose.position.y, goal.y);

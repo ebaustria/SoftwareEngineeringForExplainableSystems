@@ -19,7 +19,7 @@ static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "Eld
 enum PatientRequest { nurse, snack, medication, none };
 
 struct State {
-    int snacks, meds;
+    int snacks, meds, cleaning_supplies;
 };
 
 struct CheckPatientConfig {
@@ -45,7 +45,7 @@ struct Orientation {
 namespace BT {
     template <> inline State convertFromString(StringView str) {
         auto parts = splitString(str, ';');
-        if (parts.size() != 2) {
+        if (parts.size() != 3) {
             throw RuntimeError("invalid input");
         } else {
             State output;
@@ -57,6 +57,9 @@ namespace BT {
                 }
                 if (key_val[0] == "meds") {
                     output.meds = convertFromString<int>(key_val[1]);
+                }
+                if (key_val[0] == "cleaning_supplies") {
+                    output.cleaning_supplies = convertFromString<int>(key_val[1]);
                 }
             }
 
