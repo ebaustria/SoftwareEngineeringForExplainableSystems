@@ -25,6 +25,7 @@
 #include "tree_nodes/clean_room.h"
 #include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
+#include "core/knowledge_base.h"
 
 using namespace BT;
 
@@ -86,9 +87,23 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
+void initialize_knowledge_base(ros::NodeHandle& node_handle) {
+    std::string scenario;
+    node_handle.getParam("scenario", scenario);
+
+    if (scenario == "scenario_a") {
+        KnowledgeBase::init_scenario_a();
+        return;
+    }
+    if (scenario == "scenario_b") {
+        KnowledgeBase::init_scenario_b();
+    }
+}
+
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
+    initialize_knowledge_base(nh);
     ModelsSharedPtr model_states = std::make_shared<gazebo_msgs::ModelStates>();
     PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
@@ -121,9 +136,9 @@ int main(int argc, char* argv[]) {
     // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
     State state{ 1, 1, 1 };
-    CheckPatientConfig config{ state, PatientRequest::medication, "ElderMalePatient_2" };
+    // CheckPatientConfig config{ state, PatientRequest::medication, "ElderMalePatient_2" };
     CleanRoomConfig clean_config{ state, "Room_A", true };
-    CheckPatientTask check_patient_task("CheckPatient", config, current_pos, model_states, &factory);
+    // CheckPatientTask check_patient_task("CheckPatient", config, current_pos, model_states, &factory);
     CleaningTask cleaning_task("CleanRoom", clean_config, current_pos, model_states, &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 

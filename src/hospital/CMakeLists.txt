@@ -135,8 +135,12 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
+add_library(common_types src/core/common_types.cpp)
+target_link_libraries(common_types ${catkin_LIBRARIES})
+
 add_library(knowledge_base src/core/knowledge_base.cpp)
-target_link_libraries(knowledge_base ${catkin_LIBRARIES})
+target_include_directories(knowledge_base PRIVATE include ${catkin_INCLUDE_DIRS})
+target_link_libraries(knowledge_base common_types ${catkin_LIBRARIES})
 
 add_library(nav_utils
   src/core/nav_utils.cpp
@@ -186,7 +190,7 @@ target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils knowledge_base)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS})
