@@ -20,7 +20,7 @@ void CleaningTask::set_blackboard_values() {
     std::string goal = NavUtil::derive_position(_model_states, _config.room_name, loc_ind);
     std::string orientation = NavUtil::orientation_string(_config.room_name);
 
-    std::string state_string = NavUtil::state_string(_config.state);
+    std::string state_string = NavUtil::state_string(&_config.state);
     blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);
     blackboard->set("position", current_pos_str);

@@ -15,12 +15,12 @@ public:
 
     NodeStatus tick() override {
         PatientRequest request{};
-        State state{};
+        RobotState state{};
 
         if (!getInput<PatientRequest>("request", request)) {
             return NodeStatus::FAILURE;
         }
-        if (!getInput<State>("state", state)) {
+        if (!getInput<RobotState>("state", state)) {
             return NodeStatus::FAILURE;
         }
 
@@ -51,7 +51,7 @@ public:
 
     // TODO Update state with output ports
     static PortsList providedPorts() {
-        return{ InputPort<PatientRequest>("request"), BidirectionalPort<State>("state") };
+        return{ InputPort<PatientRequest>("request"), BidirectionalPort<RobotState>("state") };
     }
 private:
 };

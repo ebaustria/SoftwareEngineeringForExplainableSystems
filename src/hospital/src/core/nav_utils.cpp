@@ -4,8 +4,8 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return std::abs(pos_dim - goal_dim) < 0.2;
 }
 
-std::string NavUtil::state_string(State& state) {
-    return "snacks=" + std::to_string(state.snacks) + ";" + "meds=" + std::to_string(state.meds) + ";" + "cleaning_supplies=" + std::to_string(state.cleaning_supplies);
+std::string NavUtil::state_string(RobotState* state) {
+    return "snacks=" + std::to_string(state->snacks) + ";" + "meds=" + std::to_string(state->meds) + ";" + "cleaning_supplies=" + std::to_string(state->cleaning_supplies);
 }
 
 [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos, Position3D& goal) {

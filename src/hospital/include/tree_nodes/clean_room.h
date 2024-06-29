@@ -15,12 +15,12 @@ public:
 
     NodeStatus tick() override {
         bool is_dirty;
-        State state{};
+        RobotState state{};
 
         if (!getInput<bool>("is_dirty", is_dirty)) {
             return NodeStatus::FAILURE;
         }
-        if (!getInput<State>("state", state)) {
+        if (!getInput<RobotState>("state", state)) {
             return NodeStatus::FAILURE;
         }
 
@@ -42,7 +42,7 @@ public:
 
     // TODO Update state with output ports
     static PortsList providedPorts() {
-        return{ InputPort<bool>("is_dirty"), BidirectionalPort<State>("state") };
+        return{ InputPort<bool>("is_dirty"), BidirectionalPort<RobotState>("state") };
     }
 private:
 };
