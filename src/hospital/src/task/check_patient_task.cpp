@@ -1,8 +1,8 @@
 #include "task/check_patient_task.h"
 
 
-CheckPatientTask::CheckPatientTask(const char* name, const char* patient_name, ModelsSharedPtr& model_states,
-BehaviorTreeFactory* factory) : AbstractTask(name, factory), _patient_name(patient_name), _model_states(model_states) {
+CheckPatientTask::CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory) : AbstractTask(name, factory),
+_patient_name(patient_name) {
     _priority = Priority::HIGH;
 }
 
@@ -19,8 +19,8 @@ void CheckPatientTask::set_blackboard_values() {
     geometry_msgs::Point point = robot_pose->pose.position;
     std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);
 
-    int loc_ind = NavUtil::find_location_index(_model_states, _patient_name);
-    std::string goal = NavUtil::derive_position(_model_states, _patient_name, loc_ind);
+    int loc_ind = NavUtil::find_location_index(_patient_name);
+    std::string goal = NavUtil::derive_position(_patient_name, loc_ind);
     std::string orientation = NavUtil::orientation_string(_patient_name);
 
     blackboard->set("patient", _patient_name);

@@ -1,7 +1,7 @@
 #include "task/escort_task.h"
 
-EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, ModelsSharedPtr& model_states,
-BehaviorTreeFactory* factory) : AbstractTask(name, factory), _start_location(start_loc), _goal_location(goal_loc), _model_states(model_states) {
+EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, BehaviorTreeFactory* factory) : AbstractTask(name, factory),
+_start_location(start_loc), _goal_location(goal_loc) {
     _priority = Priority::MEDIUM;
 }
 
@@ -15,13 +15,13 @@ std::string EscortTask::goal_location() {
 
 void EscortTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
-    auto [ start_ind, goal_ind ] = NavUtil::find_location_indices(_model_states, _start_location, _goal_location);
+    auto [ start_ind, goal_ind ] = NavUtil::find_location_indices(_start_location, _goal_location);
 
     PoseSharedPtr robot_pose = KnowledgeBase::robot_pose();
     geometry_msgs::Point point = robot_pose->pose.position;
 
-    std::string start_goal = NavUtil::derive_position(_model_states, _start_location, start_ind);
-    std::string end_goal = NavUtil::derive_position(_model_states, _goal_location, goal_ind);
+    std::string start_goal = NavUtil::derive_position(_start_location, start_ind);
+    std::string end_goal = NavUtil::derive_position(_goal_location, goal_ind);
 
     std::string start_orientation = NavUtil::orientation_string(_start_location);
     std::string end_orientation = NavUtil::orientation_string(_goal_location);

@@ -10,7 +10,7 @@
 
 class EscortTask : public AbstractTask {
 public:
-    EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, ModelsSharedPtr& model_states, BehaviorTreeFactory* factory);
+    EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, BehaviorTreeFactory* factory);
 
     std::string start_location();
     std::string goal_location();
@@ -20,7 +20,6 @@ public:
 private:
     std::string _start_location;
     std::string _goal_location;
-    ModelsSharedPtr _model_states;
 };
 
 #endif //ESCORT_TASK_H

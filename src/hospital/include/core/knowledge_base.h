@@ -142,7 +142,7 @@ public:
         }
     }
 
-    static void init_scenario_a(PoseSharedPtr pose);
+    static void init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models);
     static void init_scenario_b();
     static Patient* find_patient(std::string& patient_name);
     static EntityWithModel* find_entity_with_model(std::string& entity_name);
@@ -150,10 +150,12 @@ public:
     static Orientation find_orientation(std::string& name);
     static RobotState* robot_state();
     static PoseSharedPtr robot_pose();
+    static ModelsSharedPtr models();
 private:
     static void init_base();
     inline static std::map<std::string, Entity*> _hospital_state;
     inline static RobotState _robot_state;
+    inline static ModelsSharedPtr _model_states;
 };
 
 #endif //KNOWLEDGE_BASE_H

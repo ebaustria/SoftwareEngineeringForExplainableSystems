@@ -23,7 +23,7 @@ void KnowledgeBase::init_base() {
     _hospital_state["MopCart3_1"] = new Object({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
 }
 
-void KnowledgeBase::init_scenario_a(PoseSharedPtr pose) {
+void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) {
     ROS_WARN("INITIALIZING SCENARIO A");
     KnowledgeBase::init_base();
     _hospital_state["MalePatientBed_1"] = new Patient({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication);
@@ -44,6 +44,8 @@ void KnowledgeBase::init_scenario_a(PoseSharedPtr pose) {
     _robot_state.meds = 1;
     _robot_state.cleaning_supplies = 1;
     _robot_state.current_pose = pose;
+
+    _model_states = models;
 }
 
 void KnowledgeBase::init_scenario_b() {
@@ -88,4 +90,8 @@ RobotState* KnowledgeBase::robot_state() {
 
 PoseSharedPtr KnowledgeBase::robot_pose() {
     return _robot_state.current_pose;
+}
+
+ModelsSharedPtr KnowledgeBase::models() {
+    return _model_states;
 }

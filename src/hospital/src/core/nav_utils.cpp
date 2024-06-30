@@ -24,12 +24,13 @@ std::string NavUtil::state_string(RobotState* state) {
     return x_reached && y_reached && z_reached;
 }
 
-int NavUtil::find_location_index(ModelsSharedPtr model_states, std::string location) {
+int NavUtil::find_location_index(std::string location) {
     int loc_ind = -1;
     int current_index = 0;
 
     // Index is found if the location is a model in the Gazebo world
-    for (auto name : model_states->name) {
+    ModelsSharedPtr models = KnowledgeBase::models();
+    for (auto name : models->name) {
         if (name == location) {
             loc_ind = current_index;
         }
@@ -39,13 +40,14 @@ int NavUtil::find_location_index(ModelsSharedPtr model_states, std::string locat
     return loc_ind;
 }
 
-std::tuple<int, int> NavUtil::find_location_indices(ModelsSharedPtr model_states, std::string start_loc, std::string goal_loc) {
+std::tuple<int, int> NavUtil::find_location_indices(std::string start_loc, std::string goal_loc) {
     int start_ind = -1;
     int goal_ind = -1;
     int current_index = 0;
 
     // Index is found if the location is a model in the Gazebo world
-    for (auto name : model_states->name) {
+    ModelsSharedPtr models = KnowledgeBase::models();
+    for (auto name : models->name) {
         if (name == start_loc) {
             start_ind = current_index;
         }
@@ -58,9 +60,10 @@ std::tuple<int, int> NavUtil::find_location_indices(ModelsSharedPtr model_states
     return { start_ind, goal_ind };
 }
 
-std::string NavUtil::derive_position(ModelsSharedPtr model_states, std::string goal_name, int goal_index) {
+std::string NavUtil::derive_position(std::string goal_name, int goal_index) {
     if (goal_index != -1) {
-        geometry_msgs::Pose start_pose = model_states->pose[goal_index];
+        ModelsSharedPtr models = KnowledgeBase::models();
+        geometry_msgs::Pose start_pose = models->pose[goal_index];
         return NavUtil::model_position_string(goal_name, start_pose.position);
     }
     return NavUtil::room_position_string(goal_name);

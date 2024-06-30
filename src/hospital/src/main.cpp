@@ -87,12 +87,12 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
-void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos) {
+void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
     std::string scenario;
     node_handle.getParam("scenario", scenario);
 
     if (scenario == "scenario_a") {
-        KnowledgeBase::init_scenario_a(current_pos);
+        KnowledgeBase::init_scenario_a(current_pos, models);
         return;
     }
     if (scenario == "scenario_b") {
@@ -111,7 +111,7 @@ int main(int argc, char* argv[]) {
     });
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
-    initialize_knowledge_base(nh, current_pos);
+    initialize_knowledge_base(nh, current_pos, model_states);
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
@@ -130,13 +130,13 @@ int main(int argc, char* argv[]) {
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", model_states, &factory);
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
     // EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
     // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
-    CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", model_states, &factory);
-    CleaningTask cleaning_task("CleanRoom", "Room_A", model_states, &factory);
+    CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", &factory);
+    CleaningTask cleaning_task("CleanRoom", "Room_A", &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
     // priority_scheduler.enqueue(&introduction_task);

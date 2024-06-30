@@ -7,12 +7,11 @@
 
 class CheckPatientTask : public AbstractTask {
 public:
-    CheckPatientTask(const char* name, const char* patient_name, ModelsSharedPtr& model_states, BehaviorTreeFactory* factory);
+    CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory);
 
     NodeStatus tick_tree() override;
     void set_blackboard_values();
 private:
-    ModelsSharedPtr _model_states;
     std::string _patient_name;
 };
 
