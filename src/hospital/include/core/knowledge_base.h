@@ -5,9 +5,11 @@
 #include "gazebo_msgs/ModelStates.h"
 #include "geometry_msgs/PoseStamped.h"
 
-#include "map"
+#include <map>
+#include <iostream>
 #include <string_view>
 #include <unordered_set>
+#include <string>
 
 enum PatientRequest { nurse, snack, medication, none };
 
@@ -19,12 +21,6 @@ static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "Eld
 
 struct RobotState {
     int snacks, meds, cleaning_supplies;
-};
-
-struct CleanRoomConfig {
-    RobotState state;
-    std::string room_name;
-    bool is_dirty;
 };
 
 struct Position3D {

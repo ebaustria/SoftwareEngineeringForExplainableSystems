@@ -26,6 +26,7 @@ void KnowledgeBase::init_base() {
 void KnowledgeBase::init_scenario_a() {
     ROS_WARN("INITIALIZING SCENARIO A");
     KnowledgeBase::init_base();
+    //numbers.insert(std::pair<std::string,int>("One",1));
     _hospital_state["MalePatientBed_1"] = new Patient({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication);
     _hospital_state["ElderMalePatient_1"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none);
     _hospital_state["ElderLadyPatient_2"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none);
@@ -34,6 +35,8 @@ void KnowledgeBase::init_scenario_a() {
     _hospital_state["PatientFSit_1"] = new Patient({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, PatientRequest::nurse);
     _hospital_state["PatientWheelChair_1"] = new Patient({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, PatientRequest::none);
     _hospital_state["Room_A"] = new Room({ 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, true);
+    // std::string room_a{"Room_A"};
+    // _hospital_state.insert(std::pair<std::string, Entity*>(room_a, new Room({ 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, true)));
     _hospital_state["Room_B"] = new Room({ 0.0, 0.0 -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, false);
     _hospital_state["Room_C"] = new Room({ 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 }, true);
     _hospital_state["Room_D"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, false);
@@ -73,6 +76,8 @@ Room* KnowledgeBase::find_room(std::string& room_name) {
     Room* room = dynamic_cast<Room*>(entity);
 
     assert(room != 0);
+
+    return room;
 }
 
 Orientation KnowledgeBase::find_orientation(std::string& name) {
