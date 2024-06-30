@@ -61,37 +61,32 @@ std::tuple<int, int> NavUtil::find_location_indices(ModelsSharedPtr model_states
 std::string NavUtil::derive_position(ModelsSharedPtr model_states, std::string goal_name, int goal_index) {
     if (goal_index != -1) {
         geometry_msgs::Pose start_pose = model_states->pose[goal_index];
-        return NavUtil::position_string(goal_name, start_pose.position);
+        return NavUtil::model_position_string(goal_name, start_pose.position);
     }
-    return NavUtil::position_string(goal_name);
+    return NavUtil::room_position_string(goal_name);
 }
 
-std::string NavUtil::position_string(std::string goal_name, geometry_msgs::Point& point) {
-    NavData* goal_data = _nav_data_map.find(goal_name)->second;
-    ModelNavData* model_goal = dynamic_cast<ModelNavData*>(goal_data);
-
-    assert(model_goal != 0);
+std::string NavUtil::model_position_string(std::string goal_name, geometry_msgs::Point& point) {
+    EntityWithModel* model = KnowledgeBase::find_entity_with_model(goal_name);
 
     Position3D position{ round_coord(point.x), round_coord(point.y), round_coord(point.z) };
     Position3D converted_pos = convert_coords(position);
 
-    converted_pos.x += model_goal->x_offset;
-    converted_pos.y += model_goal->y_offset;
+    converted_pos.x += model->x_offset;
+    converted_pos.y += model->y_offset;
 
     return std::to_string(converted_pos.x) + ";" + std::to_string(converted_pos.y) + ";" + std::to_string(converted_pos.z);
 }
 
-std::string NavUtil::position_string(std::string goal_name) {
-    NavData* goal_data = _nav_data_map.find(goal_name)->second;
-    RoomNavData* room_goal = dynamic_cast<RoomNavData*>(goal_data);
+std::string NavUtil::room_position_string(std::string goal_name) {
+    Room* room = KnowledgeBase::find_room(goal_name);
 
-    assert(room_goal != 0);
-
-    return std::to_string(room_goal->position.x) + ";" + std::to_string(room_goal->position.y) + ";" + std::to_string(room_goal->position.z);
+    return std::to_string(room->position.x) + ";" + std::to_string(room->position.y) + ";" + std::to_string(room->position.z);
 }
 
 std::string NavUtil::orientation_string(std::string goal_name) {
-    Orientation orientation = _nav_data_map.find(goal_name)->second->orientation;
+    Orientation orientation = KnowledgeBase::find_orientation(goal_name);
+    
     return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);
 }
 

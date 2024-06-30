@@ -146,6 +146,7 @@ add_library(nav_utils
   src/core/nav_utils.cpp
 )
 target_link_libraries(nav_utils
+  knowledge_base
   ${catkin_LIBRARIES}
 )
 

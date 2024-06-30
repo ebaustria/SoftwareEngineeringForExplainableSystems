@@ -59,6 +59,26 @@ Patient* KnowledgeBase::find_patient(std::string& patient_name) {
     return patient;
 }
 
+EntityWithModel* KnowledgeBase::find_entity_with_model(std::string& entity_name) {
+    Entity* entity = _hospital_state.find(entity_name)->second;
+    EntityWithModel* entity_with_model = dynamic_cast<EntityWithModel*>(entity);
+
+    assert(entity_with_model != 0);
+
+    return entity_with_model;
+}
+
+Room* KnowledgeBase::find_room(std::string& room_name) {
+    Entity* entity = _hospital_state.find(room_name)->second;
+    Room* room = dynamic_cast<Room*>(entity);
+
+    assert(room != 0);
+}
+
+Orientation KnowledgeBase::find_orientation(std::string& name) {
+    return _hospital_state.find(name)->second->orientation;
+}
+
 RobotState* KnowledgeBase::robot_state() {
     return &_robot_state;
 }

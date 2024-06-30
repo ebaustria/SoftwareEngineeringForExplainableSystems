@@ -148,6 +148,9 @@ public:
     static void init_scenario_a();
     static void init_scenario_b();
     static Patient* find_patient(std::string& patient_name);
+    static EntityWithModel* find_entity_with_model(std::string& entity_name);
+    static Room* find_room(std::string& room_name);
+    static Orientation find_orientation(std::string& name);
     static RobotState* robot_state();
 private:
     static void init_base();

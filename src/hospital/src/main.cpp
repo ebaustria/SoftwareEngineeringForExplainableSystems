@@ -137,18 +137,18 @@ int main(int argc, char* argv[]) {
 
     RobotState state{ 1, 1, 1 };
     // CheckPatientConfig config{ state, PatientRequest::medication, "ElderMalePatient_2" };
-    CleanRoomConfig clean_config{ state, "Room_A", true };
-    // CheckPatientTask check_patient_task("CheckPatient", config, current_pos, model_states, &factory);
-    CleaningTask cleaning_task("CleanRoom", clean_config, current_pos, model_states, &factory);
+    // CleanRoomConfig clean_config{ state, "Room_A", true };
+    CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", current_pos, model_states, &factory);
+    // CleaningTask cleaning_task("CleanRoom", clean_config, current_pos, model_states, &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
     // priority_scheduler.enqueue(&introduction_task);
-    priority_scheduler.enqueue(&cleaning_task);
+    // priority_scheduler.enqueue(&cleaning_task);
     // priority_scheduler.enqueue(&escort_task_1);
     // priority_scheduler.enqueue(&escort_task_2);
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);
-    // priority_scheduler.enqueue(&check_patient_task);
+    priority_scheduler.enqueue(&check_patient_task);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
