@@ -130,11 +130,11 @@ int main(int argc, char* argv[]) {
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
     // EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
     // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
     CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", &factory);
     CleaningTask cleaning_task("CleanRoom", "Room_A", &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);

@@ -3,6 +3,7 @@
 
 #include <string>
 #include <core/nav_utils.h>
+#include "core/knowledge_base.h"
 #include <behaviortree_cpp/bt_factory.h>
 
 
@@ -15,6 +16,7 @@ public:
 
     NodeStatus tick() override {
         bool is_dirty;
+        std::string room;
         RobotState state{};
 
         if (!getInput<bool>("is_dirty", is_dirty)) {
@@ -23,12 +25,15 @@ public:
         if (!getInput<RobotState>("state", state)) {
             return NodeStatus::FAILURE;
         }
+        if (!getInput<std::string>("room", room)) {
+            return NodeStatus::FAILURE;
+        }
 
         if (is_dirty) {
             if (state.cleaning_supplies > 0) {
-                // TODO Double check setOutput calls
                 --state.cleaning_supplies;
-                setOutput("state", state);
+                // TODO Consider passing incomplete room object via input port
+                KnowledgeBase::update_state(state, room, false);
                 std::cout << "Room cleaning successful." << std::endl;
                 return NodeStatus::SUCCESS;
             }
@@ -42,7 +47,7 @@ public:
 
     // TODO Update state with output ports
     static PortsList providedPorts() {
-        return{ InputPort<bool>("is_dirty"), BidirectionalPort<RobotState>("state") };
+        return{ InputPort<bool>("is_dirty"), InputPort<std::string>("room"), InputPort<RobotState>("state") };
     }
 private:
 };

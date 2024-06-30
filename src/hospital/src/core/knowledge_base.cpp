@@ -95,3 +95,13 @@ PoseSharedPtr KnowledgeBase::robot_pose() {
 ModelsSharedPtr KnowledgeBase::models() {
     return _model_states;
 }
+
+void KnowledgeBase::update_state(RobotState& robot_state, std::string& room_name, bool is_dirty) {
+    _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
+    _robot_state.meds = robot_state.meds;
+    _robot_state.snacks = robot_state.snacks;
+
+    Room* room = KnowledgeBase::find_room(room_name);
+
+    room->is_dirty = is_dirty;
+}

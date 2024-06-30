@@ -25,6 +25,6 @@ void CleaningTask::set_blackboard_values() {
     blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);
     blackboard->set("position", current_pos_str);
-    blackboard->set("is_dirty", room->is_dirty);
+    blackboard->set("room", _room_name);
     blackboard->set("state", state_string);
 }
