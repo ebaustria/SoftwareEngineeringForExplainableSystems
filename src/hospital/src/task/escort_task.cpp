@@ -1,7 +1,7 @@
 #include "task/escort_task.h"
 
-EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states,
-BehaviorTreeFactory* factory) : AbstractTask(name, factory), _start_location(start_loc), _goal_location(goal_loc), _current_pos(current_pos), _model_states(model_states) {
+EscortTask::EscortTask(const char* name, const std::string& start_loc, const std::string& goal_loc, ModelsSharedPtr& model_states,
+BehaviorTreeFactory* factory) : AbstractTask(name, factory), _start_location(start_loc), _goal_location(goal_loc), _model_states(model_states) {
     _priority = Priority::MEDIUM;
 }
 
@@ -17,7 +17,8 @@ void EscortTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
     auto [ start_ind, goal_ind ] = NavUtil::find_location_indices(_model_states, _start_location, _goal_location);
 
-    geometry_msgs::Point point = _current_pos->pose.position;
+    PoseSharedPtr robot_pose = KnowledgeBase::robot_pose();
+    geometry_msgs::Point point = robot_pose->pose.position;
 
     std::string start_goal = NavUtil::derive_position(_model_states, _start_location, start_ind);
     std::string end_goal = NavUtil::derive_position(_model_states, _goal_location, goal_ind);

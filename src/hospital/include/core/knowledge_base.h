@@ -21,6 +21,7 @@ static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "Eld
 
 struct RobotState {
     int snacks, meds, cleaning_supplies;
+    PoseSharedPtr current_pose;
 };
 
 struct Position3D {
@@ -141,13 +142,14 @@ public:
         }
     }
 
-    static void init_scenario_a();
+    static void init_scenario_a(PoseSharedPtr pose);
     static void init_scenario_b();
     static Patient* find_patient(std::string& patient_name);
     static EntityWithModel* find_entity_with_model(std::string& entity_name);
     static Room* find_room(std::string& room_name);
     static Orientation find_orientation(std::string& name);
     static RobotState* robot_state();
+    static PoseSharedPtr robot_pose();
 private:
     static void init_base();
     inline static std::map<std::string, Entity*> _hospital_state;

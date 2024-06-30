@@ -9,13 +9,12 @@
 
 class CleaningTask : public AbstractTask {
 public:
-    CleaningTask(const char* name, const char* room_name, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states, BehaviorTreeFactory* factory);
+    CleaningTask(const char* name, const char* room_name, ModelsSharedPtr& model_states, BehaviorTreeFactory* factory);
 
     NodeStatus tick_tree() override;
     void set_blackboard_values();
 private:
     ModelsSharedPtr _model_states;
-    PoseSharedPtr _current_pos;
     std::string _room_name;
 };
 

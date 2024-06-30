@@ -1,8 +1,8 @@
 #include "task/cleaning_task.h"
 
 
-CleaningTask::CleaningTask(const char* name, const char* room_name, PoseSharedPtr& current_pos, ModelsSharedPtr& model_states,
-BehaviorTreeFactory* factory) : AbstractTask(name, factory), _room_name(room_name), _current_pos(current_pos), _model_states(model_states) {
+CleaningTask::CleaningTask(const char* name, const char* room_name, ModelsSharedPtr& model_states,
+BehaviorTreeFactory* factory) : AbstractTask(name, factory), _room_name(room_name), _model_states(model_states) {
     _priority = Priority::MEDIUM;
 }
 
@@ -14,7 +14,8 @@ NodeStatus CleaningTask::tick_tree() {
 void CleaningTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
     Room* room = KnowledgeBase::find_room(_room_name);
-    geometry_msgs::Point point = _current_pos->pose.position;
+    PoseSharedPtr robot_pose = KnowledgeBase::robot_pose();
+    geometry_msgs::Point point = robot_pose->pose.position;
     std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);
     int loc_ind = NavUtil::find_location_index(_model_states, _room_name);
     std::string goal = NavUtil::derive_position(_model_states, _room_name, loc_ind);

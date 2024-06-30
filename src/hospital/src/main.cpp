@@ -87,12 +87,12 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
-void initialize_knowledge_base(ros::NodeHandle& node_handle) {
+void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos) {
     std::string scenario;
     node_handle.getParam("scenario", scenario);
 
     if (scenario == "scenario_a") {
-        KnowledgeBase::init_scenario_a();
+        KnowledgeBase::init_scenario_a(current_pos);
         return;
     }
     if (scenario == "scenario_b") {
@@ -103,7 +103,6 @@ void initialize_knowledge_base(ros::NodeHandle& node_handle) {
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
-    initialize_knowledge_base(nh);
     ModelsSharedPtr model_states = std::make_shared<gazebo_msgs::ModelStates>();
     PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
@@ -112,6 +111,7 @@ int main(int argc, char* argv[]) {
     });
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
+    initialize_knowledge_base(nh, current_pos);
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
@@ -130,25 +130,22 @@ int main(int argc, char* argv[]) {
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", current_pos, model_states, &factory);
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", model_states, &factory);
     // EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
     // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
-    // CheckPatientConfig config{ state, PatientRequest::medication, "ElderMalePatient_2" };
-    // CleanRoomConfig clean_config{ state, "Room_A", true };
-    // CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", current_pos, model_states, &factory);
-    CleaningTask cleaning_task("CleanRoom", "Room_A", current_pos, model_states, &factory);
+    CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", model_states, &factory);
+    CleaningTask cleaning_task("CleanRoom", "Room_A", model_states, &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
 
     // priority_scheduler.enqueue(&introduction_task);
+    priority_scheduler.enqueue(&escort_task_1);
     priority_scheduler.enqueue(&cleaning_task);
-    // priority_scheduler.enqueue(&escort_task_1);
+    // priority_scheduler.enqueue(&check_patient_task);
     // priority_scheduler.enqueue(&escort_task_2);
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);
-
-    // priority_scheduler.enqueue(&check_patient_task);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
