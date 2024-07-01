@@ -152,6 +152,7 @@ public:
     static PoseSharedPtr robot_pose();
     static ModelsSharedPtr models();
     static void update_state(RobotState& robot_state, std::string& room_name, bool is_dirty);
+    static void update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request);
 private:
     static void init_base();
     inline static std::map<std::string, Entity*> _hospital_state;

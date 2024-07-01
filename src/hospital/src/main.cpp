@@ -144,7 +144,7 @@ int main(int argc, char* argv[]) {
     // priority_scheduler.enqueue(&escort_task_1);
     priority_scheduler.enqueue(&cleaning_task_1);
     priority_scheduler.enqueue(&cleaning_task_2);
-    // priority_scheduler.enqueue(&check_patient_task);
+    priority_scheduler.enqueue(&check_patient_task);
     // priority_scheduler.enqueue(&escort_task_2);
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);

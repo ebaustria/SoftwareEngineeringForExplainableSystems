@@ -2,7 +2,8 @@
 #define HOSPITAL_HANDLE_PATIENT_REQUEST_H
 
 #include <string>
-#include <core/nav_utils.h>
+#include "core/nav_utils.h"
+#include "core/knowledge_base.h"
 #include <behaviortree_cpp/bt_factory.h>
 
 
@@ -14,6 +15,7 @@ public:
             : SyncActionNode(name, config) {}
 
     NodeStatus tick() override {
+        std::string patient;
         PatientRequest request{};
         RobotState state{};
 
@@ -23,13 +25,15 @@ public:
         if (!getInput<RobotState>("state", state)) {
             return NodeStatus::FAILURE;
         }
+        if (!getInput<std::string>("patient", patient)) {
+            return NodeStatus::FAILURE;
+        }
 
         if (request == PatientRequest::snack) {
             if (state.snacks > 0) {
                 --state.snacks;
-                // TODO Double check setOutput calls
-                setOutput("state", state);
-                std::cout << "Finished providing snack to patient." << std::endl;
+                KnowledgeBase::update_state(state, patient, PatientRequest::none);
+                ROS_INFO("Finished providing snack to patient.");
                 return NodeStatus::SUCCESS;
             }
         }
@@ -37,21 +41,32 @@ public:
         if (request == PatientRequest::medication) {
             if (state.meds > 0) {
                 --state.meds;
-                setOutput("state", state);
-                std::cout << "Finished providing medication to patient." << std::endl;
+                KnowledgeBase::update_state(state, patient, PatientRequest::none);
+                ROS_INFO("Finished providing medication to patient.");
                 return NodeStatus::SUCCESS;
             }
         }
 
-        std::cout << "Unable to provide patient with assistance!" << std::endl;
-        std::cout << "snacks: " << state.snacks << std::endl;
-        std::cout << "meds: " << state.meds << std::endl;
+        if (request == PatientRequest::nurse) {
+            KnowledgeBase::update_state(state, patient, PatientRequest::none);
+            ROS_INFO("Contacting nurse for patient.");
+            return NodeStatus::SUCCESS;
+        }
+
+        if (request == PatientRequest::none) {
+            ROS_WARN("Patient has no request. Skipping.");
+            return NodeStatus::SKIPPED;
+        }
+
+        ROS_ERROR("Unable to provide patient with assistance!");
+        ROS_ERROR("Snacks: %d", state.snacks);
+        ROS_ERROR("meds: %d", state.meds);
         return NodeStatus::FAILURE;
     }
 
     // TODO Update state with output ports
     static PortsList providedPorts() {
-        return{ InputPort<PatientRequest>("request"), BidirectionalPort<RobotState>("state") };
+        return{ InputPort<PatientRequest>("request"), InputPort<std::string>("patient"), InputPort<RobotState>("state") };
     }
 private:
 };

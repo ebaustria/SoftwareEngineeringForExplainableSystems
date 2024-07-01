@@ -109,3 +109,18 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& room_name
     ROS_WARN("cleaning supplies: %d", _robot_state.cleaning_supplies);
     ROS_WARN("is_dirty: %d", room->is_dirty);
 }
+
+void KnowledgeBase::update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request) {
+    _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
+    _robot_state.meds = robot_state.meds;
+    _robot_state.snacks = robot_state.snacks;
+
+    Patient* patient = KnowledgeBase::find_patient(patient_name);
+
+    patient->patient_request = request;
+
+    ROS_WARN("Updated state:");
+    ROS_WARN("meds: %d", _robot_state.meds);
+    ROS_WARN("snacks: %d", _robot_state.snacks);
+    ROS_WARN("patient_request: %d", patient->patient_request);
+}

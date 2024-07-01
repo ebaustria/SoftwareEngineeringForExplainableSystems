@@ -8,7 +8,7 @@
                 <MoveToPatient server_name="move_bot" goal="{goal}"
                     orientation="{orientation}" end_location="{end_loc}" />
             </Fallback>
-            <HandlePatientRequest request="{request}" state="{state}" />
+            <HandlePatientRequest request="{request}" patient="{patient}" state="{state}" />
         </Sequence>
     </BehaviorTree>
 
