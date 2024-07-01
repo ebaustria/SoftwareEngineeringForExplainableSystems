@@ -34,7 +34,7 @@ void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) 
     _hospital_state["PatientFSit_1"] = new Patient({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, PatientRequest::nurse);
     _hospital_state["PatientWheelChair_1"] = new Patient({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, PatientRequest::none);
     _hospital_state["Room_A"] = new Room({ 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, true);
-    _hospital_state["Room_B"] = new Room({ 0.0, 0.0 -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, false);
+    _hospital_state["Room_B"] = new Room({ 0.0, 0.0, -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, false);
     _hospital_state["Room_C"] = new Room({ 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 }, true);
     _hospital_state["Room_D"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, false);
     _hospital_state["Room_E"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 }, false);
@@ -104,4 +104,8 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& room_name
     Room* room = KnowledgeBase::find_room(room_name);
 
     room->is_dirty = is_dirty;
+
+    std::cout << "new values:" << std::endl;
+    std::cout << "cleaning supplies: " << _robot_state.cleaning_supplies << std::endl;
+    std::cout << "is_dirty: " << room->is_dirty << std::endl;
 }

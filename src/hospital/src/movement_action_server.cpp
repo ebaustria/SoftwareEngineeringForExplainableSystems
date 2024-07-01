@@ -1,8 +1,12 @@
 #include <ros/ros.h>
 #include <actionlib/server/simple_action_server.h>
+#include <actionlib/client/simple_action_client.h>
 #include <hospital_msgs/MoveRobotAction.h>
+#include <move_base_msgs/MoveBaseAction.h>
 
 #include <utility>
+
+typedef actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> MoveBaseClient;
 
 // Code inspeired by
 // http://wiki.ros.org/actionlib_tutorials/Tutorials/SimpleActionServer%28ExecuteCallbackMethod%29
@@ -18,15 +22,13 @@ protected:
     hospital_msgs::MoveRobotResult result_;
 
     boost::shared_ptr<geometry_msgs::PoseStamped const> bot_position;
-    ros::Publisher pub;
 
 public:
 
-    MoveBotServer(const std::string& name, ros::Publisher& pub_nav) :
+    MoveBotServer(const std::string& name) :
             server_(nh_, name, boost::bind(&MoveBotServer::executeCB, this, _1), false),
             action_name_(name) {
         server_.start();
-        pub = pub_nav;
     }
 
     ~MoveBotServer(void) {}
@@ -35,48 +37,35 @@ public:
         bot_position = std::move(current_pos);
     }
 
-    static inline bool check_dim_proximity(double pos_dim, double goal_dim) {
-        return abs(pos_dim - goal_dim) < 0.15;
-    }
-
-    static bool check_goal_reached(const boost::shared_ptr<geometry_msgs::PoseStamped const>& current_pos,
-                            const geometry_msgs::PoseStamped& goal) {
-        if (!current_pos) {
-            return false;
-        }
-
-        geometry_msgs::PoseStamped current = *current_pos;
-
-        bool x_reached = check_dim_proximity(current.pose.position.x, goal.pose.position.x);
-        bool y_reached = check_dim_proximity(current.pose.position.y, goal.pose.position.y);
-        bool z_reached = check_dim_proximity(current.pose.position.z, goal.pose.position.z);
-
-        return x_reached && y_reached && z_reached;
-    }
-
     void executeCB(const hospital_msgs::MoveRobotGoalConstPtr &goal) {
         int num = 0;
         ros::Rate loop_rate(5);
+        MoveBaseClient ac("move_base", true);
 
-        while (ros::ok() && num < 10) {
-            pub.publish(goal->goal);
-            ros::spinOnce();
-            loop_rate.sleep();
-            num++;
+        //wait for the action server to come up
+        while (!ac.waitForServer(ros::Duration(5.0))) {
+            ROS_INFO("Waiting for the move_base action server to come up");
         }
+
+        move_base_msgs::MoveBaseGoal move_goal;
+
+        move_goal.target_pose.header = goal->goal.header;
+        move_goal.target_pose.pose = goal->goal.pose;
+
+        ac.sendGoal(move_goal);
 
         if (!bot_position) {
             ros::Duration(0.2).sleep();
         }
-
-        feedback_.current_position = *bot_position;
-        server_.publishFeedback(feedback_);
 
         bool preempted = false;
         bool reached = false;
 
         // check periodically for preemption
         while (!reached) {
+            feedback_.current_position = *bot_position;
+            server_.publishFeedback(feedback_);
+
             if (server_.isPreemptRequested() || !ros::ok()) {
                 ROS_INFO("%s: Preempted", action_name_.c_str());
                 // set the action state to preempted
@@ -85,7 +74,16 @@ public:
                 break;
             }
 
-            reached = check_goal_reached(bot_position, goal->goal);
+            actionlib::SimpleClientGoalState current_state = ac.getState();
+
+            if (current_state == actionlib::SimpleClientGoalState::ABORTED ||
+                current_state == actionlib::SimpleClientGoalState::REJECTED) {
+                ROS_ERROR("An error has occurred while attempting to move to a goal!");
+                break;
+            }
+            if (current_state == actionlib::SimpleClientGoalState::SUCCEEDED) {
+                reached = true;
+            }
             ros::Duration take_break(0.010);
             take_break.sleep();
         }
@@ -105,8 +103,7 @@ public:
 int main (int argc, char **argv) {
     ros::init(argc, argv, "movement_action_server");
     ros::NodeHandle n;
-    ros::Publisher pub_nav = n.advertise<geometry_msgs::PoseStamped>("/move_base_simple/goal", 1000);
-    MoveBotServer move_bot_server("move_bot", pub_nav);
+    MoveBotServer move_bot_server("move_bot");
 
     ros::Subscriber pos_sub = n.subscribe<geometry_msgs::PoseStamped>("robot_position", 1000,
         [&](const geometry_msgs::PoseStamped::ConstPtr& msg) {

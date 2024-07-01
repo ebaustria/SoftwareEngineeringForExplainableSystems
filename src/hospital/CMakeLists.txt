@@ -19,6 +19,7 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   gazebo_msgs
   hospital_msgs
+  move_base_msgs
 )
 
 ## System dependencies are found with CMake's conventions
@@ -113,7 +114,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package(
   INCLUDE_DIRS include
   LIBRARIES tree_loader move_bot nodes
-  CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
+  CATKIN_DEPENDS actionlib actionlib_msgs move_base_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
 )
 
 ###########

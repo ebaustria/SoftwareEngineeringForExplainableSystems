@@ -2,7 +2,7 @@
 #define HOSPITAL_MOVE_BOT_H
 
 #include "tree_nodes/ros_action_node.h"
-#include "core/common_types.h"
+#include "core/knowledge_base.h"
 #include <hospital_msgs/MoveRobotAction.h>
 #include "core/nav_utils.h"
 
@@ -43,10 +43,6 @@ public:
         goal.goal.pose.orientation.z = orientation_container.z;
         goal.goal.pose.orientation.w = orientation_container.w;
 
-        expected_result.x = goal.goal.pose.position.x;
-        expected_result.y = goal.goal.pose.position.y;
-        expected_result.z = goal.goal.pose.position.z;
-
         ROS_INFO("MoveBotAction: sending request");
         return true;
     }
@@ -58,12 +54,9 @@ public:
         move_bot_result.y = res.end_position.pose.position.y;
         move_bot_result.z = res.end_position.pose.position.z;
 
-        bool reached = check_goal_reached(res.end_position, expected_result);
+        setOutput<Position3D>("end_location", move_bot_result);
+        return NodeStatus::SUCCESS;
 
-        if (reached) {
-            setOutput<Position3D>("end_location", move_bot_result);
-            return NodeStatus::SUCCESS;
-        }
         ROS_ERROR("MoveBotAction replied something unexpected: %d, %d, %d", static_cast<int>(move_bot_result.x),
                   static_cast<int>(move_bot_result.y), static_cast<int>(move_bot_result.z));
         return NodeStatus::FAILURE;
@@ -80,9 +73,6 @@ public:
             BaseClass::halt();
         }
     }
-
-private:
-    Position3D expected_result;
 };
 
 #endif //HOSPITAL_MOVE_BOT_H
