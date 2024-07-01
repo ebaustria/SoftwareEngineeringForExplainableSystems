@@ -34,15 +34,15 @@ public:
                 --state.cleaning_supplies;
                 // TODO Consider passing incomplete room object via input port
                 KnowledgeBase::update_state(state, room, false);
-                std::cout << "Room cleaning successful." << std::endl;
+                ROS_INFO("Room cleaning successful.");
                 return NodeStatus::SUCCESS;
             }
-            std::cout << "Skipping room." << std::endl;
-            return NodeStatus::SKIPPED;
+            ROS_ERROR("Failed to clean room. cleaning_supplies: %d", state.cleaning_supplies);
+            return NodeStatus::FAILURE;
         }
 
-        std::cout << "Failed to clean room. cleaning_supplies: " << state.cleaning_supplies << std::endl;
-        return NodeStatus::FAILURE;
+        ROS_WARN("Skipping room.");
+        return NodeStatus::SKIPPED;
     }
 
     // TODO Update state with output ports

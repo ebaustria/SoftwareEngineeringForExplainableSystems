@@ -7,7 +7,7 @@
                 <MoveToRoom server_name="move_bot" goal="{goal}"
                     orientation="{orientation}" end_location="{end_loc}" />
             </Fallback>
-            <CleanRoom room="{room}" state="{state}" />
+            <CleanRoom is_dirty="{is_dirty}" room="{room}" state="{state}" />
         </Sequence>
     </BehaviorTree>
 
