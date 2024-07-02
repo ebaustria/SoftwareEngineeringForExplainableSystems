@@ -1,7 +1,7 @@
 #ifndef HOSPITAL_CLEANING_TASK_H
 #define HOSPITAL_CLEANING_TASK_H
 
-#include "core/common_types.h"
+#include "core/common_utils.h"
 #include "core/nav_utils.h"
 #include "core/knowledge_base.h"
 #include <string>

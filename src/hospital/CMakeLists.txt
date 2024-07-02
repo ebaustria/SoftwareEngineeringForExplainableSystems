@@ -136,8 +136,8 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
-add_library(common_types src/core/common_types.cpp)
-target_link_libraries(common_types ${catkin_LIBRARIES})
+add_library(common_utils src/core/common_utils.cpp)
+target_link_libraries(common_utils ${catkin_LIBRARIES})
 
 add_library(knowledge_base src/core/knowledge_base.cpp)
 target_include_directories(knowledge_base PRIVATE include ${catkin_INCLUDE_DIRS})
@@ -163,7 +163,7 @@ add_library(tree_nodes
 )
 target_link_libraries(tree_nodes
   nav_utils
-  common_types
+  common_utils
   ${catkin_LIBRARIES}
 )
 

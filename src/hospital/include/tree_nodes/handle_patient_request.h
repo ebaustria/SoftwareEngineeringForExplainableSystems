@@ -2,6 +2,7 @@
 #define HOSPITAL_HANDLE_PATIENT_REQUEST_H
 
 #include <string>
+#include "core/common_utils.h"
 #include "core/nav_utils.h"
 #include "core/knowledge_base.h"
 #include <behaviortree_cpp/bt_factory.h>
@@ -15,6 +16,7 @@ public:
             : SyncActionNode(name, config) {}
 
     void send_output(RobotState& state, std::string& patient) {
+        // Need to create an object here so the compiler doesn't target the wrong method overload. Thank you C++...
         PatientRequest new_request = PatientRequest::none;
         KnowledgeBase::update_state(state, patient, new_request);
     }
@@ -39,6 +41,8 @@ public:
 
         if (request == PatientRequest::snack) {
             if (state.snacks > 0) {
+                ROS_INFO("Dispensing snack.");
+                short_sleep();
                 --state.snacks;
                 send_output(state, patient);
                 ROS_INFO("Finished providing snack to patient.");
@@ -48,8 +52,9 @@ public:
 
         if (request == PatientRequest::medication) {
             if (state.meds > 0) {
+                ROS_INFO("Dispensing medication.");
+                short_sleep();
                 --state.meds;
-                // Need to create an object here so the compiler doesn't target the wrong method overload. Thank you C++.
                 send_output(state, patient);
                 ROS_INFO("Finished providing medication to patient.");
                 return NodeStatus::SUCCESS;
@@ -57,8 +62,10 @@ public:
         }
 
         if (request == PatientRequest::nurse) {
-            send_output(state, patient);
             ROS_INFO("Contacting nurse for patient.");
+            short_sleep();
+            send_output(state, patient);
+            ROS_INFO("Finished contacting nurse.");
             return NodeStatus::SUCCESS;
         }
 
@@ -67,9 +74,7 @@ public:
             return NodeStatus::SKIPPED;
         }
 
-        ROS_ERROR("Unable to provide patient with assistance!");
-        ROS_ERROR("Snacks: %d", state.snacks);
-        ROS_ERROR("meds: %d", state.meds);
+        ROS_ERROR("Unable to provide patient with assistance! Snacks: %d, meds: %d", state.snacks, state.meds);
         return NodeStatus::FAILURE;
     }
 

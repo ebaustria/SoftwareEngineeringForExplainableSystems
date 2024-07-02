@@ -2,7 +2,7 @@
 #define HOSPITAL_CHECK_PATIENT_REGISTRATION_H
 
 #include "string"
-#include "core/common_types.h"
+#include "core/common_utils.h"
 #include "core/nav_utils.h"
 #include "behaviortree_cpp/bt_factory.h"
 

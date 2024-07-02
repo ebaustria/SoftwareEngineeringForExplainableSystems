@@ -2,6 +2,7 @@
 #define HOSPITAL_CLEAN_ROOM_H
 
 #include <string>
+#include "core/common_utils.h"
 #include <core/nav_utils.h>
 #include "core/knowledge_base.h"
 #include <behaviortree_cpp/bt_factory.h>
@@ -31,6 +32,8 @@ public:
 
         if (is_dirty) {
             if (state.cleaning_supplies > 0) {
+                ROS_INFO("Commencing cleaning.");
+                long_sleep();
                 --state.cleaning_supplies;
                 // TODO Consider passing incomplete room object via input port
                 KnowledgeBase::update_state(state, room, false);
