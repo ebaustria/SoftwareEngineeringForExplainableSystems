@@ -16,6 +16,8 @@ public:
     NodeStatus tick() override {
         Position3D goal_container{};
         Position3D current_pos_container{};
+        Subtask subtask{ name: this->name() };
+        KnowledgeBase::set_current_subtask(subtask);
 
         if (!getInput<Position3D>("goal", goal_container)) {
             return NodeStatus::FAILURE;

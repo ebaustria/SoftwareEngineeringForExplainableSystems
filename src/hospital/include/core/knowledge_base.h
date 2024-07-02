@@ -134,6 +134,10 @@ struct Room : public Entity {
     bool is_dirty;
 };
 
+struct Subtask {
+    std::string name;
+};
+
 class KnowledgeBase {
 public:
     ~KnowledgeBase() {
@@ -153,11 +157,13 @@ public:
     static ModelsSharedPtr models();
     static void update_state(RobotState& robot_state, std::string& room_name, bool is_dirty);
     static void update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request);
+    static void set_current_subtask(Subtask& node);
 private:
     static void init_base();
     inline static std::map<std::string, Entity*> _hospital_state;
     inline static RobotState _robot_state;
     inline static ModelsSharedPtr _model_states;
+    inline static Subtask _current_subtask;
 };
 
 #endif //KNOWLEDGE_BASE_H

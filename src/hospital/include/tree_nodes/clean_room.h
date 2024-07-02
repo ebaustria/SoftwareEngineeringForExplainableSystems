@@ -19,6 +19,8 @@ public:
         bool is_dirty;
         std::string room;
         RobotState state{};
+        Subtask subtask{ name: this->name() };
+        KnowledgeBase::set_current_subtask(subtask);
 
         if (!getInput<bool>("is_dirty", is_dirty)) {
             return NodeStatus::FAILURE;

@@ -124,3 +124,7 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& patient_n
     ROS_WARN("snacks: %d", _robot_state.snacks);
     ROS_WARN("patient_request: %d", patient->patient_request);
 }
+
+void KnowledgeBase::set_current_subtask(Subtask& node) {
+    _current_subtask = node;
+}

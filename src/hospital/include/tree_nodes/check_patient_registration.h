@@ -3,6 +3,7 @@
 
 #include "string"
 #include "core/common_utils.h"
+#include "core/knowledge_base.h"
 #include "core/nav_utils.h"
 #include "behaviortree_cpp/bt_factory.h"
 
@@ -25,6 +26,8 @@ public:
 
     NodeStatus tick() override {
         std::string patient_container{};
+        Subtask subtask{ name: this->name() };
+        KnowledgeBase::set_current_subtask(subtask);
 
         if (!getInput<std::string>("patient", patient_container)) {
             return NodeStatus::FAILURE;

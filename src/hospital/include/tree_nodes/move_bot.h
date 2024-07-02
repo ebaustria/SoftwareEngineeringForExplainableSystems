@@ -24,6 +24,8 @@ public:
     bool sendGoal(GoalType& goal) override {
         Position3D goal_container{};
         Orientation orientation_container{};
+        Subtask subtask{ name: this->name() };
+        KnowledgeBase::set_current_subtask(subtask);
 
         if (!getInput<Position3D>("goal", goal_container)) {
             return false;
