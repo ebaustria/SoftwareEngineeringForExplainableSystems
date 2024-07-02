@@ -1,14 +1,14 @@
 #include "task/check_patient_task.h"
 
 
-CheckPatientTask::CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory) : AbstractTask(name, factory),
-_patient_name(patient_name) {
+CheckPatientTask::CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory) : AbstractTask(name, factory), _patient_name(patient_name) {
+    _tree.initialize();
+    set_blackboard_values();
     _priority = Priority::HIGH;
 }
 
 // TODO Tick first node before setting blackboard values
 NodeStatus CheckPatientTask::tick_tree() {
-    set_blackboard_values();
     return _tree.tickOnce();
 }
 

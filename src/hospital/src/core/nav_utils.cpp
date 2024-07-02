@@ -60,7 +60,7 @@ std::tuple<int, int> NavUtil::find_location_indices(std::string start_loc, std::
     return { start_ind, goal_ind };
 }
 
-std::string NavUtil::derive_position(std::string goal_name, int goal_index) {
+std::string NavUtil::derive_position(std::string& goal_name, int goal_index) {
     if (goal_index != -1) {
         ModelsSharedPtr models = KnowledgeBase::models();
         geometry_msgs::Pose start_pose = models->pose[goal_index];

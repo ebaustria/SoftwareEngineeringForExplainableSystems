@@ -13,7 +13,7 @@ AbstractTask::AbstractTask(const char* name, Priority initial_priority, Behavior
 }
 
 AbstractTask::AbstractTask(const char* name, BehaviorTreeFactory* factory) : _name(name), _factory(factory) {
-    _tree = factory->createTree(name);
+    _tree = _factory->createTree(name);
 }
 
 AbstractTask::~AbstractTask() = default;

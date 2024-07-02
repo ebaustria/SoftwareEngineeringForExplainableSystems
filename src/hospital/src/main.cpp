@@ -103,11 +103,11 @@ void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr curre
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
-    ModelsSharedPtr model_states = std::make_shared<gazebo_msgs::ModelStates>();
+    ModelsSharedPtr model_states = ros::topic::waitForMessage<gazebo_msgs::ModelStates>("gazebo/model_states", nh);
     PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
     ros::Subscriber gazebo_model_sub = nh.subscribe<gazebo_msgs::ModelStates>("gazebo/model_states", 1000, [&model_states](const gazebo_msgs::ModelStates::ConstPtr& msg) {
-        *model_states = *msg;
+        model_states = std::move(msg);
     });
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);

@@ -14,7 +14,7 @@
 enum PatientRequest { nurse, snack, medication, none };
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
-typedef std::shared_ptr<gazebo_msgs::ModelStates> ModelsSharedPtr;
+typedef boost::shared_ptr<const gazebo_msgs::ModelStates> ModelsSharedPtr;
 
 static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
 "ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });

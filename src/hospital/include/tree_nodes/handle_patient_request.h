@@ -14,25 +14,33 @@ public:
     HandlePatientRequest(const std::string& name, const NodeConfiguration& config)
             : SyncActionNode(name, config) {}
 
+    void send_output(RobotState& state, std::string& patient) {
+        PatientRequest new_request = PatientRequest::none;
+        KnowledgeBase::update_state(state, patient, new_request);
+    }
+
     NodeStatus tick() override {
         std::string patient;
         PatientRequest request{};
         RobotState state{};
 
         if (!getInput<PatientRequest>("request", request)) {
+            ROS_ERROR("No patient request received as input. Failing.");
             return NodeStatus::FAILURE;
         }
         if (!getInput<RobotState>("state", state)) {
+            ROS_ERROR("No robot state received as input. Failing.");
             return NodeStatus::FAILURE;
         }
         if (!getInput<std::string>("patient", patient)) {
+            ROS_ERROR("No patient name received as input. Failing.");
             return NodeStatus::FAILURE;
         }
 
         if (request == PatientRequest::snack) {
             if (state.snacks > 0) {
                 --state.snacks;
-                KnowledgeBase::update_state(state, patient, PatientRequest::none);
+                send_output(state, patient);
                 ROS_INFO("Finished providing snack to patient.");
                 return NodeStatus::SUCCESS;
             }
@@ -41,14 +49,15 @@ public:
         if (request == PatientRequest::medication) {
             if (state.meds > 0) {
                 --state.meds;
-                KnowledgeBase::update_state(state, patient, PatientRequest::none);
+                // Need to create an object here so the compiler doesn't target the wrong method overload. Thank you C++.
+                send_output(state, patient);
                 ROS_INFO("Finished providing medication to patient.");
                 return NodeStatus::SUCCESS;
             }
         }
 
         if (request == PatientRequest::nurse) {
-            KnowledgeBase::update_state(state, patient, PatientRequest::none);
+            send_output(state, patient);
             ROS_INFO("Contacting nurse for patient.");
             return NodeStatus::SUCCESS;
         }

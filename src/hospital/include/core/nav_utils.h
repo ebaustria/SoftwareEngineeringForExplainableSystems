@@ -12,7 +12,7 @@ public:
     static std::string state_string(RobotState* state);
     static int find_location_index(std::string location);
     static std::tuple<int, int> find_location_indices(std::string start_loc, std::string goal_loc);
-    static std::string derive_position(std::string goal_name, int goal_index);
+    static std::string derive_position(std::string& goal_name, int goal_index);
     static std::string model_position_string(std::string goal_name, geometry_msgs::Point& point);
     static std::string room_position_string(std::string goal_name);
     static std::string orientation_string(std::string goal_name);
