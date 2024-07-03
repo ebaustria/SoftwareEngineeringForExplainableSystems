@@ -127,10 +127,10 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& patient_n
 
 void KnowledgeBase::set_current_subtask(ConditionNode* node) {
     Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
-    _current_subtask = subtask;
+    _robot_state.current_subtask = subtask;
 }
 
 void KnowledgeBase::set_current_subtask(ActionNodeBase* node) {
     Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
-    _current_subtask = subtask;
+    _robot_state.current_subtask = subtask;
 }

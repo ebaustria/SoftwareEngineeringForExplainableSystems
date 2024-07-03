@@ -20,9 +20,17 @@ typedef boost::shared_ptr<const gazebo_msgs::ModelStates> ModelsSharedPtr;
 static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
 "ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });
 
+struct Subtask {
+    uint16_t uid;
+    std::string name;
+    std::string path;
+    NodeType type;
+};
+
 struct RobotState {
     int snacks, meds, cleaning_supplies;
     PoseSharedPtr current_pose;
+    Subtask current_subtask;
 };
 
 struct Position3D {
@@ -64,13 +72,6 @@ struct Room : public Entity {
     bool is_dirty;
 };
 
-struct Subtask {
-    uint16_t uid;
-    std::string name;
-    std::string path;
-    NodeType type;
-};
-
 class KnowledgeBase {
 public:
     ~KnowledgeBase() {
@@ -97,7 +98,6 @@ private:
     inline static std::map<std::string, Entity*> _hospital_state;
     inline static RobotState _robot_state;
     inline static ModelsSharedPtr _model_states;
-    inline static Subtask _current_subtask;
 };
 
 #endif //KNOWLEDGE_BASE_H
