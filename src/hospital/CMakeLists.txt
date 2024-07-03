@@ -136,12 +136,12 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
-add_library(common_utils src/core/common_utils.cpp)
-target_link_libraries(common_utils ${catkin_LIBRARIES})
-
 add_library(knowledge_base src/core/knowledge_base.cpp)
 target_include_directories(knowledge_base PRIVATE include ${catkin_INCLUDE_DIRS})
 target_link_libraries(knowledge_base ${catkin_LIBRARIES})
+
+add_library(tree_node_utils src/core/tree_node_utils.cpp)
+target_link_libraries(tree_node_utils knowledge_base ${catkin_LIBRARIES})
 
 add_library(nav_utils
   src/core/nav_utils.cpp
@@ -163,7 +163,7 @@ add_library(tree_nodes
 )
 target_link_libraries(tree_nodes
   nav_utils
-  common_utils
+  tree_node_utils
   ${catkin_LIBRARIES}
 )
 
