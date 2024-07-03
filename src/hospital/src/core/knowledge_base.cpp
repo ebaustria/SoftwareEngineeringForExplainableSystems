@@ -125,6 +125,12 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& patient_n
     ROS_WARN("patient_request: %d", patient->patient_request);
 }
 
-void KnowledgeBase::set_current_subtask(Subtask& node) {
-    _current_subtask = node;
+void KnowledgeBase::set_current_subtask(ConditionNode* node) {
+    Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
+    _current_subtask = subtask;
+}
+
+void KnowledgeBase::set_current_subtask(ActionNodeBase* node) {
+    Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
+    _current_subtask = subtask;
 }

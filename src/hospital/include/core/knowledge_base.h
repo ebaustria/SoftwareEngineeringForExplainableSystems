@@ -11,6 +11,11 @@
 #include <unordered_set>
 #include <string>
 
+using BT::NodeType;
+using BT::SyncActionNode;
+using BT::ActionNodeBase;
+using BT::ConditionNode;
+
 enum PatientRequest { nurse, snack, medication, none };
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
@@ -135,7 +140,10 @@ struct Room : public Entity {
 };
 
 struct Subtask {
+    uint16_t uid;
     std::string name;
+    std::string path;
+    NodeType type;
 };
 
 class KnowledgeBase {
@@ -157,7 +165,8 @@ public:
     static ModelsSharedPtr models();
     static void update_state(RobotState& robot_state, std::string& room_name, bool is_dirty);
     static void update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request);
-    static void set_current_subtask(Subtask& node);
+    static void set_current_subtask(ConditionNode* node);
+    static void set_current_subtask(ActionNodeBase* node);
 private:
     static void init_base();
     inline static std::map<std::string, Entity*> _hospital_state;

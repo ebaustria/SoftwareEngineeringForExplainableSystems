@@ -25,8 +25,7 @@ public:
         std::string patient;
         PatientRequest request{};
         RobotState state{};
-        Subtask subtask{ name: this->name() };
-        KnowledgeBase::set_current_subtask(subtask);
+        KnowledgeBase::set_current_subtask(this);
 
         if (!getInput<PatientRequest>("request", request)) {
             ROS_ERROR("No patient request received as input. Failing.");

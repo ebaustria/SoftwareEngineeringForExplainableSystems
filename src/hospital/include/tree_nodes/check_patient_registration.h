@@ -19,15 +19,14 @@ NodeStatus check_registration(std::string name) {
     return NodeStatus::FAILURE;
 }
 
-class CheckPatientRegistration : public SyncActionNode {
+class CheckPatientRegistration : public ConditionNode {
 public:
     CheckPatientRegistration(const std::string& name, const NodeConfiguration& config)
-            : SyncActionNode(name, config) {}
+            : ConditionNode(name, config) {}
 
     NodeStatus tick() override {
         std::string patient_container{};
-        Subtask subtask{ name: this->name() };
-        KnowledgeBase::set_current_subtask(subtask);
+        KnowledgeBase::set_current_subtask(this);
 
         if (!getInput<std::string>("patient", patient_container)) {
             return NodeStatus::FAILURE;

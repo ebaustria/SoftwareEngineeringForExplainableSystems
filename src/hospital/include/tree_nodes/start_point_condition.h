@@ -8,16 +8,15 @@
 
 using namespace BT;
 
-class StartPointCondition : public SyncActionNode {
+class StartPointCondition : public ConditionNode {
 public:
     StartPointCondition(const std::string& name, const NodeConfiguration& config)
-            : SyncActionNode(name, config) {}
+            : ConditionNode(name, config) {}
 
     NodeStatus tick() override {
         Position3D goal_container{};
         Position3D current_pos_container{};
-        Subtask subtask{ name: this->name() };
-        KnowledgeBase::set_current_subtask(subtask);
+        KnowledgeBase::set_current_subtask(this);
 
         if (!getInput<Position3D>("goal", goal_container)) {
             return NodeStatus::FAILURE;
