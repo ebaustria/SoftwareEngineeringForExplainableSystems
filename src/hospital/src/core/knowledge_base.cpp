@@ -22,6 +22,9 @@ void KnowledgeBase::init_base() {
     _hospital_state["Toilet_6"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
     _hospital_state["MopCart3_1"] = new Object({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
 
+    _failure_explanations[FailureReason::missing_server] = "There is no action server to handle movement.";
+    _failure_explanations[FailureReason::aborted_by_server] = "The action server aborted the movement action.";
+    _failure_explanations[FailureReason::rejected_by_server] = "The action server rejected the movement request.";
     _failure_explanations[FailureReason::no_cleaning_supplies] = "Tiago did not have enough cleaning supplies to complete the cleaning task.";
     _failure_explanations[FailureReason::no_medication] = "Tiago is out of medication.";
     _failure_explanations[FailureReason::no_snacks] = "Tiago is out of snacks.";

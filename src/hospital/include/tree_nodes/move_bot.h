@@ -65,7 +65,7 @@ public:
 
     NodeStatus onFailedRequest(FailureCause failure) override {
         ROS_ERROR("MoveBotAction request failed %d", static_cast<int>(failure));
-        // TODO Include FailureCase as explanations for failures
+        KnowledgeBase::set_failure_reason(static_cast<FailureReason>(failure));
         return NodeStatus::FAILURE;
     }
 

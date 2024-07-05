@@ -13,7 +13,15 @@
 using namespace BT;
 
 enum PatientRequest { nurse, snack, medication, none };
-enum FailureReason { no_snacks, no_medication, no_cleaning_supplies, nonexistent_patient };
+enum FailureReason {
+    missing_server = 0,
+    aborted_by_server = 1,
+    rejected_by_server = 2,
+    no_snacks = 3,
+    no_medication = 4,
+    no_cleaning_supplies = 5,
+    nonexistent_patient = 6
+};
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
 
