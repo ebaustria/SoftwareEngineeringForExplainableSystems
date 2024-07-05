@@ -49,6 +49,9 @@ public:
                 ROS_INFO("Finished providing snack to patient.");
                 return NodeStatus::SUCCESS;
             }
+            ROS_ERROR("Unable to provide patient with assistance! Snacks: %d", state.snacks);
+            KnowledgeBase::set_failure_reason(FailureReason::no_snacks);
+            return NodeStatus::FAILURE;
         }
 
         if (request == PatientRequest::medication) {
@@ -60,6 +63,9 @@ public:
                 ROS_INFO("Finished providing medication to patient.");
                 return NodeStatus::SUCCESS;
             }
+            ROS_ERROR("Unable to provide patient with assistance! Meds: %d", state.meds);
+            KnowledgeBase::set_failure_reason(FailureReason::no_medication);
+            return NodeStatus::FAILURE;
         }
 
         if (request == PatientRequest::nurse) {
@@ -75,7 +81,6 @@ public:
             return NodeStatus::SKIPPED;
         }
 
-        ROS_ERROR("Unable to provide patient with assistance! Snacks: %d, meds: %d", state.snacks, state.meds);
         return NodeStatus::FAILURE;
     }
 

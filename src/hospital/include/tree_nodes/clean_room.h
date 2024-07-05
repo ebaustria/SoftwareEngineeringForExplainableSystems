@@ -36,12 +36,12 @@ public:
                 ROS_INFO("Commencing cleaning.");
                 long_sleep();
                 --state.cleaning_supplies;
-                // TODO Consider passing incomplete room object via input port
                 KnowledgeBase::update_state(state, room, false);
                 ROS_INFO("Room cleaning successful.");
                 return NodeStatus::SUCCESS;
             }
             ROS_ERROR("Failed to clean room. cleaning_supplies: %d", state.cleaning_supplies);
+            KnowledgeBase::set_failure_reason(FailureReason::no_cleaning_supplies);
             return NodeStatus::FAILURE;
         }
 
@@ -49,7 +49,6 @@ public:
         return NodeStatus::SKIPPED;
     }
 
-    // TODO Update state with output ports
     static PortsList providedPorts() {
         return{ InputPort<bool>("is_dirty"), InputPort<std::string>("room"), InputPort<RobotState>("state") };
     }

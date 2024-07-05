@@ -13,9 +13,9 @@
 using namespace BT;
 
 enum PatientRequest { nurse, snack, medication, none };
+enum FailureReason { no_snacks, no_medication, no_cleaning_supplies, nonexistent_patient };
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
-typedef boost::shared_ptr<const gazebo_msgs::ModelStates> ModelsSharedPtr;
 
 static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
 "ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });
@@ -29,6 +29,7 @@ struct Subtask {
 
 struct RobotState {
     int snacks, meds, cleaning_supplies;
+    std::string failure_reason;
     PoseSharedPtr current_pose;
     Subtask current_subtask;
 };
@@ -72,10 +73,14 @@ struct Room : public Entity {
     bool is_dirty;
 };
 
+typedef std::map<FailureReason, std::string> FailureExplanations;
+typedef std::map<std::string, Entity*> HospitalState;
+typedef boost::shared_ptr<const gazebo_msgs::ModelStates> ModelsSharedPtr;
+
 class KnowledgeBase {
 public:
     ~KnowledgeBase() {
-        for (std::map<std::string, Entity*>::iterator it = _hospital_state.begin(); it != _hospital_state.end(); ++it) {
+        for (HospitalState::iterator it = _hospital_state.begin(); it != _hospital_state.end(); ++it) {
             delete it->second;
         }
     }
@@ -93,9 +98,11 @@ public:
     static void update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request);
     static void set_current_subtask(ConditionNode* node);
     static void set_current_subtask(ActionNodeBase* node);
+    static void set_failure_reason(FailureReason reason);
 private:
     static void init_base();
-    inline static std::map<std::string, Entity*> _hospital_state;
+    inline static FailureExplanations _failure_explanations;
+    inline static HospitalState _hospital_state;
     inline static RobotState _robot_state;
     inline static ModelsSharedPtr _model_states;
 };

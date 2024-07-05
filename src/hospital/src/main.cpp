@@ -64,7 +64,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         update_position(listener, pose_stamped, pose_pub);
 
         // Only set new current task if last task is finished
-        if (!current_task) {;
+        if (!current_task) {
             current_task = priority_scheduler.dequeue();
         }
         status = current_task->tick_tree();

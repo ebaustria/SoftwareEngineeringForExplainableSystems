@@ -16,6 +16,7 @@ NodeStatus check_registration(std::string name) {
         return NodeStatus::SUCCESS;
     }
     std::cout << "No patient found with name '" << name << "'!" << std::endl;
+    KnowledgeBase::set_failure_reason(FailureReason::nonexistent_patient);
     return NodeStatus::FAILURE;
 }
 

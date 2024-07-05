@@ -21,6 +21,10 @@ void KnowledgeBase::init_base() {
     _hospital_state["Toilet_5"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
     _hospital_state["Toilet_6"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
     _hospital_state["MopCart3_1"] = new Object({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+
+    _failure_explanations[FailureReason::no_cleaning_supplies] = "Tiago did not have enough cleaning supplies to complete the cleaning task.";
+    _failure_explanations[FailureReason::no_medication] = "Tiago is out of medication.";
+    _failure_explanations[FailureReason::no_snacks] = "Tiago is out of snacks.";
 }
 
 void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) {
@@ -133,4 +137,9 @@ void KnowledgeBase::set_current_subtask(ConditionNode* node) {
 void KnowledgeBase::set_current_subtask(ActionNodeBase* node) {
     Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
     _robot_state.current_subtask = subtask;
+}
+
+void KnowledgeBase::set_failure_reason(FailureReason reason) {
+    std::string failure_explanation = _failure_explanations.find(reason)->second;
+    _robot_state.failure_reason = failure_explanation;
 }
