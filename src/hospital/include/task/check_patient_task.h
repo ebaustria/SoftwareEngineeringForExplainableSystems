@@ -3,16 +3,13 @@
 
 #include "core/knowledge_base.h"
 #include "core/nav_utils.h"
-#include "task/abstract_task.h"
+#include "task/movement_task.h"
 
-class CheckPatientTask : public AbstractTask {
+class CheckPatientTask : public MovementTask {
 public:
     CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory);
 
-    NodeStatus tick_tree() override;
-    void set_blackboard_values();
-private:
-    std::string _patient_name;
+    void set_blackboard_values() override;
 };
 
 #endif //CHECK_PATIENT_TASK_H

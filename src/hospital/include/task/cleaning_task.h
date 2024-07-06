@@ -5,16 +5,13 @@
 #include "core/nav_utils.h"
 #include "core/knowledge_base.h"
 #include <string>
-#include "task/abstract_task.h"
+#include "task/movement_task.h"
 
-class CleaningTask : public AbstractTask {
+class CleaningTask : public MovementTask {
 public:
     CleaningTask(const char* name, const char* room_name, BehaviorTreeFactory* factory);
 
-    NodeStatus tick_tree() override;
-    void set_blackboard_values();
-private:
-    std::string _room_name;
+    void set_blackboard_values() override;
 };
 
 #endif //HOSPITAL_CLEANING_TASK_H
