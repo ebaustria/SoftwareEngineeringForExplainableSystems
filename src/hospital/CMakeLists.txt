@@ -160,6 +160,7 @@ add_library(tree_nodes
   src/tree_nodes/simple_task_action_node.cpp
   src/tree_nodes/handle_patient_request.cpp
   src/tree_nodes/clean_room.cpp
+  src/tree_nodes/check_patient_registration.cpp
 )
 target_link_libraries(tree_nodes
   nav_utils

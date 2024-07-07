@@ -12,47 +12,10 @@ using namespace BT;
 
 class CleanRoom : public SyncActionNode {
 public:
-    CleanRoom(const std::string& name, const NodeConfiguration& config)
-            : SyncActionNode(name, config) {}
+    CleanRoom(const std::string& name, const NodeConfiguration& config);
 
-    NodeStatus tick() override {
-        bool is_dirty;
-        std::string room;
-        RobotState state{};
-        KnowledgeBase::set_current_subtask(this);
-
-        if (!getInput<bool>("is_dirty", is_dirty)) {
-            return NodeStatus::FAILURE;
-        }
-        if (!getInput<RobotState>("state", state)) {
-            return NodeStatus::FAILURE;
-        }
-        if (!getInput<std::string>("room", room)) {
-            return NodeStatus::FAILURE;
-        }
-
-        if (is_dirty) {
-            if (state.cleaning_supplies > 0) {
-                ROS_INFO("Commencing cleaning.");
-                long_sleep();
-                --state.cleaning_supplies;
-                KnowledgeBase::update_state(state, room, false);
-                ROS_INFO("Room cleaning successful.");
-                return NodeStatus::SUCCESS;
-            }
-            ROS_ERROR("Failed to clean room. cleaning_supplies: %d", state.cleaning_supplies);
-            KnowledgeBase::set_failure_reason(FailureReason::no_cleaning_supplies);
-            return NodeStatus::FAILURE;
-        }
-
-        ROS_WARN("Skipping room.");
-        return NodeStatus::SKIPPED;
-    }
-
-    static PortsList providedPorts() {
-        return{ InputPort<bool>("is_dirty"), InputPort<std::string>("room"), InputPort<RobotState>("state") };
-    }
-private:
+    NodeStatus tick() override;
+    static PortsList providedPorts();
 };
 
 #endif //HOSPITAL_CLEAN_ROOM_H

@@ -7,13 +7,11 @@
 class SimpleTaskActionNode : public BT::SyncActionNode {
 
 public:
-
 	SimpleTaskActionNode(const std::string& name, const BT::NodeConfiguration& config);
 
     BT::NodeStatus tick() override;
 
     static BT::PortsList providedPorts();
-
 };
 
 
