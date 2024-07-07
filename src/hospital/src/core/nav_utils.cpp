@@ -24,7 +24,7 @@ std::string NavUtil::state_string(RobotState* state) {
     return x_reached && y_reached && z_reached;
 }
 
-int NavUtil::find_location_index(std::string location) {
+int NavUtil::find_location_index(std::string& location) {
     int loc_ind = -1;
     int current_index = 0;
 
@@ -40,7 +40,7 @@ int NavUtil::find_location_index(std::string location) {
     return loc_ind;
 }
 
-std::tuple<int, int> NavUtil::find_location_indices(std::string start_loc, std::string goal_loc) {
+std::tuple<int, int> NavUtil::find_location_indices(std::string& start_loc, std::string& goal_loc) {
     int start_ind = -1;
     int goal_ind = -1;
     int current_index = 0;
@@ -69,7 +69,7 @@ std::string NavUtil::derive_position(std::string& goal_name, int goal_index) {
     return NavUtil::room_position_string(goal_name);
 }
 
-std::string NavUtil::model_position_string(std::string goal_name, geometry_msgs::Point& point) {
+std::string NavUtil::model_position_string(std::string& goal_name, geometry_msgs::Point& point) {
     EntityWithModel* model = KnowledgeBase::find_entity_with_model(goal_name);
 
     Position3D position{ round_coord(point.x), round_coord(point.y), round_coord(point.z) };
@@ -81,13 +81,13 @@ std::string NavUtil::model_position_string(std::string goal_name, geometry_msgs:
     return std::to_string(converted_pos.x) + ";" + std::to_string(converted_pos.y) + ";" + std::to_string(converted_pos.z);
 }
 
-std::string NavUtil::room_position_string(std::string goal_name) {
+std::string NavUtil::room_position_string(std::string& goal_name) {
     Room* room = KnowledgeBase::find_room(goal_name);
 
     return std::to_string(room->position.x) + ";" + std::to_string(room->position.y) + ";" + std::to_string(room->position.z);
 }
 
-std::string NavUtil::orientation_string(std::string goal_name) {
+std::string NavUtil::orientation_string(std::string& goal_name) {
     Orientation orientation = KnowledgeBase::find_orientation(goal_name);
     
     return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);
