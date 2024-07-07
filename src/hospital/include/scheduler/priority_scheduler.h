@@ -47,19 +47,19 @@ class PriorityScheduler {
         std::deque<HistoryTask*> history();
 
         /**
-         * Enqueues a new Task thread-safe into the priority_queue
+         * Enqueues a new Task into the priority_queue. Thread safe.
          * @param tiago_task a new TiagoTask to enqueue
          */
         void enqueue(AbstractTask* tiago_task);
 
         /**
-         * Enqueues a new HistoryTask (pointer) into the history queue, threadsafe
+         * Enqueues a new HistoryTask (pointer) into the history queue. Thread safe.
          * @param history_task pointer to the new history task
          */
         void enqueue_history_task(HistoryTask* history_task);
 
         /**
-         * Dequeues a TiagoTask thread-safe from the priority_queue
+         * Dequeues a TiagoTask from the priority_queue. Thread safe.
          * @return top element of the priority_queue, if the priority_queue is not empty
          * @return nullptr otherwise
          */
@@ -76,7 +76,7 @@ class PriorityScheduler {
         AbstractTask* top();
 
         /**
-         * Checks if the priority_queue is empty, thread-safe
+         * Checks if the priority_queue is empty. Thread safe.
          * @return true if priority_queue is empty
          * @return false otherwise
          */
