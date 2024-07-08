@@ -112,7 +112,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
-  INCLUDE_DIRS include # TODO: Why is that necessary
+  INCLUDE_DIRS include
   LIBRARIES tree_loader move_bot json_serializer_lib
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
 )

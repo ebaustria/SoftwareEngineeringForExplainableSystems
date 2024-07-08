@@ -1,6 +1,5 @@
 #ifndef EXPLAINERPARSER_H
 #define EXPLAINERPARSER_H
-#include <string>
 #include "core/json.hpp"
 
 class ExplainerParser {

@@ -79,7 +79,6 @@ include_directories(
 set(explainer_server_sources
     src/server/explainer_server.cpp
     src/parser/explainer_parser.cpp
-        include/parser/json.hpp
 )
 
 set(explainer_shell_sources
