@@ -172,6 +172,11 @@ set(hospital_explainer_server_sources
         src/server/hospital_server.cpp
 )
 
+set(json_serializer_src
+        src/core/hospital_json_serializer.cpp
+        include/core/json.hpp
+)
+
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
@@ -185,19 +190,25 @@ target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
 add_library(hospital_explainer_server_lib ${hospital_explainer_server_sources})
 target_link_libraries(hospital_explainer_server_lib ${catkin_LIBRARIES})
 
+add_library(json_serializer_lib ${json_serializer_src})
+target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
+
 ######### Executables
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils hospital_explainer_server_lib)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?
 target_link_libraries(movement_action_server ${catkin_LIBRARIES})
 
-add_executable(hospital_explainer_server src/hospital_explainer_server.cpp)
-target_include_directories(hospital_explainer_server PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_explainer_server ${catkin_LIBRARIES} hospital_explainer_server_lib)
+# add_executable(hospital_explainer_server src/hospital_explainer_server.cpp)
+# target_include_directories(hospital_explainer_server PRIVATE ${catkin_INCLUDE_DIRS})
+# target_link_libraries(hospital_explainer_server ${catkin_LIBRARIES} hospital_explainer_server_lib)
+
+######### Install Libraries
+## install(TARGETS json_serializer_lib DESTINATION /home/eric/development/se4es_hospital/devel)
 
 ###########
 ## Test ###

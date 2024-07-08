@@ -1,4 +1,7 @@
 #include "server/explainer_server.h"
+
+#include <parser/explainer_parser.h>
+
 #include "ros/ros.h"
 
 ExplainerServer::ExplainerServer() {
@@ -21,7 +24,7 @@ bool ExplainerServer::handle_request(explainer_srvs::user_explainer_service::Req
 
     explainer_srvs::explainer_hospital_service explainer_hospital_response = send_request(user_explainer_request);
 
-    ROS_INFO("Hospital_Server answered!");
+
     ROS_INFO("Response-Data: ");
     std::cout << explainer_hospital_response.response.data.response_data << std::endl;
     ROS_INFO("Success: %i", explainer_hospital_response.response.data.success);
@@ -33,26 +36,24 @@ bool ExplainerServer::handle_request(explainer_srvs::user_explainer_service::Req
 
     res.data.success = true;
 
-    if (req.data.request_type == 0) {
-        if(req.data.permission_type == 0) {
-           res.data.response_data = explainer_hospital_response.response.data.response_data;
-        } else if (req.data.permission_type == 1) {
-            res.data.response_data = "This is nurse response!";
-        } else {
-            res.data.response_data = "This is default / visitor response!";
-        }
-
-    } else if(req.data.request_type == 1) {
-        if(req.data.permission_type == 0) {
-            res.data.response_data = explainer_hospital_response.response.data.response_data;
-        } else if (req.data.permission_type == 1) {
-            res.data.response_data = "I am not allowed to tell what my last task was to a nurse!";
-        } else {
-            res.data.response_data = "I'm sorry, I may not tell you that. Can I help you in any other way?";
-        }
-    } else {
-        res.data.response_data = "Ther was an error: This request_type is unknown!";
+    // Parsing
+    nlohmann::json response_data_as_json = nlohmann::json::parse(explainer_hospital_response.response.data.response_data);
+    switch(req.data.request_type) {
+        case 0:
+            ExplainerParser::parse_current_task_request(response_data_as_json, req.data.permission_type);
+            break;
+        case 1:
+            ExplainerParser::parse_last_task_request(response_data_as_json, req.data.permission_type);
+            break;
+        case 2:
+            ExplainerParser::parse_next_task_request(response_data_as_json, req.data.permission_type);
+            break;
+        default:
+            std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
+            return false;
     }
+
+    res.data.response_data = response_data_as_json.dump();
 
     return true;
 }

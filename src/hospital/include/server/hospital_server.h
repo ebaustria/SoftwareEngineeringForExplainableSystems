@@ -2,6 +2,7 @@
 #define HOSPITALSERVER_H
 
 #include <ros/node_handle.h>
+#include <task/abstract_task.h>
 
 #include "explainer_srvs/explainer_hospital_service.h"
 
@@ -10,8 +11,9 @@ private:
     ros::NodeHandle node_handle_server;
     ros::ServiceServer hospital_server;
 
-public:
-    HospitalServer() = default;
+    AbstractTask* current_task = nullptr;
+    NodeStatus* current_task_status = nullptr;
+    PriorityScheduler* priority_scheduler = nullptr;
 
     /**
      * Handles the incoming request by the explainer server.
@@ -22,10 +24,10 @@ public:
      */
     bool handle_request(explainer_srvs::explainer_hospital_service::Request &req, explainer_srvs::explainer_hospital_service::Response &res);
 
-    /**
-    * Creates the service and starts listening for incoming requests.
-    */
-    void start_listening();
+public:
+    HospitalServer();
+
+    void set_parameters(AbstractTask* current_task, NodeStatus* status);
 };
 
 #endif //HOSPITALSERVER_H

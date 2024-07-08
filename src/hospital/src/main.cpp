@@ -2,6 +2,7 @@
 #include <deque>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
+#include <server/hospital_server.h>
 #include <task/simple_task.h>
 #include <tf/transform_listener.h>
 #include <tree_nodes/simple_task_action_node.h>
@@ -49,19 +50,20 @@ void update_position(tf::TransformListener& listener, std::shared_ptr<geometry_m
     pose_pub.publish(*pose_stamped);
 }
 
-void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub) {
+void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub, HospitalServer& hospital_server) {
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
-    while (ros::ok() && !priority_scheduler.is_empty() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
-        ros::spinOnce();
-        update_position(listener, pose_stamped, pose_pub);
-
+    while (ros::ok() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
         // Only set new current task if last task is finished
-        if (!current_task) {;
+        if (!current_task) {
             current_task = priority_scheduler.dequeue();
         }
         status = current_task->tick_tree();
+
+        hospital_server.set_parameters(current_task, &status);
+        ros::spinOnce(); // callback needs to be after task definition
+        update_position(listener, pose_stamped, pose_pub);
 
         Blackboard::Ptr blackboard = current_task->blackboard();
         std::vector<StringView> keys = blackboard->getKeys();
@@ -119,7 +121,18 @@ int main(int argc, char* argv[]) {
     priority_scheduler.enqueue(&escort_task);
     priority_scheduler.enqueue(&introduction_task);
 
-    run(priority_scheduler, tf_listener, current_pos, pose_pub);
+    NodeStatus node_status = NodeStatus::SUCCESS;
+
+    HistoryTask history_task(task_a.name(), task_a.priority(), NodeStatus::FAILURE);
+    priority_scheduler.enqueue_history_task(&history_task);
+
+    // Start Hospital Server
+    HospitalServer hospital_server;
+
+    hospital_server.set_parameters(&introduction_task, &node_status);
+
+    //run(priority_scheduler, tf_listener, current_pos, pose_pub, hospital_server);
+    ros::spin();
 
     ROS_WARN("Tree execution finished!");
 
