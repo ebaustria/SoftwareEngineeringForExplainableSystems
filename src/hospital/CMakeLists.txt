@@ -186,12 +186,12 @@ set(hospital_task_sources
 )
 
 set(hospital_explainer_server_sources
-        src/server/hospital_server.cpp
+  src/server/hospital_server.cpp
 )
 
 set(json_serializer_src
-        src/core/hospital_json_serializer.cpp
-        include/core/json.hpp
+  src/core/hospital_json_serializer.cpp
+  include/core/json.hpp
 )
 
 ## Declare a C++ executable

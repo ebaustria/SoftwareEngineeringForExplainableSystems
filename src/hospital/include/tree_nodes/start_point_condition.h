@@ -3,6 +3,7 @@
 
 #include <string>
 #include <core/nav_utils.h>
+#include "core/tree_node_utils.h"
 #include <behaviortree_cpp/bt_factory.h>
 
 

@@ -3,6 +3,7 @@
 
 #include "tree_nodes/ros_action_node.h"
 #include "core/knowledge_base.h"
+#include "core/tree_node_utils.h"
 #include <hospital_msgs/MoveRobotAction.h>
 #include "core/nav_utils.h"
 
