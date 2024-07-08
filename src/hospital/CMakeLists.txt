@@ -19,6 +19,7 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   gazebo_msgs
   hospital_msgs
+  move_base_msgs
   explainer_srvs
 )
 
@@ -113,8 +114,8 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
   INCLUDE_DIRS include
-  LIBRARIES tree_loader move_bot json_serializer_lib
-  CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs
+  LIBRARIES tree_loader move_bot
+  CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs move_base_msgs
 )
 
 ###########
@@ -130,29 +131,41 @@ include_directories(
 
 ## Declare a C++ library
 add_library(tree_loader
-        src/core/tree_loader.cpp
+  src/core/tree_loader.cpp
 )
 target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
-add_library(tree_nodes
-  ${catkin_LIBRARIES}
-        src/tree_nodes/introduction_action_node.cpp
-  src/tree_nodes/idle_action_node.cpp
-  src/tree_nodes/move_bot.cpp
-  src/tree_nodes/start_point_condition.cpp
-        src/tree_nodes/simple_task_action_node.cpp
+add_library(knowledge_base src/core/knowledge_base.cpp)
+target_include_directories(knowledge_base PRIVATE include ${catkin_INCLUDE_DIRS})
+target_link_libraries(knowledge_base ${catkin_LIBRARIES})
+
+add_library(tree_node_utils src/core/tree_node_utils.cpp)
+target_link_libraries(tree_node_utils knowledge_base ${catkin_LIBRARIES})
+
+add_library(nav_utils
+  src/core/nav_utils.cpp
 )
-target_link_libraries(tree_nodes
-  nav_utils
+target_link_libraries(nav_utils
+  knowledge_base
   ${catkin_LIBRARIES}
 )
 
-add_library(nav_utils
-        src/core/nav_utils.cpp
+add_library(tree_nodes
+  ${catkin_LIBRARIES}
+  src/tree_nodes/introduction_action_node.cpp
+  src/tree_nodes/idle_action_node.cpp
+  src/tree_nodes/move_bot.cpp
+  src/tree_nodes/start_point_condition.cpp
+  src/tree_nodes/simple_task_action_node.cpp
+  src/tree_nodes/handle_patient_request.cpp
+  src/tree_nodes/clean_room.cpp
+  src/tree_nodes/check_patient_registration.cpp
 )
-target_link_libraries(nav_utils
+target_link_libraries(tree_nodes
+  nav_utils
+  tree_node_utils
   ${catkin_LIBRARIES}
 )
 
@@ -163,10 +176,13 @@ set(hospital_scheduler_sources
 
 set(hospital_task_sources
   src/task/abstract_task.cpp
-        src/task/idle_task.cpp
+  src/task/idle_task.cpp
   src/task/introduction_task.cpp
   src/task/escort_task.cpp
-        src/task/simple_task.cpp
+  src/task/simple_task.cpp
+  src/task/check_patient_task.cpp
+  src/task/cleaning_task.cpp
+  src/task/movement_task.cpp
 )
 
 set(hospital_explainer_server_sources
@@ -186,7 +202,7 @@ add_library(hospital_scheduler ${hospital_scheduler_sources})
 target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 
 add_library(hospital_tasks ${hospital_task_sources})
-target_link_libraries(hospital_tasks ${catkin_LIBRARIES})
+target_link_libraries(hospital_tasks knowledge_base ${catkin_LIBRARIES})
 
 add_library(hospital_explainer_server_lib ${hospital_explainer_server_sources})
 target_link_libraries(hospital_explainer_server_lib ${catkin_LIBRARIES})
@@ -198,18 +214,11 @@ target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils hospital_explainer_server_lib)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils knowledge_base hospital_explainer_server_lib)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?
 target_link_libraries(movement_action_server ${catkin_LIBRARIES})
-
-# add_executable(hospital_explainer_server src/hospital_explainer_server.cpp)
-# target_include_directories(hospital_explainer_server PRIVATE ${catkin_INCLUDE_DIRS})
-# target_link_libraries(hospital_explainer_server ${catkin_LIBRARIES} hospital_explainer_server_lib)
-
-######### Install Libraries
-## install(TARGETS json_serializer_lib DESTINATION /home/eric/development/se4es_hospital/devel)
 
 ###########
 ## Test ###

@@ -1,0 +1,14 @@
+<root BTCPP_format="4">
+
+    <BehaviorTree ID="CleanRoom">
+        <Sequence>
+            <Fallback>
+                <StartPointCondition goal="{goal}" current_pos="{position}" />
+                <MoveToRoom server_name="move_bot" goal="{goal}"
+                    orientation="{orientation}" end_location="{end_loc}" />
+            </Fallback>
+            <CleanRoom is_dirty="{is_dirty}" room="{room}" state="{state}" />
+        </Sequence>
+    </BehaviorTree>
+
+</root>

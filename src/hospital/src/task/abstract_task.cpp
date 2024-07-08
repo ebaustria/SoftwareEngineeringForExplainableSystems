@@ -8,8 +8,12 @@ AbstractTask::AbstractTask(const char* name, Priority initial_priority, Behavior
     _priority = initial_priority;
     _tree = factory->createTree(name);
 
-    this->behavior_tree_factory = factory;
+    this->_factory = factory;
     this->priority_scheduler = priority_scheduler;
+}
+
+AbstractTask::AbstractTask(const char* name, BehaviorTreeFactory* factory) : _name(name), _factory(factory) {
+    _tree = _factory->createTree(name);
 }
 
 AbstractTask::~AbstractTask() = default;

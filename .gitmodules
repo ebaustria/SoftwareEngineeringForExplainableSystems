@@ -1,0 +1,3 @@
+[submodule "pal_navigation_cfg_public"]
+	path = src/pal_navigation_cfg_public
+	url = git@gitlab.mn.tu-dresden.de:erbu371b/pal_navigation_cfg_public.git

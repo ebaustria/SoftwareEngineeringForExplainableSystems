@@ -16,3 +16,5 @@ src/*
 !hospital_msgs
 !explainer
 !explainer_srvs
+
+!pal_navigation_cfg_public

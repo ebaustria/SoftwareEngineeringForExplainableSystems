@@ -8,33 +8,13 @@
 
 using namespace BT;
 
-class StartPointCondition : public SyncActionNode {
+class StartPointCondition : public ConditionNode {
 public:
-    StartPointCondition(const std::string& name, const NodeConfiguration& config)
-            : SyncActionNode(name, config) {}
+    StartPointCondition(const std::string& name, const NodeConfiguration& config);
 
-    NodeStatus tick() override {
-        Position3D goal_container{};
-        Position3D current_pos_container{};
+    NodeStatus tick() override;
 
-        if (!getInput<Position3D>("goal", goal_container)) {
-            return NodeStatus::FAILURE;
-        }
-        if (!getInput<Position3D>("current_pos", current_pos_container)) {
-            return NodeStatus::FAILURE;
-        }
-
-        if (check_goal_reached(current_pos_container, goal_container)) {
-            return NodeStatus::SUCCESS;
-        }
-
-        return NodeStatus::FAILURE;
-    }
-
-    static PortsList providedPorts() {
-        return{ InputPort<Position3D>("goal"), InputPort<Position3D>("current_pos") };
-    }
-private:
+    static PortsList providedPorts();
 };
 
 #endif //HOSPITAL_START_POINT_CONDITION_H

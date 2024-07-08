@@ -9,7 +9,6 @@ public:
     BT::NodeStatus tick() override;
 
     static BT::PortsList providedPorts();
-
 };
 
 #endif //IDLE_ACTION_NODE_H

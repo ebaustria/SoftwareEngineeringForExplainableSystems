@@ -3,6 +3,7 @@
 IntroductionActionNode::IntroductionActionNode(const std::string &name, const BT::NodeConfiguration& config) : BT::SyncActionNode(name, config) {}
 
 BT::NodeStatus IntroductionActionNode::tick() {
+    KnowledgeBase::set_current_subtask(this);
     std::cout << "+--------------------------------+" << std::endl;
     std::cout << _introduction_text << std::endl;
     std::cout << "+--------------------------------+" << std::endl;

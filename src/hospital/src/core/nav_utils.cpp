@@ -1,19 +1,11 @@
 #include "core/nav_utils.h"
 
-struct NavData {
-    double x_offset;
-    double y_offset;
-    Orientation orientation;
-};
-
-// TODO Add more people/objects to this
-std::map<std::string, NavData> nav_data_map{
-    { "OpScrubs_2", { -1.0, 0.0, { 0.0, 0.0, 0.0, 1.0 } } },
-    { "VendingMachine_1", { 0.0, -1.0, { 0.0, 0.0, 1.0, 1.0 } } },
-};
-
 inline bool check_dim_proximity(double pos_dim, double goal_dim) {
-    return std::abs(pos_dim - goal_dim) < 0.15;
+    return std::abs(pos_dim - goal_dim) < 0.2;
+}
+
+std::string NavUtil::state_string(RobotState* state) {
+    return "snacks=" + std::to_string(state->snacks) + ";" + "meds=" + std::to_string(state->meds) + ";" + "cleaning_supplies=" + std::to_string(state->cleaning_supplies);
 }
 
 [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos, Position3D& goal) {
@@ -32,19 +24,72 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
     return x_reached && y_reached && z_reached;
 }
 
-std::string position_string(std::string goal_name, geometry_msgs::Point& point) {
-    NavData goal_data = nav_data_map.find(goal_name)->second;
+int NavUtil::find_location_index(std::string& location) {
+    int loc_ind = -1;
+    int current_index = 0;
+
+    // Index is found if the location is a model in the Gazebo world
+    ModelsSharedPtr models = KnowledgeBase::models();
+    for (auto name : models->name) {
+        if (name == location) {
+            loc_ind = current_index;
+        }
+        ++current_index;
+    }
+
+    return loc_ind;
+}
+
+std::tuple<int, int> NavUtil::find_location_indices(std::string& start_loc, std::string& goal_loc) {
+    int start_ind = -1;
+    int goal_ind = -1;
+    int current_index = 0;
+
+    // Index is found if the location is a model in the Gazebo world
+    ModelsSharedPtr models = KnowledgeBase::models();
+    for (auto name : models->name) {
+        if (name == start_loc) {
+            start_ind = current_index;
+        }
+        if (name == goal_loc) {
+            goal_ind = current_index;
+        }
+        ++current_index;
+    }
+
+    return { start_ind, goal_ind };
+}
+
+std::string NavUtil::derive_position(std::string& goal_name, int goal_index) {
+    if (goal_index != -1) {
+        ModelsSharedPtr models = KnowledgeBase::models();
+        geometry_msgs::Pose start_pose = models->pose[goal_index];
+        return NavUtil::model_position_string(goal_name, start_pose.position);
+    }
+    return NavUtil::room_position_string(goal_name);
+}
+
+std::string NavUtil::model_position_string(std::string& goal_name, geometry_msgs::Point& point) {
+    EntityWithModel* model = KnowledgeBase::find_entity_with_model(goal_name);
+
     Position3D position{ round_coord(point.x), round_coord(point.y), round_coord(point.z) };
     Position3D converted_pos = convert_coords(position);
 
-    converted_pos.x += goal_data.x_offset;
-    converted_pos.y += goal_data.y_offset;
+    converted_pos.x += model->x_offset;
+    converted_pos.y += model->y_offset;
 
     return std::to_string(converted_pos.x) + ";" + std::to_string(converted_pos.y) + ";" + std::to_string(converted_pos.z);
 }
 
-std::string orientation_string(std::string goal_name) {
-    Orientation orientation = nav_data_map.find(goal_name)->second.orientation;
+std::string NavUtil::room_position_string(std::string& goal_name) {
+    Room* room = KnowledgeBase::find_room(goal_name);
+
+    return std::to_string(room->position.x) + ";" + std::to_string(room->position.y) + ";" + std::to_string(room->position.z);
+}
+
+std::string NavUtil::orientation_string(std::string& goal_name) {
+    Orientation orientation = KnowledgeBase::find_orientation(goal_name);
+    
     return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);
 }
 

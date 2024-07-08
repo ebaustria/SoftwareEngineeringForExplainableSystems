@@ -2,7 +2,7 @@
 #ifndef PRIORITY_H
 #define PRIORITY_H
 
-enum class Priority : int {
+enum Priority : int {
     EMERGENCY = 4,
     HIGH = 3,
     MEDIUM = 2,

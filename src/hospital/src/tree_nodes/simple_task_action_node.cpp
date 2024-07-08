@@ -4,6 +4,7 @@ SimpleTaskActionNode::SimpleTaskActionNode(const std::string &name, const BT::No
 : BT::SyncActionNode(name, config) {}
 
 BT::NodeStatus SimpleTaskActionNode::tick() {
+    KnowledgeBase::set_current_subtask(this);
     return BT::NodeStatus::SUCCESS;
 }
 

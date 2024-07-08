@@ -1,6 +1,7 @@
 #ifndef INTRODUCTION_ACTION_NODE_H
 #define INTRODUCTION_ACTION_NODE_H
 #include <behaviortree_cpp/action_node.h>
+#include "core/knowledge_base.h"
 
 class IntroductionActionNode : public BT::SyncActionNode {
 public:

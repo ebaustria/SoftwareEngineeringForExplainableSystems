@@ -2,7 +2,6 @@
 #include <deque>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
-#include <server/hospital_server.h>
 #include <task/simple_task.h>
 #include <tf/transform_listener.h>
 #include <tree_nodes/simple_task_action_node.h>
@@ -14,17 +13,23 @@
 #include "task/introduction_task.h"
 #include "task/abstract_task.h"
 #include "task/escort_task.h"
+#include "task/check_patient_task.h"
+#include "task/cleaning_task.h"
 #include "tree_nodes/idle_action_node.h"
 #include "tree_nodes/introduction_action_node.h"
 #include "tree_nodes/ros_action_node.h"
 #include "tree_nodes/move_bot.h"
 #include "tree_nodes/start_point_condition.h"
+#include "tree_nodes/handle_patient_request.h"
+#include "tree_nodes/check_patient_registration.h"
+#include "tree_nodes/clean_room.h"
 #include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
+#include "core/knowledge_base.h"
 
 using namespace BT;
 
-void update_position(tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub) {
+void update_position(tf::TransformListener& listener, PoseSharedPtr& pose_stamped, ros::Publisher& pose_pub) {
     tf::StampedTransform transform;
     try {
         listener.waitForTransform("/map", "/base_footprint", ros::Time(0), ros::Duration(10.0));
@@ -50,20 +55,19 @@ void update_position(tf::TransformListener& listener, std::shared_ptr<geometry_m
     pose_pub.publish(*pose_stamped);
 }
 
-void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, std::shared_ptr<geometry_msgs::PoseStamped>& pose_stamped, ros::Publisher& pose_pub, HospitalServer& hospital_server) {
+void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener, PoseSharedPtr& pose_stamped, ros::Publisher& pose_pub) {
     NodeStatus status = NodeStatus::IDLE;
     AbstractTask* current_task = nullptr;
 
     while (ros::ok() && (status == NodeStatus::IDLE || status == NodeStatus::RUNNING)) {
+        ros::spinOnce();
+        update_position(listener, pose_stamped, pose_pub);
+
         // Only set new current task if last task is finished
         if (!current_task) {
             current_task = priority_scheduler.dequeue();
         }
         status = current_task->tick_tree();
-
-        hospital_server.set_parameters(current_task, &status);
-        ros::spinOnce(); // callback needs to be after task definition
-        update_position(listener, pose_stamped, pose_pub);
 
         Blackboard::Ptr blackboard = current_task->blackboard();
         std::vector<StringView> keys = blackboard->getKeys();
@@ -83,17 +87,31 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
+void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
+    std::string scenario;
+    node_handle.getParam("scenario", scenario);
+
+    if (scenario == "scenario_a") {
+        KnowledgeBase::init_scenario_a(current_pos, models);
+        return;
+    }
+    if (scenario == "scenario_b") {
+        KnowledgeBase::init_scenario_b();
+    }
+}
+
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
-    std::shared_ptr<gazebo_msgs::ModelStates> model_states = std::make_shared<gazebo_msgs::ModelStates>();
-    std::shared_ptr<geometry_msgs::PoseStamped> current_pos = std::make_shared<geometry_msgs::PoseStamped>();
+    ModelsSharedPtr model_states = ros::topic::waitForMessage<gazebo_msgs::ModelStates>("gazebo/model_states", nh);
+    PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
     ros::Subscriber gazebo_model_sub = nh.subscribe<gazebo_msgs::ModelStates>("gazebo/model_states", 1000, [&model_states](const gazebo_msgs::ModelStates::ConstPtr& msg) {
-        *model_states = *msg;
+        model_states = std::move(msg);
     });
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
+    initialize_knowledge_base(nh, current_pos, model_states);
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
@@ -101,38 +119,37 @@ int main(int argc, char* argv[]) {
     factory.registerNodeType<IntroductionActionNode>("IntroductionActionNode");
     factory.registerNodeType<IdleActionNode>("IdleActionNode");
     factory.registerNodeType<SimpleTaskActionNode>("SimpleTaskActionNode");
+    factory.registerNodeType<CheckPatientRegistration>("CheckPatientRegistration");
+    factory.registerNodeType<HandlePatientRequest>("HandlePatientRequest");
+    factory.registerNodeType<CleanRoom>("CleanRoom");
     RegisterRosAction<MoveBot>(factory, "MoveToStart", nh);
     RegisterRosAction<MoveBot>(factory, "MoveToGoal", nh);
+    RegisterRosAction<MoveBot>(factory, "MoveToPatient", nh);
+    RegisterRosAction<MoveBot>(factory, "MoveToRoom", nh);
     TreeLoader::register_trees(factory);
 
     /* Priority scheduler setup */
     PriorityScheduler priority_scheduler;
-    // TODO Change destination from vending machine to something else
-    EscortTask escort_task("EscortPerson", "OpScrubs_2", "VendingMachine_1", current_pos, model_states, Priority::MEDIUM, &factory, &priority_scheduler);
-    // IdleTask idle_task("IdleTask", factory, &priority_scheduler);
-    SimpleTask task_a("SimpleTask", Priority::LOW, &factory, &priority_scheduler);
-    SimpleTask task_b("SimpleTask", Priority::HIGH, &factory, &priority_scheduler);
+    // EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
+    // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
+    // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
+    EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
+    CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", &factory);
+    CleaningTask cleaning_task_1("CleanRoom", "Room_A", &factory);
+    CleaningTask cleaning_task_2("CleanRoom", "Room_B", &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
-    // priority_scheduler.enqueue(&idle_task);
 
-    priority_scheduler.enqueue(&task_a);
-    priority_scheduler.enqueue(&task_b);
-    priority_scheduler.enqueue(&escort_task);
-    priority_scheduler.enqueue(&introduction_task);
+    // priority_scheduler.enqueue(&introduction_task);
+    // priority_scheduler.enqueue(&escort_task_1);
+    priority_scheduler.enqueue(&cleaning_task_1);
+    priority_scheduler.enqueue(&cleaning_task_2);
+    priority_scheduler.enqueue(&check_patient_task);
+    // priority_scheduler.enqueue(&escort_task_2);
+    // priority_scheduler.enqueue(&escort_task_3);
+    // priority_scheduler.enqueue(&escort_task_4);
 
-    NodeStatus node_status = NodeStatus::SUCCESS;
-
-    HistoryTask history_task(task_a.name(), task_a.priority(), NodeStatus::FAILURE);
-    priority_scheduler.enqueue_history_task(&history_task);
-
-    // Start Hospital Server
-    HospitalServer hospital_server;
-
-    hospital_server.set_parameters(&introduction_task, &node_status);
-
-    //run(priority_scheduler, tf_listener, current_pos, pose_pub, hospital_server);
-    ros::spin();
+    run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
     ROS_WARN("Tree execution finished!");
 
