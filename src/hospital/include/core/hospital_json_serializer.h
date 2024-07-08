@@ -3,7 +3,6 @@
 #include <string>
 #include <task/abstract_task.h>
 #include "core/json.hpp"
-#include "tuple"
 
 class HospitalJSONSerializer {
 

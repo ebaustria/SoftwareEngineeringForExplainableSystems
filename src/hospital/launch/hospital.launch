@@ -10,8 +10,8 @@
     </include>
     <arg name="scenario" type="str" default="scenario_a"/>
     <param name="scenario" type="str" value="$(arg scenario)"/>
-    <!--<node pkg="hospital" type="movement_action_server" name="movement_action_server"/>
+    <!--<node pkg="hospital" type="movement_action_server" name="movement_action_server"/>-->
     <node pkg="hospital" type="hospital_main" name="hospital_main">
-        <rosparam command="load" type="yaml" file="$(find hospital)/config/scenario_a.yaml"/>
-    </node>-->
+        <!--<rosparam command="load" type="yaml" file="$(find hospital)/config/scenario_a.yaml"/>-->
+    </node>
 </launch>
