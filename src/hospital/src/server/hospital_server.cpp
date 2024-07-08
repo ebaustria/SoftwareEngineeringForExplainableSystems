@@ -13,6 +13,9 @@ bool HospitalServer::handle_request(explainer_srvs::explainer_hospital_service::
     ROS_INFO("The following request was sent by the explainer server: ");
     ROS_INFO("Request_Type: %i", req.data.request_type);
 
+    //TODO: Send all information --> Add KnowledgeBase to Dependencies to access subtask
+    // Send all as JSON
+
     if (const int8_t request_type = req.data.request_type; request_type == 0) {
         // TODO: Get current task
         nlohmann::json explainer_hospital_response_json_data;
