@@ -3,8 +3,11 @@
 
 #include <ros/node_handle.h>
 #include <task/abstract_task.h>
+#include "core/knowledge_base.h"
+#include "scheduler/priority_scheduler.h"
 
 #include "hospital_msgs/GetRawExplanation.h"
+#include "hospital_msgs/RawExplanation.h"
 
 class HospitalServer {
 private:
@@ -13,7 +16,7 @@ private:
 
     AbstractTask* current_task = nullptr;
     NodeStatus* current_task_status = nullptr;
-    PriorityScheduler* priority_scheduler = nullptr;
+    PriorityScheduler* _priority_scheduler;
 
     /**
      * Handles the incoming request by the explainer server.
@@ -25,7 +28,7 @@ private:
     bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
 
 public:
-    HospitalServer();
+    HospitalServer(PriorityScheduler* priority_scheduler);
 
     void set_parameters(AbstractTask* current_task, NodeStatus* status);
 };

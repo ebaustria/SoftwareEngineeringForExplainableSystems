@@ -150,7 +150,7 @@ int main(int argc, char* argv[]) {
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);
 
-    HospitalServer hospital_server;
+    HospitalServer hospital_server(&priority_scheduler);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 

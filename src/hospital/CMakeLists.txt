@@ -204,7 +204,7 @@ add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks knowledge_base ${catkin_LIBRARIES})
 
 add_library(hospital_explainer_server_lib ${hospital_explainer_server_sources})
-target_link_libraries(hospital_explainer_server_lib ${catkin_LIBRARIES})
+target_link_libraries(hospital_explainer_server_lib hospital_scheduler knowledge_base ${catkin_LIBRARIES})
 
 add_library(json_serializer_lib ${json_serializer_src})
 target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
