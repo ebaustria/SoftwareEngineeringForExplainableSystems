@@ -6,7 +6,7 @@
 class SimpleTask : public AbstractTask {
 
     public:
-        SimpleTask(const char* name, Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler);
+        SimpleTask(const char* name, BehaviorTreeFactory* factory);
 
         NodeStatus tick_tree() override;
 

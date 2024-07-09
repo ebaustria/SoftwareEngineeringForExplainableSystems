@@ -175,7 +175,6 @@ set(hospital_scheduler_sources
 
 set(hospital_task_sources
   src/task/abstract_task.cpp
-  src/task/idle_task.cpp
   src/task/introduction_task.cpp
   src/task/escort_task.cpp
   src/task/simple_task.cpp

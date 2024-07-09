@@ -139,7 +139,7 @@ int main(int argc, char* argv[]) {
     CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", &factory);
     CleaningTask cleaning_task_1("CleanRoom", "Room_A", &factory);
     CleaningTask cleaning_task_2("CleanRoom", "Room_B", &factory);
-    IntroductionTask introduction_task("IntroductionTask", &factory, &priority_scheduler);
+    IntroductionTask introduction_task("IntroductionTask", &factory);
 
     // priority_scheduler.enqueue(&introduction_task);
     // priority_scheduler.enqueue(&escort_task_1);

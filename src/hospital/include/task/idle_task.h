@@ -9,7 +9,7 @@ private:
     static constexpr int _RANDOM_ARRAY_BUFFER_SIZE = 10;
     void _create_random_tasks(const ros::TimerEvent& event);
 public:
-    IdleTask(const char* name, BehaviorTreeFactory* behavior_tree_factory, PriorityScheduler* priority_scheduler);
+    IdleTask(const char* name, BehaviorTreeFactory* factory);
     ~IdleTask() override;
 
     int task_counter = 0;

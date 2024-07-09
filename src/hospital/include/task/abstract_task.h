@@ -11,12 +11,9 @@ class PriorityScheduler;
 
 class AbstractTask {
 public:
-    AbstractTask(const char* name, Priority initial_priority, BehaviorTreeFactory* factory, PriorityScheduler* priority_scheduler);
     AbstractTask(const char* name, BehaviorTreeFactory* factory);
 
     virtual ~AbstractTask();
-
-    PriorityScheduler* priority_scheduler;
 
     [[nodiscard]] Priority priority() const { return _priority; }
 
