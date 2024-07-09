@@ -10,13 +10,7 @@ HospitalServer::HospitalServer(PriorityScheduler* priority_scheduler) : _priorit
 bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res) {
     ROS_INFO("The following request was sent by the explainer server: ");
     // ROS_INFO("Request_Type: %i", req.request);
-
-    //TODO: Send all information --> Add KnowledgeBase to Dependencies to access subtask
-    // Send all as JSON
-    nlohmann::json explainer_hospital_response_json_data;
-    explainer_hospital_response_json_data["name"] = current_task->name();
-    explainer_hospital_response_json_data["status"] = toStr(*current_task_status);
-
+    
     RobotState* robot_state = KnowledgeBase::robot_state();
     hospital_msgs::Subtask subtask;
     hospital_msgs::RawExplanation raw_explanation;
