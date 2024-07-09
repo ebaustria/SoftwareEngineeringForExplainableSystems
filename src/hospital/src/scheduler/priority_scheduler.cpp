@@ -1,7 +1,6 @@
 #include "scheduler/priority_scheduler.h"
 
 #include <iostream>
-#include <task/idle_task.h>
 
 void PriorityScheduler::enqueue(AbstractTask* tiago_task) {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);

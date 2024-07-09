@@ -10,7 +10,6 @@
 #include "gazebo_msgs/ModelStates.h"
 #include "core/nav_utils.h"
 #include "core/tree_loader.h"
-#include "task/idle_task.h"
 #include "task/introduction_task.h"
 #include "task/abstract_task.h"
 #include "task/escort_task.h"
