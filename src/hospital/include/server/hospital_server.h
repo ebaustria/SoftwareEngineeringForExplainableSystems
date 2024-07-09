@@ -11,7 +11,7 @@
 
 class HospitalServer {
 private:
-    ros::NodeHandle node_handle_server;
+    ros::NodeHandle _node_handle;
     ros::ServiceServer hospital_server;
 
     PriorityScheduler* _priority_scheduler;
@@ -24,6 +24,9 @@ private:
      * @return false, otherwise
      */
     bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
+    std::string current_task();
+    std::string last_task();
+    std::string next_task();
 
 public:
     HospitalServer(PriorityScheduler* priority_scheduler);
