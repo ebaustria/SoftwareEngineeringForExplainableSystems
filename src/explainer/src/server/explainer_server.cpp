@@ -21,29 +21,23 @@ bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Reques
 
     hospital_msgs::GetRawExplanation get_raw_explanation = send_request();
 
-    // ROS_INFO("Response-Data: ");
-    // std::cout << get_raw_explanation.response.response_data << std::endl;
-    // ROS_INFO("Success: %i", get_raw_explanation.response.success);
     hospital_msgs::RawExplanation raw_explanation = get_raw_explanation.response.explanation;
-    nlohmann::json parsed_explanation;
 
     // Parsing
     switch(req.request_type) {
         case 0:
-            parsed_explanation = ExplainerParser::parse_current_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_current_task_request(raw_explanation, req.permission_type);
             break;
         case 1:
-            parsed_explanation = ExplainerParser::parse_last_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_last_task_request(raw_explanation, req.permission_type);
             break;
         case 2:
-            parsed_explanation = ExplainerParser::parse_next_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_next_task_request(raw_explanation, req.permission_type);
             break;
         default:
             std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
             return false;
     }
-
-    res.parsed_explanation = parsed_explanation.dump();
 
     return true;
 }
@@ -54,7 +48,6 @@ hospital_msgs::GetRawExplanation ExplainerServer::send_request() {
     get_raw_explanation.request.request = empty_msg;
     if(explainer_client.call(get_raw_explanation)) {
         ROS_INFO("Request successfull! Response-Data: ");
-        // std::cout << get_raw_explanation.response.response_data << std::endl;
     }else {
         ROS_ERROR("Failed to retrieve valid response data from hospital server during explainer and hospital communication!");
     }

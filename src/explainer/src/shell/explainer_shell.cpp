@@ -109,22 +109,9 @@ bool ExplainerShell::send_request(const int8_t request_type, const int8_t permis
     if(user_client.call(get_parsed_explanation)) {
         ROS_INFO("Response received (Explainer-Server -> User): ");
 
-        nlohmann::json user_explainer_response = nlohmann::json::parse(get_parsed_explanation.response.parsed_explanation);
-
-        std::cout << get_parsed_explanation.response.parsed_explanation << std::endl;
-        std::cout << " " << std::endl;
         std::cout << "---------------- Display Message ----------------" << std::endl;
-
-        if(request_type == 0) {
-            std::cout << "I am currently working on the following task: " << user_explainer_response["name"] << std::endl;
-        } else if(request_type == 1) {
-            std::cout << "The last task I finished was the following: " << user_explainer_response["name"] << std::endl;
-        } else if(request_type == 2) {
-            std::cout << "The next task I will work on is the following: " << user_explainer_response["name"] << std::endl;
-        }
-
-        std::cout << "-------------------------------------------------";
-        std::cout << " " << std::endl;
+        std::cout << get_parsed_explanation.response.parsed_explanation << std::endl;
+        std::cout << "-------------------------------------------------" << std::endl;
         return true;
     }
 

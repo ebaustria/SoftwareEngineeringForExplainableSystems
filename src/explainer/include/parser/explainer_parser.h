@@ -10,11 +10,11 @@ private:
 public:
     ExplainerParser() = default;
 
-    static nlohmann::json parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
+    static std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
 
-    static nlohmann::json parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
+    static std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
 
-    static nlohmann::json parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
+    static std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
 
 };
 

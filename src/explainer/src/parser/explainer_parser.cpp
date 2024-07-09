@@ -1,63 +1,101 @@
 #include "parser/explainer_parser.h"
 
-nlohmann::json ExplainerParser::parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
-    nlohmann::json parsed_explanation;
+std::string ExplainerParser::parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
+    std::string parsed_explanation;
 
-    switch (permission_type) {
-        case 0:
-            // Doctor
-                break;
-        case 1:
-            // Nurse
-                break;
-        default:
-            // Visitor / Default
-                parsed_explanation["name"] = "I'm sorry, but I am not allowed to provide these information. \n May I help you in any other way?";
-                break;
+    if (permission_type == 0) {
+        // Doctor, Nurse
+        parsed_explanation
+        .append("Currently I am doing the task: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("For that purpose my current position is: ")
+        .append("\n")
+        .append("X-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.x))
+        .append("\n")
+        .append("Y-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.y))
+        .append("\n")
+        .append("Z-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.z));
+
+    } else if (permission_type == 1) {
+        // Patient
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("currently I am doing the task: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("Do you need anything else?");
+
+    } else {
+        // Visitor, Default in case of unknown permission type
+        parsed_explanation
+        .append("Dear Visitor, ")
+        .append("\n")
+        .append("I'm sorry, but I am not allowed to provide this information.")
+        .append("\n")
+        .append("May I help in another way?");
     }
 
     return parsed_explanation;
 }
 
-nlohmann::json ExplainerParser::parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
-    nlohmann::json parsed_explanation;
+std::string ExplainerParser::parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
+    std::string parsed_explanation;
 
-    switch (permission_type) {
-        case 0:
-            // Doctor
-                break;
-        case 1:
-            // Nurse
-                parsed_explanation["name"] = "Please ask the Senior Physician to access these information!";
-                break;
-        default:
-            // Visitor / Default
-                parsed_explanation["name"] = "I'm sorry, but I am not allowed to provide these information. \n May I help you in any other way?";
-        break;
+    if (permission_type == 0) {
+        // Doctor, Nurse
+        parsed_explanation
+        .append("The next task will be: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("Are there any other things I can do to assist you?");
+
+    } else if (permission_type == 1) {
+        // Patient
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("the next thing I will do is: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("Can I help you with something else?");
+
+    } else {
+        // Visitor, Default in case of unknown permission type
+        parsed_explanation
+        .append("Dear Visitor, ")
+        .append("\n")
+        .append("I'm sorry, but I am not allowed to provide this information.")
+        .append("\n")
+        .append("May I help in another way?");
     }
 
     return parsed_explanation;
 }
 
-nlohmann::json ExplainerParser::parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
-    nlohmann::json parsed_explanation;
+std::string ExplainerParser::parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t permission_type) {
+    std::string parsed_explanation;
 
-    switch (permission_type) {
-        case 0:
-            // Doctor
-                break;
-        case 1:
-            // Nurse
-                parsed_explanation["name"] = "Please ask the Senior Physician to access these information!";
-                break;
-        default:
-            // Visitor / Default
-                parsed_explanation["name"] = "I'm sorry, but I am not allowed to provide these information. \n May I help you in any other way?";
-                break;
+    if (permission_type == 0) {
+        // Doctor, Nurse
+        parsed_explanation
+        .append("The last task I did was: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("Are there any problems?");
+
+    } else if (permission_type == 1) {
+        // Patient
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("the last thing I did was: ").append(raw_explanation.current_task)
+        .append("\n")
+        .append("Can I help you with something else?");
+
+    } else {
+        // Visitor, Default in case of unknown permission type
+        parsed_explanation
+        .append("Dear Visitor, ")
+        .append("\n")
+        .append("I'm sorry, but I am not allowed to provide this information.")
+        .append("\n")
+        .append("May I help in another way?");
     }
 
     return parsed_explanation;
 }
-
-
 
