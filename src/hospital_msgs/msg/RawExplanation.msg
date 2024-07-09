@@ -1,0 +1,6 @@
+string failure_reason
+string current_task
+string next_task
+string last_task
+Subtask subtask
+geometry_msgs/PoseStamped current_pose

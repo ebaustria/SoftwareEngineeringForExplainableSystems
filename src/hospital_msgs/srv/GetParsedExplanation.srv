@@ -1,4 +1,4 @@
 uint8 request_type
 uint8 permission_type
 ---
-string response_data
+string parsed_explanation

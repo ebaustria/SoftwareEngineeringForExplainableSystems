@@ -106,9 +106,9 @@ bool ExplainerShell::send_request(const int8_t request_type, const int8_t permis
     if(user_client.call(user_explainer_request)) {
         ROS_INFO("Respons received (Explainer-Server -> User): ");
 
-        nlohmann::json user_explainer_response = nlohmann::json::parse(user_explainer_request.response.response_data);
+        nlohmann::json user_explainer_response = nlohmann::json::parse(user_explainer_request.response.parsed_explanation);
 
-        std::cout << user_explainer_request.response.response_data << std::endl;
+        std::cout << user_explainer_request.response.parsed_explanation << std::endl;
         std::cout << " " << std::endl;
         std::cout << "---------------- Display Message ----------------" << std::endl;
 

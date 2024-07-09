@@ -19,13 +19,11 @@ find_package(catkin REQUIRED COMPONENTS
 ################################################
 
 ## Generate messages in the 'msg' folder
-#add_message_files(
-#    FILES
-#    explainer_hospital_request.msg
-#    explainer_hospital_response.msg
-#    user_explainer_request.msg
-#    user_explainer_response.msg
-#)
+add_message_files(
+  FILES
+  Subtask.msg
+  RawExplanation.msg
+)
 
 ## Generate services in the 'srv' folder
 add_service_files(

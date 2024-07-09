@@ -19,7 +19,7 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     explainer_hospital_response_json_data["name"] = current_task->name();
     explainer_hospital_response_json_data["status"] = toStr(*current_task_status);
 
-    res.response_data = explainer_hospital_response_json_data.dump();
+    // res.response_data = explainer_hospital_response_json_data.dump();
 /*
     if (const int8_t request_type = req.request; request_type == 0) {
         // TODO: Get current task
