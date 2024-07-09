@@ -11,7 +11,7 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
   std_msgs
-  explainer_srvs
+  hospital_msgs
   hospital
 )
 

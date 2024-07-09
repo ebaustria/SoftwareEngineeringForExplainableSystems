@@ -1,2 +1,0 @@
-string response_data
-bool success

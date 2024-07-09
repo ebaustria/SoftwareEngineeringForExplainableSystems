@@ -72,7 +72,6 @@
   <exec_depend>rospy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
 
-  <depend>explainer_srvs</depend>
   <depend>hospital_msgs</depend>
   <depend>gazebo_msgs</depend>
   <depend>tf</depend>

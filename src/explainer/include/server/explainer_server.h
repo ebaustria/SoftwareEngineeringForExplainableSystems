@@ -3,8 +3,8 @@
 
 #include <ros/node_handle.h>
 
-#include "explainer_srvs/user_explainer_service.h"
-#include "explainer_srvs/explainer_hospital_service.h"
+#include "hospital_msgs/GetParsedExplanation.h"
+#include "hospital_msgs/GetRawExplanation.h"
 
 class ExplainerServer {
 
@@ -25,14 +25,14 @@ public:
      * @return true if the message was handled correctly
      * @return false, otherwise
      */
-    bool handle_request(explainer_srvs::user_explainer_service::Request &req, explainer_srvs::user_explainer_service::Response &res);
+    bool handle_request(hospital_msgs::GetParsedExplanation::Request &req, hospital_msgs::GetParsedExplanation::Response &res);
 
     /**
      * Sends the request to the hospital_server
      * @param user_explainer_request The request sent by the user
      * @return an explainer_hospital_service object containing the state of the request
      */
-    explainer_srvs::explainer_hospital_service send_request(explainer_srvs::user_explainer_service user_explainer_request);
+    hospital_msgs::GetRawExplanation send_request(hospital_msgs::GetParsedExplanation user_explainer_request);
 
     /**
     * Creates the service and starts listening for incoming requests.

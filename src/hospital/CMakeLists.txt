@@ -20,7 +20,6 @@ find_package(catkin REQUIRED COMPONENTS
   gazebo_msgs
   hospital_msgs
   move_base_msgs
-  explainer_srvs
 )
 
 ## System dependencies are found with CMake's conventions

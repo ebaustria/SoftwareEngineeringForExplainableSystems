@@ -4,7 +4,7 @@
 #include <ros/node_handle.h>
 #include <task/abstract_task.h>
 
-#include "explainer_srvs/explainer_hospital_service.h"
+#include "hospital_msgs/GetRawExplanation.h"
 
 class HospitalServer {
 private:
@@ -22,7 +22,7 @@ private:
      * @return true if the message was handled correctly
      * @return false, otherwise
      */
-    bool handle_request(explainer_srvs::explainer_hospital_service::Request &req, explainer_srvs::explainer_hospital_service::Response &res);
+    bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
 
 public:
     HospitalServer();
