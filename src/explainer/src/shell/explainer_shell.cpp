@@ -10,10 +10,13 @@ ExplainerShell::ExplainerShell() {
 
 
 int8_t ExplainerShell::get_request_type() {
-    std::cout << "###### Choose Request Type ######" << std::endl;
-    std::cout << "(0) Check current Task" << std::endl;
-    std::cout << "(1) Check last finished Task" << std::endl;
-    std::cout << "(2) Check next Task" << std::endl;
+    std::cout << "###### Ask the Tiago one of the following questions ######" << std::endl;
+    std::cout << "(0) What are you doing?" << std::endl;
+    std::cout << "(1) What was your last task?" << std::endl;
+    std::cout << "(2) What will you do next?" << std::endl;
+    std::cout << "(3) What is your current subtask?" << std::endl;
+    std::cout << "(4) Why are you doing this?" << std::endl;
+    std::cout << "(5) What went wrong? (in case of a failure)" << std::endl;
     std::cout << "(e) exit" << std::endl;
 
     int8_t return_request_type = 0;
@@ -49,9 +52,9 @@ int8_t ExplainerShell::get_request_type() {
 
 
 int8_t ExplainerShell::get_permission_type() {
-    std::cout << "###### Choose Permission Type ######" << std::endl;
-    std::cout << "(0) Doctor" << std::endl;
-    std::cout << "(1) Nurse" << std::endl;
+    std::cout << "###### Choose Permission Type (implicit by Tiago) ######" << std::endl;
+    std::cout << "(0) Doctor, Nurse" << std::endl;
+    std::cout << "(1) Patient" << std::endl;
     std::cout << "(2) Visitor, Default" << std::endl;
     std::cout << "(e) exit" << std::endl;
 
