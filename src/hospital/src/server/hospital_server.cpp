@@ -9,8 +9,7 @@ HospitalServer::HospitalServer(PriorityScheduler* priority_scheduler) : _priorit
 
 bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res) {
     ROS_INFO("The following request was sent by the explainer server: ");
-    // ROS_INFO("Request_Type: %i", req.request);
-    
+
     RobotState* robot_state = KnowledgeBase::robot_state();
     hospital_msgs::Subtask subtask;
     hospital_msgs::RawExplanation raw_explanation;
@@ -23,7 +22,9 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     raw_explanation.subtask = subtask;
     raw_explanation.current_pose = *robot_state->current_pose;
     raw_explanation.failure_reason = robot_state->failure_reason;
+    // TODO Add index check here.
     raw_explanation.current_task = _priority_scheduler->top()->name();
+    // TODO Add index check here.
     raw_explanation.last_task = _priority_scheduler->history().at(0)->name;
     // TODO Add index check here.
     raw_explanation.next_task = _priority_scheduler->index(1)->name();
@@ -64,11 +65,3 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
 
     return true;
 }
-
-void HospitalServer::set_parameters(AbstractTask *current_task, NodeStatus* status) {
-    this->current_task = current_task;
-    this->current_task_status = status;
-}
-
-
-

@@ -14,8 +14,6 @@ private:
     ros::NodeHandle node_handle_server;
     ros::ServiceServer hospital_server;
 
-    AbstractTask* current_task = nullptr;
-    NodeStatus* current_task_status = nullptr;
     PriorityScheduler* _priority_scheduler;
 
     /**
@@ -29,8 +27,6 @@ private:
 
 public:
     HospitalServer(PriorityScheduler* priority_scheduler);
-
-    void set_parameters(AbstractTask* current_task, NodeStatus* status);
 };
 
 #endif //HOSPITALSERVER_H

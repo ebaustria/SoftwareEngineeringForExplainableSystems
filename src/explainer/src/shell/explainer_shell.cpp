@@ -104,7 +104,7 @@ bool ExplainerShell::send_request(const int8_t request_type, const int8_t permis
     ROS_INFO("Sending Request (User -> Explainer-Server) ...");
 
     if(user_client.call(get_parsed_explanation)) {
-        ROS_INFO("Respons received (Explainer-Server -> User): ");
+        ROS_INFO("Response received (Explainer-Server -> User): ");
 
         nlohmann::json user_explainer_response = nlohmann::json::parse(get_parsed_explanation.response.parsed_explanation);
 
