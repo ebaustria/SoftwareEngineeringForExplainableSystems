@@ -5,11 +5,11 @@
 #include "ros/ros.h"
 
 ExplainerServer::ExplainerServer() {
-   explainer_client = node_handle_client.serviceClient<hospital_msgs::GetRawExplanation>("explainer_hospital_service");
+   explainer_client = node_handle_client.serviceClient<hospital_msgs::GetRawExplanation>("raw_explanation_service");
 }
 
 void ExplainerServer::start_listening() {
-    explainer_server = node_handle_server.advertiseService("user_explainer_service", &ExplainerServer::handle_request, this);
+    explainer_server = node_handle_server.advertiseService("parsed_explanation_service", &ExplainerServer::handle_request, this);
     ros::spin();
 }
 
@@ -19,16 +19,12 @@ bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Reques
     ROS_INFO("Permission_Type: %i", req.permission_type);
     ROS_INFO("Waiting for a reponse from hospital_server...");
 
-    hospital_msgs::GetParsedExplanation user_explainer_request;
-    user_explainer_request.request = req;
-
-    hospital_msgs::GetRawExplanation explainer_hospital_response = send_request(user_explainer_request);
-
+    hospital_msgs::GetRawExplanation get_raw_explanation = send_request();
 
     // ROS_INFO("Response-Data: ");
-    // std::cout << explainer_hospital_response.response.response_data << std::endl;
-    // ROS_INFO("Success: %i", explainer_hospital_response.response.success);
-    hospital_msgs::RawExplanation raw_explanation = explainer_hospital_response.response.explanation;
+    // std::cout << get_raw_explanation.response.response_data << std::endl;
+    // ROS_INFO("Success: %i", get_raw_explanation.response.success);
+    hospital_msgs::RawExplanation raw_explanation = get_raw_explanation.response.explanation;
     nlohmann::json parsed_explanation;
 
     // Parsing
@@ -52,17 +48,17 @@ bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Reques
     return true;
 }
 
-hospital_msgs::GetRawExplanation ExplainerServer::send_request(hospital_msgs::GetParsedExplanation user_explainer_request) {
-    hospital_msgs::GetRawExplanation explainer_hospital_request;
+hospital_msgs::GetRawExplanation ExplainerServer::send_request() {
+    hospital_msgs::GetRawExplanation get_raw_explanation;
     std_msgs::Empty empty_msg;
-    explainer_hospital_request.request.request = empty_msg;
-    if(explainer_client.call(explainer_hospital_request)) {
+    get_raw_explanation.request.request = empty_msg;
+    if(explainer_client.call(get_raw_explanation)) {
         ROS_INFO("Request successfull! Response-Data: ");
-        // std::cout << explainer_hospital_request.response.response_data << std::endl;
+        // std::cout << get_raw_explanation.response.response_data << std::endl;
     }else {
         ROS_ERROR("Failed to retrieve valid response data from hospital server during explainer and hospital communication!");
     }
-    return explainer_hospital_request;
+    return get_raw_explanation;
 }
 
 

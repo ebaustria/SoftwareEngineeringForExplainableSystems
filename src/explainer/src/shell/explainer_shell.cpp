@@ -5,7 +5,7 @@
 #include <core/json.hpp>
 
 ExplainerShell::ExplainerShell() {
-    user_client = node_handle_client.serviceClient<hospital_msgs::GetParsedExplanation>("user_explainer_service");
+    user_client = node_handle_client.serviceClient<hospital_msgs::GetParsedExplanation>("parsed_explanation_service");
 }
 
 
@@ -98,17 +98,17 @@ void ExplainerShell::run() {
 }
 
 bool ExplainerShell::send_request(const int8_t request_type, const int8_t permission_type) {
-    hospital_msgs::GetParsedExplanation user_explainer_request;
-    user_explainer_request.request.request_type = request_type;
-    user_explainer_request.request.permission_type = permission_type;
+    hospital_msgs::GetParsedExplanation get_parsed_explanation;
+    get_parsed_explanation.request.request_type = request_type;
+    get_parsed_explanation.request.permission_type = permission_type;
     ROS_INFO("Sending Request (User -> Explainer-Server) ...");
 
-    if(user_client.call(user_explainer_request)) {
+    if(user_client.call(get_parsed_explanation)) {
         ROS_INFO("Respons received (Explainer-Server -> User): ");
 
-        nlohmann::json user_explainer_response = nlohmann::json::parse(user_explainer_request.response.parsed_explanation);
+        nlohmann::json user_explainer_response = nlohmann::json::parse(get_parsed_explanation.response.parsed_explanation);
 
-        std::cout << user_explainer_request.response.parsed_explanation << std::endl;
+        std::cout << get_parsed_explanation.response.parsed_explanation << std::endl;
         std::cout << " " << std::endl;
         std::cout << "---------------- Display Message ----------------" << std::endl;
 

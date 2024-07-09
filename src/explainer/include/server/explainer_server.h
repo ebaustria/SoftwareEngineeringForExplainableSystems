@@ -29,10 +29,9 @@ public:
 
     /**
      * Sends the request to the hospital_server
-     * @param user_explainer_request The request sent by the user
-     * @return an explainer_hospital_service object containing the state of the request
+     * @return a raw_explanation_service object containing the state of the request
      */
-    hospital_msgs::GetRawExplanation send_request(hospital_msgs::GetParsedExplanation user_explainer_request);
+    hospital_msgs::GetRawExplanation send_request();
 
     /**
     * Creates the service and starts listening for incoming requests.

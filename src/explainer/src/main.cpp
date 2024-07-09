@@ -16,5 +16,5 @@ int main(int argc, char **argv) {
 // After running the node you can type:
 // rosservice list
 // to show all services and make a call to the service:
-// rosservice call /user_explainer_service "{msg: {success: false}}"
+// rosservice call /parsed_explanation_service "{msg: {success: false}}"
 // The format of the parameter is yaml!

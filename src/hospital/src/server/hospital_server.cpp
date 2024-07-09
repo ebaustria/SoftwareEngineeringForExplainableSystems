@@ -4,7 +4,7 @@
 #include <scheduler/priority_scheduler.h>
 
 HospitalServer::HospitalServer() {
-    hospital_server = node_handle_server.advertiseService("explainer_hospital_service", &HospitalServer::handle_request, this);
+    hospital_server = node_handle_server.advertiseService("raw_explanation_service", &HospitalServer::handle_request, this);
     ROS_INFO("Hospital-Server is ready!");
 }
 
