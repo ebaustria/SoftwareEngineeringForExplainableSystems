@@ -25,9 +25,9 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     raw_explanation.subtask = subtask;
     raw_explanation.current_pose = *robot_state->current_pose;
     raw_explanation.failure_reason = robot_state->failure_reason;
-    raw_explanation.current_task = current_task();
-    raw_explanation.last_task = last_task();
-    raw_explanation.next_task = next_task();
+    raw_explanation.current_task.name = current_task();
+    raw_explanation.last_task.name = last_task();
+    raw_explanation.next_task.name = next_task();
 
     res.explanation = raw_explanation;
 

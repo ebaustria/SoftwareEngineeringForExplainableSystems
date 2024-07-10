@@ -23,6 +23,9 @@ add_message_files(
   FILES
   Subtask.msg
   RawExplanation.msg
+  CurrentTask.msg
+  NextTask.msg
+  LastTask.msg
 )
 
 ## Generate services in the 'srv' folder
