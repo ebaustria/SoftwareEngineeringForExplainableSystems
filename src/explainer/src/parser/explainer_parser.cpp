@@ -140,3 +140,44 @@ std::string ExplainerParser::parse_current_subtask(hospital_msgs::RawExplanation
 
     return parsed_explanation;
 }
+
+std::string ExplainerParser::parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_explanation, uint8_t permission_type) {
+    std::string parsed_explanation;
+
+    if (permission_type == 0) {
+        // Doctor, Nurse
+        parsed_explanation
+        .append("The requested task: ").append(raw_explanation.current_task).append(" failed!")
+        .append("\n")
+        .append("This is probably due to the following reason: ")
+        .append("\n")
+        .append(raw_explanation.failure_reason).append(".")
+        .append("\n")
+        .append("Shall I try the task again?");
+
+    } else if (permission_type == 1) {
+        // Patient
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("I'm sorry to inform you that the task failed.")
+        .append("\n")
+        .append("This is likely because of the following Reason: ")
+        .append("\n")
+        .append(raw_explanation.failure_reason).append(".")
+        .append("\n")
+        .append("A nurse is already informed and will take care of the problem.")
+        .append("\n")
+        .append("Do you want something else?");
+
+    } else {
+        // Visitor, Default in case of unknown permission type
+        parsed_explanation
+        .append("Dear Visitor, ")
+        .append("\n")
+        .append("I'm sorry, but I am not allowed to provide this information.")
+        .append("\n")
+        .append("May I help in another way?");
+    }
+
+    return parsed_explanation;
+}
