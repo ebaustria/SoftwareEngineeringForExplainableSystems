@@ -16,6 +16,7 @@ public:
 
     static std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
 
+    static std::string parse_current_subtask(hospital_msgs::RawExplanation& raw_explanation, uint8_t permission_type);
 };
 
 
