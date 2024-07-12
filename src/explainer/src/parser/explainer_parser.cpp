@@ -148,28 +148,44 @@ std::string ExplainerParser::parse_cause_of_failure_request(hospital_msgs::RawEx
 
     if (permission_type == 0) {
         // Doctor, Nurse
-        parsed_explanation
-        .append("The requested task: ").append(raw_explanation.current_task.name).append(" failed!")
-        .append("\n")
-        .append("This is probably due to the following reason: ")
-        .append("\n")
-        .append(raw_explanation.failure_reason).append(".")
-        .append("\n")
-        .append("Shall I try the task again?");
+        if(raw_explanation.failure_reason.empty()) {
+            parsed_explanation
+            .append("Currently there is no failure during executing the task: ").append(raw_explanation.current_task.name);
+
+        }else {
+            parsed_explanation
+         .append("The requested task: ").append(raw_explanation.current_task.name).append(" failed!")
+         .append("\n")
+         .append("This is probably due to the following reason: ")
+         .append("\n")
+         .append(raw_explanation.failure_reason).append(".")
+         .append("\n")
+         .append("Shall I try the task again?");
+        }
 
     } else if (permission_type == 1) {
         // Patient
-        parsed_explanation
-        .append("Dear Patient, ")
-        .append("I'm sorry to inform you that the task failed.")
-        .append("\n")
-        .append("This is likely because of the following Reason: ")
-        .append("\n")
-        .append(raw_explanation.failure_reason).append(".")
-        .append("\n")
-        .append("A nurse is already informed and will take care of the problem.")
-        .append("\n")
-        .append("Do you want something else?");
+        if(raw_explanation.failure_reason.empty()) {
+            parsed_explanation
+            .append("Dear Patient, ")
+            .append("\n")
+            .append("I'm not aware of any kind of failure while executing my current task: ").append(raw_explanation.current_task.name)
+            .append("\n")
+            .append("Do you want something else?");
+
+        }else {
+            parsed_explanation
+            .append("Dear Patient, ")
+            .append("I'm sorry to inform you that the task failed.")
+            .append("\n")
+            .append("This is likely because of the following Reason: ")
+            .append("\n")
+            .append(raw_explanation.failure_reason).append(".")
+            .append("\n")
+            .append("A nurse is already informed and will take care of the problem.")
+            .append("\n")
+            .append("Do you want something else?");
+        }
 
     } else {
         // Visitor, Default in case of unknown permission type
