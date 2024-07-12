@@ -34,6 +34,13 @@ bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Reques
         case 2:
             res.parsed_explanation = ExplainerParser::parse_next_task_request(raw_explanation, req.permission_type);
             break;
+        case 3:
+            res.parsed_explanation = ExplainerParser::parse_current_subtask(raw_explanation, req.permission_type);
+        break;
+        case 5:
+            // TODO: 4 not implemented!
+                res.parsed_explanation = ExplainerParser::parse_cause_of_failure_request(raw_explanation, req.permission_type);
+        break;
         default:
             std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
             return false;

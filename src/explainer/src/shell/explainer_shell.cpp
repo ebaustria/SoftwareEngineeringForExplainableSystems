@@ -35,10 +35,15 @@ int8_t ExplainerShell::get_request_type() {
         try {
             const int request_type_int = std::stoi(request_type);
             return_request_type = static_cast<int8_t>(request_type_int);
-            if(return_request_type == 0 || return_request_type == 1 || return_request_type == 2) {
+            if(return_request_type == 0 ||
+                return_request_type == 1 ||
+                return_request_type == 2 ||
+                return_request_type == 3 ||
+                return_request_type == 4 ||
+                return_request_type == 5) {
                 validInput = true;
             }else {
-                std::cerr << "Please enter a valid Request-Type: 0 (Current Task), 1 (Last Task), 2 (Next Task)" << std::endl;
+                std::cerr << "Please enter a valid Request-Type!" << std::endl;
             }
         } catch (const std::invalid_argument& e) {
             std::cerr << "Illegal Argument: Please enter a valid number!" << std::endl;
