@@ -7,7 +7,7 @@
 
 struct Compare {
     bool operator()(const AbstractTask* a, const AbstractTask* b) const {
-        return  a->priority() < b->priority();
+        return  a->priority() <= b->priority();
     }
 };
 
