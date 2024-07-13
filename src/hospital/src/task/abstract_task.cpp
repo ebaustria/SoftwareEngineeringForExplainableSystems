@@ -22,7 +22,7 @@ std::string AbstractTask::description() {
 }
 
 void AbstractTask::description(std::string description) {
-    _description = std::move(_description);
+    _description = std::move(description);
 }
 
 Blackboard::Ptr AbstractTask::blackboard() {
