@@ -7,7 +7,10 @@
 
 struct Compare {
     bool operator()(const AbstractTask* a, const AbstractTask* b) const {
-        return  a->priority() <= b->priority();
+        if (a->priority() == b->priority()) {
+            return a > b; // Compare memory address --> not stable!
+        }
+        return a->priority() < b->priority();
     }
 };
 
