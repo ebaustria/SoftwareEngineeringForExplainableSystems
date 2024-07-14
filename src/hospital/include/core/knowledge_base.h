@@ -63,7 +63,8 @@ struct EntityWithModel : public Entity {
 };
 
 struct Person : public EntityWithModel {
-    Person(Orientation o, double x_off, double y_off): EntityWithModel{o, x_off, y_off} { }
+    Person(Orientation o, double x_off, double y_off, uint8_t uid): EntityWithModel{o, x_off, y_off}, id{uid} { }
+    uint8_t id;
 };
 
 struct Object : public EntityWithModel {
@@ -71,8 +72,16 @@ struct Object : public EntityWithModel {
 };
 
 struct Patient : public Person {
-    Patient(Orientation o, double x_off, double y_off, PatientRequest request): Person{o, x_off, y_off}, patient_request{request} { }
+    Patient(Orientation o, double x_off, double y_off, uint8_t uid, PatientRequest request): Person{o, x_off, y_off, uid}, patient_request{request} { }
     PatientRequest patient_request;
+};
+
+struct Visitor : public Person {
+    Visitor(Orientation o, double x_off, double y_off, uint8_t uid): Person{o, x_off, y_off, uid} { }
+};
+
+struct Doctor : public Person {
+    Doctor(Orientation o, double x_off, double y_off, uint8_t uid): Person{o, x_off, y_off, uid} { }
 };
 
 struct Room : public Entity {
@@ -95,6 +104,7 @@ public:
 
     static void init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models);
     static void init_scenario_b();
+    static Person* find_person(std::string& person_name);
     static Patient* find_patient(std::string& patient_name);
     static EntityWithModel* find_entity_with_model(std::string& entity_name);
     static Room* find_room(std::string& room_name);

@@ -10,10 +10,10 @@
 
 class MovementTask : public AbstractTask {
 public:
-    MovementTask(const char* name, const char* goal_name, BehaviorTreeFactory* factory);
-
-    virtual void set_blackboard_values() = 0;
+    MovementTask(Person* assigner, const char* name, const char* goal_name, BehaviorTreeFactory* factory);
 protected:
+    virtual void set_blackboard_values() = 0;
+
     std::string _goal_name;
 };
 

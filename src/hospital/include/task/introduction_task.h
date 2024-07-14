@@ -5,7 +5,7 @@
 
 class IntroductionTask : public AbstractTask {
 public:
-    IntroductionTask(const char* name, BehaviorTreeFactory* factory);
+    IntroductionTask(Person* assigner, const char* name, BehaviorTreeFactory* factory);
 
     NodeStatus tick_tree() override;
 };

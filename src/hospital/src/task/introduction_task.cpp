@@ -1,6 +1,6 @@
 #include "task/introduction_task.h"
 
-IntroductionTask::IntroductionTask(const char* name, BehaviorTreeFactory* factory) : AbstractTask(name, factory) {
+IntroductionTask::IntroductionTask(Person* assigner, const char* name, BehaviorTreeFactory* factory) : AbstractTask(assigner, name, factory) {
 
 }
 

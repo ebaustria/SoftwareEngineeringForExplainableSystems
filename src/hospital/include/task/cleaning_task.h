@@ -9,7 +9,7 @@
 
 class CleaningTask : public MovementTask {
 public:
-    CleaningTask(const char* name, const char* room_name, BehaviorTreeFactory* factory);
+    CleaningTask(Person* assigner, const char* name, const char* room_name, BehaviorTreeFactory* factory);
 
     void set_blackboard_values() override;
 };

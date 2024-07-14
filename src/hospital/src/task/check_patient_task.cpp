@@ -1,7 +1,7 @@
 #include "task/check_patient_task.h"
 
 
-CheckPatientTask::CheckPatientTask(const char* name, const char* patient_name, BehaviorTreeFactory* factory) : MovementTask(name, patient_name, factory) {
+CheckPatientTask::CheckPatientTask(Person* assigner, const char* name, const char* patient_name, BehaviorTreeFactory* factory) : MovementTask(assigner, name, patient_name, factory) {
     set_blackboard_values();
     _priority = Priority::HIGH;
 }

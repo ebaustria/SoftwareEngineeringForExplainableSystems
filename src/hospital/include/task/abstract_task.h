@@ -1,6 +1,7 @@
 #ifndef ABSTRACT_TASK_H
 #define ABSTRACT_TASK_H
 
+#include "core/knowledge_base.h"
 #include "scheduler/priority.h"
 #include "behaviortree_cpp/bt_factory.h"
 #include "ros/ros.h"
@@ -11,7 +12,7 @@ class PriorityScheduler;
 
 class AbstractTask {
 public:
-    AbstractTask(const char* name, BehaviorTreeFactory* factory);
+    AbstractTask(Person* assigner, const char* name, BehaviorTreeFactory* factory);
 
     virtual ~AbstractTask();
 
@@ -33,6 +34,7 @@ private:
     BehaviorTreeFactory* _factory;
     std::string _description;
     ros::Time _queue_time;
+    Person* _assigner;
 
 protected:
     Tree _tree;

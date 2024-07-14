@@ -1,6 +1,6 @@
 #include "task/escort_task.h"
 
-EscortTask::EscortTask(const char* name, const char* start_loc, const char* goal_loc, BehaviorTreeFactory* factory) : MovementTask(name, goal_loc, factory),
+EscortTask::EscortTask(Person* assigner, const char* name, const char* start_loc, const char* goal_loc, BehaviorTreeFactory* factory) : MovementTask(assigner, name, goal_loc, factory),
 _start_location(start_loc) {
     set_blackboard_values();
     _priority = Priority::MEDIUM;

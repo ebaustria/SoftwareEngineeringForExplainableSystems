@@ -9,7 +9,7 @@
 
 class EscortTask : public MovementTask {
 public:
-    EscortTask(const char* name, const char* start_loc, const char* goal_loc, BehaviorTreeFactory* factory);
+    EscortTask(Person* assigner, const char* name, const char* start_loc, const char* goal_loc, BehaviorTreeFactory* factory);
 
     void set_blackboard_values() override;
 private:

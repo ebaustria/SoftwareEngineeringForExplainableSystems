@@ -1,7 +1,7 @@
 #include "task/cleaning_task.h"
 
 
-CleaningTask::CleaningTask(const char* name, const char* room_name, BehaviorTreeFactory* factory) : MovementTask(name, room_name, factory) {
+CleaningTask::CleaningTask(Person* assigner, const char* name, const char* room_name, BehaviorTreeFactory* factory) : MovementTask(assigner, name, room_name, factory) {
     set_blackboard_values();
     _priority = Priority::MEDIUM;
 }
