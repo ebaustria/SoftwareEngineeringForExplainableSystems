@@ -4,7 +4,9 @@
 
 void PriorityScheduler::enqueue(AbstractTask* tiago_task) {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
+    tiago_task->init_queue_time();
     _queue.push(tiago_task);
+    ros::Duration(0.01).sleep();
 }
 
 AbstractTask* PriorityScheduler::dequeue() {

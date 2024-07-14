@@ -25,6 +25,14 @@ void AbstractTask::description(std::string description) {
     _description = std::move(description);
 }
 
+void AbstractTask::init_queue_time() {
+    _queue_time = ros::Time::now();
+}
+
+ros::Time AbstractTask::queue_time() const {
+    return _queue_time;
+}
+
 Blackboard::Ptr AbstractTask::blackboard() {
     return _tree.rootBlackboard();
 }

@@ -25,10 +25,14 @@ public:
     std::string description();
     void description(std::string description);
 
+    void init_queue_time();
+    ros::Time queue_time() const;
+
     Blackboard::Ptr blackboard();
 private:
     BehaviorTreeFactory* _factory;
     std::string _description;
+    ros::Time _queue_time;
 
 protected:
     Tree _tree;

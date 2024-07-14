@@ -8,7 +8,7 @@
 struct Compare {
     bool operator()(const AbstractTask* a, const AbstractTask* b) const {
         if (a->priority() == b->priority()) {
-            return a > b; // Compare memory address --> not stable!
+            return a->queue_time() >= b->queue_time();
         }
         return a->priority() < b->priority();
     }
