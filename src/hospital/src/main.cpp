@@ -136,7 +136,7 @@ int main(int argc, char* argv[]) {
 
     EscortTask escort_task_1("EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
     CheckPatientTask check_patient_task("CheckPatient", "ElderMalePatient_2", &factory);
-    CleaningTask cleaning_task_1("CleanRoom", "Room_A", &factory);
+    CleaningTask cleaning_task_1("CleanRoom", "Room_E", &factory);
     CleaningTask cleaning_task_2("CleanRoom", "Room_B", &factory);
     IntroductionTask introduction_task("IntroductionTask", &factory);
 
