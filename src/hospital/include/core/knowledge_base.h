@@ -22,6 +22,7 @@ enum FailureReason {
     no_cleaning_supplies = 5,
     nonexistent_patient = 6
 };
+enum Role { visitor, patient, medical_professional };
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
 

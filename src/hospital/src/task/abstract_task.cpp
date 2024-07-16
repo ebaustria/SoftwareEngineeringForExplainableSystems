@@ -33,6 +33,10 @@ ros::Time AbstractTask::queue_time() const {
     return _queue_time;
 }
 
+Person* AbstractTask::assigner() {
+    return _assigner;
+}
+
 Blackboard::Ptr AbstractTask::blackboard() {
     return _tree.rootBlackboard();
 }

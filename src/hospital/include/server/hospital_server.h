@@ -24,9 +24,11 @@ private:
      * @return false, otherwise
      */
     bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
-    std::string current_task();
-    std::string last_task();
-    std::string next_task();
+    Person* current_assigner();
+    hospital_msgs::CurrentTask current_task_msg();
+    hospital_msgs::LastTask last_task_msg();
+    hospital_msgs::NextTask next_task_msg();
+    Role derive_role(Person* person);
 
 public:
     HospitalServer(PriorityScheduler* priority_scheduler);

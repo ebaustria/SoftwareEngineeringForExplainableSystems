@@ -29,6 +29,8 @@ public:
     void init_queue_time();
     ros::Time queue_time() const;
 
+    Person* assigner();
+
     Blackboard::Ptr blackboard();
 private:
     BehaviorTreeFactory* _factory;

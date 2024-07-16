@@ -15,15 +15,17 @@ struct Compare {
 };
 
 struct HistoryTask {
-    HistoryTask(const std::string& name, const Priority priority, const NodeStatus status) {
+    HistoryTask(Person* assigner, const std::string& name, const Priority priority, const NodeStatus status) {
         this->name = name;
         this->priority = priority;
         this->status = status;
+        this->assigner = assigner;
     }
 
     std::string name;
     Priority priority;
     NodeStatus status;
+    Person* assigner;
 };
 
 class PriorityScheduler {
