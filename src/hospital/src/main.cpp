@@ -134,15 +134,13 @@ int main(int argc, char* argv[]) {
     // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
     // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
 
-    std::string elder_lady_patient_2 = "ElderLadyPatient_2";
     std::string visitor_on_phone = "MaleVisitorOnPhone_1";
-    std::string op_scrubs_5 = "OpScrubs_5";
-    EscortTask escort_task_1(KnowledgeBase::find_person(elder_lady_patient_2), "EscortPerson", "ElderLadyPatient_2", "Toilet_5", &factory);
-    CheckPatientTask check_patient_task(KnowledgeBase::find_person(op_scrubs_5), "CheckPatient", "ElderMalePatient_2", &factory);
-    CleaningTask cleaning_task_1(KnowledgeBase::find_person(op_scrubs_5), "CleanRoom", "Room_E", &factory);
-    CleaningTask cleaning_task_2(KnowledgeBase::find_person(op_scrubs_5), "CleanRoom", "Room_C", &factory);
-    CleaningTask cleaning_task_3(KnowledgeBase::find_person(op_scrubs_5), "CleanRoom", "Room_B", &factory);
-    IntroductionTask introduction_task(KnowledgeBase::find_person(visitor_on_phone), "IntroductionTask", &factory);
+    EscortTask escort_task_1(KnowledgeBase::find_person(20), "EscortPerson", 20, 6, &factory);
+    CheckPatientTask check_patient_task(KnowledgeBase::find_person(12), "CheckPatient", 21, &factory);
+    CleaningTask cleaning_task_1(KnowledgeBase::find_person(12), "CleanRoom", 29, &factory);
+    CleaningTask cleaning_task_2(KnowledgeBase::find_person(12), "CleanRoom", 27, &factory);
+    CleaningTask cleaning_task_3(KnowledgeBase::find_person(12), "CleanRoom", 26, &factory);
+    IntroductionTask introduction_task(KnowledgeBase::find_person(13), "IntroductionTask", &factory);
 
     // priority_scheduler.enqueue(&introduction_task);
     // priority_scheduler.enqueue(&escort_task_1);

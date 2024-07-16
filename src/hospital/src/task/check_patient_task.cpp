@@ -1,7 +1,7 @@
 #include "task/check_patient_task.h"
 
 
-CheckPatientTask::CheckPatientTask(Person* assigner, const char* name, const char* patient_name, BehaviorTreeFactory* factory) : MovementTask(assigner, name, patient_name, factory) {
+CheckPatientTask::CheckPatientTask(Person* assigner, const char* name, uint8_t patient_id, BehaviorTreeFactory* factory) : MovementTask(assigner, name, patient_id, factory) {
     set_blackboard_values();
     _priority = Priority::HIGH;
 }
@@ -9,16 +9,16 @@ CheckPatientTask::CheckPatientTask(Person* assigner, const char* name, const cha
 // TODO Tick first node before setting blackboard values
 void CheckPatientTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
-    Patient* patient = KnowledgeBase::find_patient(_goal_name);
+    Patient* patient = KnowledgeBase::find_patient(_goal_id);
     PoseSharedPtr robot_pose = KnowledgeBase::robot_pose();
     geometry_msgs::Point point = robot_pose->pose.position;
     std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);
 
-    int loc_ind = NavUtil::find_location_index(_goal_name);
-    std::string goal = NavUtil::derive_position(_goal_name, loc_ind);
-    std::string orientation = NavUtil::orientation_string(_goal_name);
+    int loc_ind = NavUtil::find_location_index(_goal_id);
+    std::string goal = NavUtil::derive_position(_goal_id, loc_ind);
+    std::string orientation = NavUtil::orientation_string(_goal_id);
 
-    blackboard->set("patient", _goal_name);
+    blackboard->set("patient", patient->id);
     blackboard->set("position", current_pos_str);
     blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);

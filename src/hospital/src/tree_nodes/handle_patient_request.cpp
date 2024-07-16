@@ -2,14 +2,14 @@
 
 HandlePatientRequest::HandlePatientRequest(const std::string& name, const NodeConfiguration& config) : SyncActionNode(name, config) {}
 
-void HandlePatientRequest::send_output(RobotState& state, std::string& patient) {
+void HandlePatientRequest::send_output(RobotState& state, uint8_t id) {
     // Need to create an object here so the compiler doesn't target the wrong method overload. Thank you C++...
     PatientRequest new_request = PatientRequest::none;
-    KnowledgeBase::update_state(state, patient, new_request);
+    KnowledgeBase::update_state(state, id, new_request);
 }
 
 NodeStatus HandlePatientRequest::tick() {
-    std::string patient;
+    uint8_t patient_id;
     PatientRequest request{};
     RobotState state{};
     KnowledgeBase::set_current_subtask(this);
@@ -22,7 +22,7 @@ NodeStatus HandlePatientRequest::tick() {
         ROS_ERROR("No robot state received as input. Failing.");
         return NodeStatus::FAILURE;
     }
-    if (!getInput<std::string>("patient", patient)) {
+    if (!getInput<uint8_t>("patient", patient_id)) {
         ROS_ERROR("No patient name received as input. Failing.");
         return NodeStatus::FAILURE;
     }
@@ -32,7 +32,7 @@ NodeStatus HandlePatientRequest::tick() {
             ROS_INFO("Dispensing snack.");
             short_sleep();
             --state.snacks;
-            send_output(state, patient);
+            send_output(state, patient_id);
             ROS_INFO("Finished providing snack to patient.");
             return NodeStatus::SUCCESS;
         }
@@ -46,7 +46,7 @@ NodeStatus HandlePatientRequest::tick() {
             ROS_INFO("Dispensing medication.");
             short_sleep();
             --state.meds;
-            send_output(state, patient);
+            send_output(state, patient_id);
             ROS_INFO("Finished providing medication to patient.");
             return NodeStatus::SUCCESS;
         }
@@ -58,7 +58,7 @@ NodeStatus HandlePatientRequest::tick() {
     if (request == PatientRequest::nurse) {
         ROS_INFO("Contacting nurse for patient.");
         short_sleep();
-        send_output(state, patient);
+        send_output(state, patient_id);
         ROS_INFO("Finished contacting nurse.");
         return NodeStatus::SUCCESS;
     }
@@ -72,5 +72,5 @@ NodeStatus HandlePatientRequest::tick() {
 }
 
 PortsList HandlePatientRequest::providedPorts() {
-    return{ InputPort<PatientRequest>("request"), InputPort<std::string>("patient"), InputPort<RobotState>("state") };
+    return{ InputPort<PatientRequest>("request"), InputPort<uint8_t>("patient"), InputPort<RobotState>("state") };
 }

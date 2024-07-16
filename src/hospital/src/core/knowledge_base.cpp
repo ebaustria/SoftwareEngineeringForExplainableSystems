@@ -3,24 +3,24 @@
 
 
 void KnowledgeBase::init_base() {
-    _hospital_state["OpScrubs_1"] = new Doctor({ 0.0, 0.0, 0.0, 1.0 }, -1.0, -1.0, 0);
-    _hospital_state["OpScrubs_2"] = new Doctor({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, 1);
-    _hospital_state["OpScrubs_3"] = new Doctor({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, 2);
-    _hospital_state["OpScrubs_5"] = new Doctor({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.5, 3);
-    _hospital_state["MaleVisitorOnPhone_1"] = new Visitor({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, 4);
-    _hospital_state["MaleVisitorSit_1"] = new Visitor({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, 5);
-    _hospital_state["MaleVisitorSit_2"] = new Visitor({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, 6);
-    _hospital_state["FemaleVisitor_1"] = new Visitor({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, 7);
-    _hospital_state["FemaleVisitorSit_2"] = new Visitor({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0, 8);
-    _hospital_state["VendingMachine_1"] = new Object({ 0.0, 0.0, 1.0, 1.0 }, 0.0, -1.0);
-    _hospital_state["VendingMachine_2"] = new Object({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
-    _hospital_state["Toilet_1"] = new Object({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
-    _hospital_state["Toilet_2"] = new Object({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
-    _hospital_state["Toilet_3"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
-    _hospital_state["Toilet_4"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
-    _hospital_state["Toilet_5"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
-    _hospital_state["Toilet_6"] = new Object({ 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
-    _hospital_state["MopCart3_1"] = new Object({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+    _hospital_state[0] = new Object(0, "VendingMachine_1", { 0.0, 0.0, 1.0, 1.0 }, 0.0, -1.0);
+    _hospital_state[1] = new Object(1, "VendingMachine_2", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
+    _hospital_state[2] = new Object(2, "Toilet_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+    _hospital_state[3] = new Object(3, "Toilet_2", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0);
+    _hospital_state[4] = new Object(4, "Toilet_3", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
+    _hospital_state[5] = new Object(5, "Toilet_4", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+    _hospital_state[6] = new Object(6, "Toilet_5", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
+    _hospital_state[7] = new Object(7, "Toilet_6", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+    _hospital_state[8] = new Object(8, "MopCart3_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
+    _hospital_state[9] = new Doctor(9, "OpScrubs_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, -1.0);
+    _hospital_state[10] = new Doctor(10, "OpScrubs_2", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0);
+    _hospital_state[11] = new Doctor(11, "OpScrubs_3", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+    _hospital_state[12] = new Doctor(12, "OpScrubs_5", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.5);
+    _hospital_state[13] = new Visitor(13, "MaleVisitorOnPhone_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+    _hospital_state[14] = new Visitor(14, "MaleVisitorSit_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0);
+    _hospital_state[15] = new Visitor(15, "MaleVisitorSit_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
+    _hospital_state[16] = new Visitor(16, "FemaleVisitor_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
+    _hospital_state[17] = new Visitor(17, "FemaleVisitorSit_2", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
 
     _failure_explanations[FailureReason::missing_server] = "There is no action server to handle movement.";
     _failure_explanations[FailureReason::aborted_by_server] = "The action server aborted the movement action.";
@@ -33,19 +33,19 @@ void KnowledgeBase::init_base() {
 void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) {
     ROS_WARN("INITIALIZING SCENARIO A");
     KnowledgeBase::init_base();
-    _hospital_state["MalePatientBed_1"] = new Patient({ 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, 9, PatientRequest::medication);
-    _hospital_state["ElderMalePatient_1"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, 10, PatientRequest::none);
-    _hospital_state["ElderLadyPatient_2"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, 11, PatientRequest::none);
-    _hospital_state["ElderMalePatient_2"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, 12, PatientRequest::nurse);
-    _hospital_state["ElderLadyPatient_1"] = new Patient({ 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, 13, PatientRequest::snack);
-    _hospital_state["PatientFSit_1"] = new Patient({ 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, 14, PatientRequest::nurse);
-    _hospital_state["PatientWheelChair_1"] = new Patient({ 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, 15, PatientRequest::none);
-    _hospital_state["Room_A"] = new Room({ 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, true);
-    _hospital_state["Room_B"] = new Room({ 0.0, 0.0, -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, true);
-    _hospital_state["Room_C"] = new Room({ 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 }, true);
-    _hospital_state["Room_D"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, true);
-    _hospital_state["Room_E"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 }, true);
-    _hospital_state["Room_F"] = new Room({ 0.0, 0.0, 0.7, 0.7 }, { -18.9124, 8.0539, 0.0 }, true);
+    _hospital_state[18] = new Patient(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication);
+    _hospital_state[19] = new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none);
+    _hospital_state[20] = new Patient(20, "ElderLadyPatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none);
+    _hospital_state[21] = new Patient(21, "ElderMalePatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::nurse);
+    _hospital_state[22] = new Patient(22, "ElderLadyPatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::snack);
+    _hospital_state[23] = new Patient(23, "PatientFSit_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, PatientRequest::nurse);
+    _hospital_state[24] = new Patient(24, "PatientWheelChair_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, PatientRequest::none);
+    _hospital_state[25] = new Room(25, "Room_A", { 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, true);
+    _hospital_state[26] = new Room(26, "Room_B", { 0.0, 0.0, -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, true);
+    _hospital_state[27] = new Room(27, "Room_C", { 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 }, true);
+    _hospital_state[28] = new Room(28, "Room_D", { 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, true);
+    _hospital_state[29] = new Room(29, "Room_E", { 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 }, true);
+    _hospital_state[30] = new Room(30, "Room_F", { 0.0, 0.0, 0.7, 0.7 }, { -18.9124, 8.0539, 0.0 }, true);
 
     _robot_state.snacks = 1;
     _robot_state.meds = 1;
@@ -60,8 +60,8 @@ void KnowledgeBase::init_scenario_b() {
     KnowledgeBase::init_base();
 }
 
-Person* KnowledgeBase::find_person(std::string& person_name) {
-    Entity* entity = _hospital_state.find(person_name)->second;
+Person* KnowledgeBase::find_person(uint8_t id) {
+    Entity* entity = _hospital_state.find(id)->second;
     Person* person = dynamic_cast<Person*>(entity);
 
     assert(person != 0);
@@ -69,8 +69,8 @@ Person* KnowledgeBase::find_person(std::string& person_name) {
     return person;
 }
 
-Patient* KnowledgeBase::find_patient(std::string& patient_name) {
-    Entity* entity = _hospital_state.find(patient_name)->second;
+Patient* KnowledgeBase::find_patient(uint8_t id) {
+    Entity* entity = _hospital_state.find(id)->second;
     Patient* patient = dynamic_cast<Patient*>(entity);
 
     assert(patient != 0);
@@ -78,8 +78,16 @@ Patient* KnowledgeBase::find_patient(std::string& patient_name) {
     return patient;
 }
 
-EntityWithModel* KnowledgeBase::find_entity_with_model(std::string& entity_name) {
-    Entity* entity = _hospital_state.find(entity_name)->second;
+Entity* KnowledgeBase::find_entity(uint8_t id) {
+    Entity* entity = _hospital_state.find(id)->second;
+
+    assert(entity != 0);
+
+    return entity;
+}
+
+EntityWithModel* KnowledgeBase::find_entity_with_model(uint8_t entity_id) {
+    Entity* entity = _hospital_state.find(entity_id)->second;
     EntityWithModel* entity_with_model = dynamic_cast<EntityWithModel*>(entity);
 
     assert(entity_with_model != 0);
@@ -87,8 +95,8 @@ EntityWithModel* KnowledgeBase::find_entity_with_model(std::string& entity_name)
     return entity_with_model;
 }
 
-Room* KnowledgeBase::find_room(std::string& room_name) {
-    Entity* entity = _hospital_state.find(room_name)->second;
+Room* KnowledgeBase::find_room(uint8_t room_id) {
+    Entity* entity = _hospital_state.find(room_id)->second;
     Room* room = dynamic_cast<Room*>(entity);
 
     assert(room != 0);
@@ -96,8 +104,8 @@ Room* KnowledgeBase::find_room(std::string& room_name) {
     return room;
 }
 
-Orientation KnowledgeBase::find_orientation(std::string& name) {
-    return _hospital_state.find(name)->second->orientation;
+Orientation KnowledgeBase::find_orientation(uint8_t id) {
+    return _hospital_state.find(id)->second->orientation;
 }
 
 RobotState* KnowledgeBase::robot_state() {
@@ -112,12 +120,12 @@ ModelsSharedPtr KnowledgeBase::models() {
     return _model_states;
 }
 
-void KnowledgeBase::update_state(RobotState& robot_state, std::string& room_name, bool is_dirty) {
+void KnowledgeBase::update_state(RobotState& robot_state, uint8_t room_id, bool is_dirty) {
     _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
     _robot_state.meds = robot_state.meds;
     _robot_state.snacks = robot_state.snacks;
 
-    Room* room = KnowledgeBase::find_room(room_name);
+    Room* room = KnowledgeBase::find_room(room_id);
 
     room->is_dirty = is_dirty;
 
@@ -126,12 +134,12 @@ void KnowledgeBase::update_state(RobotState& robot_state, std::string& room_name
     ROS_WARN("is_dirty: %d", room->is_dirty);
 }
 
-void KnowledgeBase::update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request) {
+void KnowledgeBase::update_state(RobotState& robot_state, uint8_t patient_id, PatientRequest& request) {
     _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
     _robot_state.meds = robot_state.meds;
     _robot_state.snacks = robot_state.snacks;
 
-    Patient* patient = KnowledgeBase::find_patient(patient_name);
+    Patient* patient = KnowledgeBase::find_patient(patient_id);
 
     patient->patient_request = request;
 

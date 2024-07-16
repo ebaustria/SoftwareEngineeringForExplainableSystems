@@ -4,7 +4,7 @@ CleanRoom::CleanRoom(const std::string& name, const NodeConfiguration& config) :
 
 NodeStatus CleanRoom::tick() {
     bool is_dirty;
-    std::string room;
+    uint8_t room;
     RobotState state{};
     KnowledgeBase::set_current_subtask(this);
 
@@ -14,7 +14,7 @@ NodeStatus CleanRoom::tick() {
     if (!getInput<RobotState>("state", state)) {
         return NodeStatus::FAILURE;
     }
-    if (!getInput<std::string>("room", room)) {
+    if (!getInput<uint8_t>("room", room)) {
         return NodeStatus::FAILURE;
     }
 
@@ -23,7 +23,8 @@ NodeStatus CleanRoom::tick() {
             ROS_INFO("Commencing cleaning.");
             long_sleep();
             --state.cleaning_supplies;
-            KnowledgeBase::update_state(state, room, false);
+            bool is_dirty = false;
+            KnowledgeBase::update_state(state, room, is_dirty);
             ROS_INFO("Room cleaning successful.");
             return NodeStatus::SUCCESS;
         }
@@ -37,5 +38,5 @@ NodeStatus CleanRoom::tick() {
 }
 
 PortsList CleanRoom::providedPorts() {
-    return{ InputPort<bool>("is_dirty"), InputPort<std::string>("room"), InputPort<RobotState>("state") };
+    return{ InputPort<bool>("is_dirty"), InputPort<uint8_t>("room"), InputPort<RobotState>("state") };
 }

@@ -26,8 +26,7 @@ enum Role { visitor, patient, medical_professional };
 
 typedef std::shared_ptr<geometry_msgs::PoseStamped> PoseSharedPtr;
 
-static const std::unordered_set<std::string> patients({ "MalePatientBed_1", "ElderMalePatient_1", "ElderLadyPatient_2",
-"ElderMalePatient_2", "ElderLadyPatient_1", "PatientFSit_1", "PatientWheelChair_1" });
+static const std::unordered_set<uint8_t> patients({ 18, 19, 20, 21, 22, 23, 24 });
 
 struct Subtask {
     uint16_t uid;
@@ -52,47 +51,48 @@ struct Orientation {
 };
 
 struct Entity {
-    Entity(Orientation o): orientation{o} {}
+    Entity(uint8_t i, const char* n, Orientation o): id{i}, name{n}, orientation{o} {}
     virtual ~Entity() { }
     Orientation orientation;
+    uint8_t id;
+    std::string name;
 };
 
 struct EntityWithModel : public Entity {
-    EntityWithModel(Orientation o, double x_off, double y_off): Entity{o}, x_offset{x_off}, y_offset{y_off} { }
+    EntityWithModel(uint8_t i, const char* n, Orientation o, double x_off, double y_off): Entity{i, n, o}, x_offset{x_off}, y_offset{y_off} { }
     double x_offset;
     double y_offset;
 };
 
 struct Person : public EntityWithModel {
-    Person(Orientation o, double x_off, double y_off, uint8_t uid): EntityWithModel{o, x_off, y_off}, id{uid} { }
-    uint8_t id;
+    Person(uint8_t uid, const char* n, Orientation o, double x_off, double y_off): EntityWithModel{uid, n, o, x_off, y_off} { }
 };
 
 struct Object : public EntityWithModel {
-    Object(Orientation o, double x_off, double y_off): EntityWithModel{o, x_off, y_off} { }
+    Object(uint8_t i, const char* n, Orientation o, double x_off, double y_off): EntityWithModel{i, n, o, x_off, y_off} { }
 };
 
 struct Patient : public Person {
-    Patient(Orientation o, double x_off, double y_off, uint8_t uid, PatientRequest request): Person{o, x_off, y_off, uid}, patient_request{request} { }
+    Patient(uint8_t i, const char* n, Orientation o, double x_off, double y_off, PatientRequest request): Person{i, n, o, x_off, y_off}, patient_request{request} { }
     PatientRequest patient_request;
 };
 
 struct Visitor : public Person {
-    Visitor(Orientation o, double x_off, double y_off, uint8_t uid): Person{o, x_off, y_off, uid} { }
+    Visitor(uint8_t i, const char* n, Orientation o, double x_off, double y_off): Person{i, n, o, x_off, y_off} { }
 };
 
 struct Doctor : public Person {
-    Doctor(Orientation o, double x_off, double y_off, uint8_t uid): Person{o, x_off, y_off, uid} { }
+    Doctor(uint8_t i, const char* n, Orientation o, double x_off, double y_off): Person{i, n, o, x_off, y_off} { }
 };
 
 struct Room : public Entity {
-    Room(Orientation o, Position3D pos, bool dirty): Entity{o}, position{pos}, is_dirty{dirty} { }
+    Room(uint8_t i, const char* n, Orientation o, Position3D pos, bool dirty): Entity{i, n, o}, position{pos}, is_dirty{dirty} { }
     Position3D position;
     bool is_dirty;
 };
 
 typedef std::map<FailureReason, std::string> FailureExplanations;
-typedef std::map<std::string, Entity*> HospitalState;
+typedef std::map<uint8_t, Entity*> HospitalState;
 typedef boost::shared_ptr<const gazebo_msgs::ModelStates> ModelsSharedPtr;
 
 class KnowledgeBase {
@@ -105,16 +105,17 @@ public:
 
     static void init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models);
     static void init_scenario_b();
-    static Person* find_person(std::string& person_name);
-    static Patient* find_patient(std::string& patient_name);
-    static EntityWithModel* find_entity_with_model(std::string& entity_name);
-    static Room* find_room(std::string& room_name);
-    static Orientation find_orientation(std::string& name);
+    static Person* find_person(uint8_t id);
+    static Patient* find_patient(uint8_t id);
+    static Entity* find_entity(uint8_t id);
+    static EntityWithModel* find_entity_with_model(uint8_t entity_id);
+    static Room* find_room(uint8_t room_id);
+    static Orientation find_orientation(uint8_t id);
     static RobotState* robot_state();
     static PoseSharedPtr robot_pose();
     static ModelsSharedPtr models();
-    static void update_state(RobotState& robot_state, std::string& room_name, bool is_dirty);
-    static void update_state(RobotState& robot_state, std::string& patient_name, PatientRequest& request);
+    static void update_state(RobotState& robot_state, uint8_t room_id, bool is_dirty);
+    static void update_state(RobotState& robot_state, uint8_t patient_id, PatientRequest& request);
     static void set_current_subtask(ConditionNode* node);
     static void set_current_subtask(ActionNodeBase* node);
     static void set_failure_reason(FailureReason reason);
