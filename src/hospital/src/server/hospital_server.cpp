@@ -23,7 +23,7 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     subtask.uid = robot_state->current_subtask.uid;
     Person* assigner = current_assigner();
     subtask.assigner.id = assigner->id;
-    subtask.assigner.role = derive_role(assigner);
+    subtask.assigner.role = assigner->role;
 
     raw_explanation.subtask = subtask;
     raw_explanation.current_pose = *robot_state->current_pose;
@@ -66,7 +66,7 @@ hospital_msgs::CurrentTask HospitalServer::current_task_msg() {
 
     current_task_msg.name = task->name();
     current_task_msg.assigner.id = assigner->id;
-    current_task_msg.assigner.role = derive_role(assigner);
+    current_task_msg.assigner.role = assigner->role;
     return current_task_msg;
 }
 
@@ -88,7 +88,7 @@ hospital_msgs::LastTask HospitalServer::last_task_msg() {
 
     last_task_msg.name = last_task->name;
     last_task_msg.assigner.id = assigner->id;
-    last_task_msg.assigner.role = derive_role(assigner);
+    last_task_msg.assigner.role = assigner->role;
     return last_task_msg;
 }
 
@@ -110,18 +110,6 @@ hospital_msgs::NextTask HospitalServer::next_task_msg() {
 
     next_task_msg.name = next_task->name();
     next_task_msg.assigner.id = assigner->id;
-    next_task_msg.assigner.role = derive_role(assigner);
+    next_task_msg.assigner.role = assigner->role;
     return next_task_msg;
-}
-
-Role HospitalServer::derive_role(Person* person) {
-    Visitor* visitor = dynamic_cast<Visitor*>(person);
-    if (visitor) {
-        return Role::visitor;
-    }
-    Patient* patient = dynamic_cast<Patient*>(person);
-    if (patient) {
-        return Role::patient;
-    }
-    return Role::medical_professional;
 }

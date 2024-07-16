@@ -12,15 +12,15 @@ void KnowledgeBase::init_base() {
     _hospital_state[6] = new Object(6, "Toilet_5", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.2);
     _hospital_state[7] = new Object(7, "Toilet_6", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
     _hospital_state[8] = new Object(8, "MopCart3_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0);
-    _hospital_state[9] = new Doctor(9, "OpScrubs_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, -1.0);
-    _hospital_state[10] = new Doctor(10, "OpScrubs_2", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0);
-    _hospital_state[11] = new Doctor(11, "OpScrubs_3", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
-    _hospital_state[12] = new Doctor(12, "OpScrubs_5", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.5);
-    _hospital_state[13] = new Visitor(13, "MaleVisitorOnPhone_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
-    _hospital_state[14] = new Visitor(14, "MaleVisitorSit_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0);
-    _hospital_state[15] = new Visitor(15, "MaleVisitorSit_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0);
-    _hospital_state[16] = new Visitor(16, "FemaleVisitor_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0);
-    _hospital_state[17] = new Visitor(17, "FemaleVisitorSit_2", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0);
+    _hospital_state[9] = new Person(9, "OpScrubs_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, -1.0, Role::medical_professional);
+    _hospital_state[10] = new Person(10, "OpScrubs_2", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, Role::medical_professional);
+    _hospital_state[11] = new Person(11, "OpScrubs_3", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, Role::medical_professional);
+    _hospital_state[12] = new Person(12, "OpScrubs_5", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.5, Role::medical_professional);
+    _hospital_state[13] = new Person(13, "MaleVisitorOnPhone_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, Role::visitor);
+    _hospital_state[14] = new Person(14, "MaleVisitorSit_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, Role::visitor);
+    _hospital_state[15] = new Person(15, "MaleVisitorSit_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, Role::visitor);
+    _hospital_state[16] = new Person(16, "FemaleVisitor_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, Role::visitor);
+    _hospital_state[17] = new Person(17, "FemaleVisitorSit_2", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0, Role::visitor);
 
     _failure_explanations[FailureReason::missing_server] = "There is no action server to handle movement.";
     _failure_explanations[FailureReason::aborted_by_server] = "The action server aborted the movement action.";

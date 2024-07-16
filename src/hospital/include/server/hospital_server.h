@@ -28,7 +28,6 @@ private:
     hospital_msgs::CurrentTask current_task_msg();
     hospital_msgs::LastTask last_task_msg();
     hospital_msgs::NextTask next_task_msg();
-    Role derive_role(Person* person);
 
 public:
     HospitalServer(PriorityScheduler* priority_scheduler);

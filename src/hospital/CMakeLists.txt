@@ -113,7 +113,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
   INCLUDE_DIRS include
-  LIBRARIES tree_loader move_bot
+  LIBRARIES tree_loader knowledge_base
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs move_base_msgs
 )
 

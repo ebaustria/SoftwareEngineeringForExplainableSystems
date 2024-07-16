@@ -16,7 +16,7 @@ void ExplainerServer::start_listening() {
 bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Request &req, hospital_msgs::GetParsedExplanation::Response &res) {
     ROS_INFO("The following request was sent by the user: ");
     ROS_INFO("Request_Type: %i", req.request_type);
-    ROS_INFO("Permission_Type: %i", req.permission_type);
+    ROS_INFO("Permission_Type: %i", req.uid);
     ROS_INFO("Waiting for a reponse from hospital_server...");
 
     hospital_msgs::GetRawExplanation get_raw_explanation = send_request();
@@ -26,20 +26,20 @@ bool ExplainerServer::handle_request(hospital_msgs::GetParsedExplanation::Reques
     // Parsing
     switch(req.request_type) {
         case 0:
-            res.parsed_explanation = ExplainerParser::parse_current_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_current_task_request(raw_explanation, req.uid);
             break;
         case 1:
-            res.parsed_explanation = ExplainerParser::parse_last_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_last_task_request(raw_explanation, req.uid);
             break;
         case 2:
-            res.parsed_explanation = ExplainerParser::parse_next_task_request(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_next_task_request(raw_explanation, req.uid);
             break;
         case 3:
-            res.parsed_explanation = ExplainerParser::parse_current_subtask(raw_explanation, req.permission_type);
+            res.parsed_explanation = ExplainerParser::parse_current_subtask(raw_explanation, req.uid);
         break;
         case 5:
             // TODO: 4 not implemented!
-                res.parsed_explanation = ExplainerParser::parse_cause_of_failure_request(raw_explanation, req.permission_type);
+                res.parsed_explanation = ExplainerParser::parse_cause_of_failure_request(raw_explanation, req.uid);
         break;
         default:
             std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;

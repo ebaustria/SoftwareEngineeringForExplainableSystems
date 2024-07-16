@@ -65,7 +65,8 @@ struct EntityWithModel : public Entity {
 };
 
 struct Person : public EntityWithModel {
-    Person(uint8_t uid, const char* n, Orientation o, double x_off, double y_off): EntityWithModel{uid, n, o, x_off, y_off} { }
+    Person(uint8_t uid, const char* n, Orientation o, double x_off, double y_off, Role r): EntityWithModel{uid, n, o, x_off, y_off}, role{r} { }
+    Role role;
 };
 
 struct Object : public EntityWithModel {
@@ -73,16 +74,8 @@ struct Object : public EntityWithModel {
 };
 
 struct Patient : public Person {
-    Patient(uint8_t i, const char* n, Orientation o, double x_off, double y_off, PatientRequest request): Person{i, n, o, x_off, y_off}, patient_request{request} { }
+    Patient(uint8_t i, const char* n, Orientation o, double x_off, double y_off, PatientRequest request): Person{i, n, o, x_off, y_off, Role::patient}, patient_request{request} { }
     PatientRequest patient_request;
-};
-
-struct Visitor : public Person {
-    Visitor(uint8_t i, const char* n, Orientation o, double x_off, double y_off): Person{i, n, o, x_off, y_off} { }
-};
-
-struct Doctor : public Person {
-    Doctor(uint8_t i, const char* n, Orientation o, double x_off, double y_off): Person{i, n, o, x_off, y_off} { }
 };
 
 struct Room : public Entity {

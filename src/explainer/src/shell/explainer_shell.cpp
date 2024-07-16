@@ -9,7 +9,7 @@ ExplainerShell::ExplainerShell() {
 }
 
 
-int8_t ExplainerShell::get_request_type() {
+uint8_t ExplainerShell::get_request_type() {
     std::cout << "###### Ask the Tiago one of the following questions ######" << std::endl;
     std::cout << "(0) What are you doing?" << std::endl;
     std::cout << "(1) What was your last task?" << std::endl;
@@ -19,11 +19,11 @@ int8_t ExplainerShell::get_request_type() {
     std::cout << "(5) What went wrong? (in case of a failure)" << std::endl;
     std::cout << "(e) exit" << std::endl;
 
-    int8_t return_request_type = 0;
-    bool validInput = false;
+    uint8_t return_request_type = 0;
+    bool valid_input = false;
     std::string request_type;
 
-    while(!validInput) {
+    while(!valid_input) {
         std::cout << "Request Type: ";
         std::getline(std::cin, request_type);
 
@@ -34,21 +34,21 @@ int8_t ExplainerShell::get_request_type() {
 
         try {
             const int request_type_int = std::stoi(request_type);
-            return_request_type = static_cast<int8_t>(request_type_int);
+            return_request_type = static_cast<uint8_t>(request_type_int);
             if(return_request_type == 0 ||
                 return_request_type == 1 ||
                 return_request_type == 2 ||
                 return_request_type == 3 ||
                 return_request_type == 4 ||
                 return_request_type == 5) {
-                validInput = true;
+                valid_input = true;
             }else {
                 std::cerr << "Please enter a valid Request-Type!" << std::endl;
             }
         } catch (const std::invalid_argument& e) {
             std::cerr << "Illegal Argument: Please enter a valid number!" << std::endl;
         } catch (const std::out_of_range& e) {
-            std::cerr << "Out of Range: The input is too big or too low for a int8_t!" << std::endl;
+            std::cerr << "Out of Range: The input is too big or too low for a uint8_t!" << std::endl;
         }
     }
 
@@ -56,59 +56,55 @@ int8_t ExplainerShell::get_request_type() {
 }
 
 
-int8_t ExplainerShell::get_permission_type() {
-    std::cout << "###### Choose Permission Type (implicit by Tiago) ######" << std::endl;
-    std::cout << "(0) Doctor, Nurse" << std::endl;
-    std::cout << "(1) Patient" << std::endl;
-    std::cout << "(2) Visitor, Default" << std::endl;
-    std::cout << "(e) exit" << std::endl;
+uint8_t ExplainerShell::get_uid() {
+    std::cout << "###### Please provide a user ID (or press 'e' to exit). ######" << std::endl;
 
-    int8_t return_permission_type = 0;
-    bool validInput = false;
-    std::string permission_type;
+    uint8_t return_uid = 0;
+    bool valid_input = false;
+    std::string user_input;
 
-    while(!validInput) {
-        std::cout << "Permission Type: ";
-        std::getline(std::cin, permission_type);
+    while(!valid_input) {
+        std::cout << "User ID: ";
+        std::getline(std::cin, user_input);
 
-        if(permission_type == "e") {
+        if(user_input == "e") {
             ros::shutdown();
             exit(0);
         }
 
         try {
-            const int permission_type_int = std::stoi(permission_type);
-            return_permission_type = static_cast<int8_t>(permission_type_int);
-            if(return_permission_type == 0 || return_permission_type == 1 || return_permission_type == 2) {
-                validInput = true;
+            const int permission_type_int = std::stoi(user_input);
+            return_uid = static_cast<uint8_t>(permission_type_int);
+            if(9 <= return_uid || return_uid <= 24) {
+                valid_input = true;
             } else {
-                std::cerr << "Please enter a valid Permission-Type: 0 (Doctor), 1 (Nurse), 2 (Visitor / Default)" << std::endl;
+                std::cerr << "Please enter a valid user ID" << std::endl;
             }
         } catch (const std::invalid_argument& e) {
-            std::cerr << "Illegal Argument: Please enter a valid NUMBER (int8_t)!" << std::endl;
+            std::cerr << "Illegal Argument: Please enter a valid NUMBER (uint8_t)!" << std::endl;
         } catch (const std::out_of_range& e) {
-            std::cerr << "Out of Range: The input is too big or too low for an int8_t!" << std::endl;
+            std::cerr << "Out of Range: The input is too big or too low for a uint8_t!" << std::endl;
         }
     }
 
-    return return_permission_type;
+    return return_uid;
 }
 
 void ExplainerShell::run() {
     ros::Rate loop_rate(3);
 
     while (ros::ok()) {
-        const int8_t permission_type = get_permission_type();
-        const int8_t request_type = get_request_type();
-        send_request(request_type, permission_type);
+        const uint8_t uid = get_uid();
+        const uint8_t request_type = get_request_type();
+        send_request(request_type, uid);
         loop_rate.sleep();
     }
 }
 
-bool ExplainerShell::send_request(const int8_t request_type, const int8_t permission_type) {
+bool ExplainerShell::send_request(const uint8_t request_type, const uint8_t uid) {
     hospital_msgs::GetParsedExplanation get_parsed_explanation;
     get_parsed_explanation.request.request_type = request_type;
-    get_parsed_explanation.request.permission_type = permission_type;
+    get_parsed_explanation.request.uid = uid;
     ROS_INFO("Sending Request (User -> Explainer-Server) ...");
 
     if(user_client.call(get_parsed_explanation)) {

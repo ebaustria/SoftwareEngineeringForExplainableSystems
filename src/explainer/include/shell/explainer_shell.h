@@ -12,11 +12,11 @@ public:
 
     void run();
 
-    int8_t get_request_type();
+    uint8_t get_request_type();
 
-    int8_t get_permission_type();
+    uint8_t get_uid();
 
-    bool send_request(int8_t request_type, int8_t permission_type);
+    bool send_request(uint8_t request_type, uint8_t uid);
 
 };
 
