@@ -1,12 +1,36 @@
-#include "parser/explainer_parser.h"
+#include "ros/ros.h"
+#include "core/knowledge_base.h"
+#include "hospital_msgs/RawExplanation.h"
+#include "hospital_msgs/GetParsedExplanation.h"
+#include "hospital_msgs/GetRawExplanation.h"
+#include "hospital_msgs/GetExplainee.h"
 
-std::string ExplainerParser::parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t uid) {
+using hospital_msgs::GetRawExplanation;
+using hospital_msgs::GetParsedExplanation;
+using hospital_msgs::GetExplainee;
+typedef GetParsedExplanation::Request ParsedExpRequest;
+typedef GetParsedExplanation::Response ParsedExpResponse;
+
+hospital_msgs::Assigner fetch_explainee(const int uid, ros::ServiceClient& get_explainee_client) {
+    hospital_msgs::Assigner fetched_explainee;
+    hospital_msgs::GetExplainee get_explainee;
+    get_explainee.request.uid = uid;
+    
+    if (get_explainee_client.call(get_explainee)) {
+        fetched_explainee = get_explainee.response.explainee;
+    }
+
+    return fetched_explainee;
+}
+
+std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
     // TODO Should we allow requests from people not saved in knowledge base?
-    Person* explainee = KnowledgeBase::find_person(uid);
-    Role role = explainee->role;
-    bool matching_id = explainee->id == current_task.assigner.id;
+    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+
+    int role = fetched_explainee.role;
+    bool matching_id = fetched_explainee.id == current_task.assigner.id;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
@@ -50,12 +74,12 @@ std::string ExplainerParser::parse_current_task_request(hospital_msgs::RawExplan
     return parsed_explanation;
 }
 
-std::string ExplainerParser::parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t uid) {
+std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::NextTask next_task = raw_explanation.next_task;
-    Person* explainee = KnowledgeBase::find_person(uid);
-    Role role = explainee->role;
-    bool matching_id = explainee->id == next_task.assigner.id;
+    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    int role = fetched_explainee.role;
+    bool matching_id = fetched_explainee.id == next_task.assigner.id;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
@@ -93,12 +117,12 @@ std::string ExplainerParser::parse_next_task_request(hospital_msgs::RawExplanati
     return parsed_explanation;
 }
 
-std::string ExplainerParser::parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const uint8_t uid) {
+std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::LastTask last_task = raw_explanation.last_task;
-    Person* explainee = KnowledgeBase::find_person(uid);
-    Role role = explainee->role;
-    bool matching_id = explainee->id == last_task.assigner.id;
+    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    int role = fetched_explainee.role;
+    bool matching_id = fetched_explainee.id == last_task.assigner.id;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
@@ -136,15 +160,14 @@ std::string ExplainerParser::parse_last_task_request(hospital_msgs::RawExplanati
     return parsed_explanation;
 }
 
-std::string ExplainerParser::parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, uint8_t uid) {
+std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
     hospital_msgs::Subtask subtask = raw_explanation.subtask;
     geometry_msgs::PoseStamped current_pose = raw_explanation.current_pose;
-    Person* explainee = KnowledgeBase::find_person(uid);
-    Role role = explainee->role;
-
-    bool matching_id = explainee->id == current_task.assigner.id;
+    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    int role = fetched_explainee.role;
+    bool matching_id = fetched_explainee.id == current_task.assigner.id;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
@@ -198,26 +221,21 @@ std::string ExplainerParser::parse_current_subtask(hospital_msgs::RawExplanation
 }
 
 // TODO Fix this method
-std::string ExplainerParser::parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_explanation, uint8_t uid) {
+std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_explanation, int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
-    Person* explainee = KnowledgeBase::find_person(uid);
-    Role role = explainee->role;
+    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    int role = fetched_explainee.role;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         if (raw_explanation.failure_reason.empty()) {
             parsed_explanation
-            .append("Currently there is no failure during executing the task: ").append(raw_explanation.current_task.name);
+            .append("No failure has been registered yet");
 
         } else {
             parsed_explanation
-            .append("The requested task: ").append(raw_explanation.current_task.name).append(" failed!")
-            .append("\n")
-            .append("This is probably due to the following reason: ")
-            .append("\n")
-            .append(raw_explanation.failure_reason).append(".")
-            .append("\n")
-            .append("Shall I try the task again?");
+            .append("The most recent reason for failure is as follows: ")
+            .append(raw_explanation.failure_reason).append(".");
         }
 
     } else if (role == Role::patient) {
@@ -226,7 +244,7 @@ std::string ExplainerParser::parse_cause_of_failure_request(hospital_msgs::RawEx
             parsed_explanation
             .append("Dear Patient, ")
             .append("\n")
-            .append("I'm not aware of any kind of failure while executing my current task: ").append(raw_explanation.current_task.name)
+            .append("No failure has been registered yet.")
             .append("\n")
             .append("Do you want something else?");
 
@@ -255,4 +273,67 @@ std::string ExplainerParser::parse_cause_of_failure_request(hospital_msgs::RawEx
     }
 
     return parsed_explanation;
+}
+
+GetRawExplanation send_raw_explanation_request(ros::ServiceClient& raw_explanation_client) {
+    GetRawExplanation get_raw_explanation;
+    std_msgs::Empty empty_msg;
+    get_raw_explanation.request.request = empty_msg;
+    if(raw_explanation_client.call(get_raw_explanation)) {
+        ROS_INFO("Request successfull! Response-Data: ");
+    }else {
+        ROS_ERROR("Failed to retrieve valid response data from hospital server during explainer and hospital communication!");
+    }
+    return get_raw_explanation;
+}
+
+bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceClient& raw_explanation_client, ros::ServiceClient& get_explainee_client) {
+    ROS_INFO("The following request was sent by the user: ");
+    ROS_INFO("Request_Type: %i", req.request_type);
+    ROS_INFO("User ID: %i", req.uid);
+    ROS_INFO("Waiting for a reponse from hospital_server...");
+
+    GetRawExplanation get_raw_explanation = send_raw_explanation_request(raw_explanation_client);
+
+    hospital_msgs::RawExplanation raw_explanation = get_raw_explanation.response.explanation;
+
+    // Parsing
+    switch(req.request_type) {
+        case 0:
+            res.parsed_explanation = parse_current_task_request(raw_explanation, req.uid, get_explainee_client);
+            break;
+        case 1:
+            res.parsed_explanation = parse_last_task_request(raw_explanation, req.uid, get_explainee_client);
+            break;
+        case 2:
+            res.parsed_explanation = parse_next_task_request(raw_explanation, req.uid, get_explainee_client);
+            break;
+        case 3:
+            res.parsed_explanation = parse_current_subtask(raw_explanation, req.uid, get_explainee_client);
+        break;
+        case 5:
+            // TODO: 4 not implemented!
+            res.parsed_explanation = parse_cause_of_failure_request(raw_explanation, req.uid, get_explainee_client);
+        break;
+        default:
+            std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
+            return false;
+    }
+
+    return true;
+}
+
+int main(int argc, char **argv) {
+    ROS_INFO("Initializing explainer parser...");
+    ros::init(argc, argv, "explainer_parser");
+    ros::NodeHandle nh;
+    ros::ServiceClient raw_explanation_client = nh.serviceClient<GetRawExplanation>("raw_explanation_service");
+    raw_explanation_client.waitForExistence();
+    ros::ServiceClient get_explainee_client = nh.serviceClient<GetExplainee>("get_explainee_service");
+    get_explainee_client.waitForExistence();
+    ros::ServiceServer parsed_explanation_server = nh.advertiseService<ParsedExpRequest, ParsedExpResponse>("parsed_explanation_service", boost::bind(handle_request, _1, _2, raw_explanation_client, get_explainee_client));
+
+    ros::spin();
+
+    return 0;
 }

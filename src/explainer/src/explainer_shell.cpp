@@ -1,15 +1,16 @@
-#include "shell/explainer_shell.h"
+#include "explainer_shell.h"
 
 #include <hospital_msgs/GetRawExplanation.h>
 #include <hospital_msgs/GetParsedExplanation.h>
 #include <core/json.hpp>
 
 ExplainerShell::ExplainerShell() {
-    user_client = node_handle_client.serviceClient<hospital_msgs::GetParsedExplanation>("parsed_explanation_service");
+    parsed_explanation_client = nh.serviceClient<hospital_msgs::GetParsedExplanation>("parsed_explanation_service");
+    parsed_explanation_client.waitForExistence();
 }
 
 
-uint8_t ExplainerShell::get_request_type() {
+int ExplainerShell::get_request_type() {
     std::cout << "###### Ask the Tiago one of the following questions ######" << std::endl;
     std::cout << "(0) What are you doing?" << std::endl;
     std::cout << "(1) What was your last task?" << std::endl;
@@ -19,7 +20,7 @@ uint8_t ExplainerShell::get_request_type() {
     std::cout << "(5) What went wrong? (in case of a failure)" << std::endl;
     std::cout << "(e) exit" << std::endl;
 
-    uint8_t return_request_type = 0;
+    int return_request_type = 0;
     bool valid_input = false;
     std::string request_type;
 
@@ -34,7 +35,7 @@ uint8_t ExplainerShell::get_request_type() {
 
         try {
             const int request_type_int = std::stoi(request_type);
-            return_request_type = static_cast<uint8_t>(request_type_int);
+            return_request_type = static_cast<int>(request_type_int);
             if(return_request_type == 0 ||
                 return_request_type == 1 ||
                 return_request_type == 2 ||
@@ -48,7 +49,7 @@ uint8_t ExplainerShell::get_request_type() {
         } catch (const std::invalid_argument& e) {
             std::cerr << "Illegal Argument: Please enter a valid number!" << std::endl;
         } catch (const std::out_of_range& e) {
-            std::cerr << "Out of Range: The input is too big or too low for a uint8_t!" << std::endl;
+            std::cerr << "Out of Range: The input is too big or too low for a int!" << std::endl;
         }
     }
 
@@ -56,10 +57,10 @@ uint8_t ExplainerShell::get_request_type() {
 }
 
 
-uint8_t ExplainerShell::get_uid() {
+int ExplainerShell::get_uid() {
     std::cout << "###### Please provide a user ID (or press 'e' to exit). ######" << std::endl;
 
-    uint8_t return_uid = 0;
+    int return_uid = 0;
     bool valid_input = false;
     std::string user_input;
 
@@ -74,16 +75,16 @@ uint8_t ExplainerShell::get_uid() {
 
         try {
             const int permission_type_int = std::stoi(user_input);
-            return_uid = static_cast<uint8_t>(permission_type_int);
+            return_uid = static_cast<int>(permission_type_int);
             if(9 <= return_uid || return_uid <= 24) {
                 valid_input = true;
             } else {
                 std::cerr << "Please enter a valid user ID" << std::endl;
             }
         } catch (const std::invalid_argument& e) {
-            std::cerr << "Illegal Argument: Please enter a valid NUMBER (uint8_t)!" << std::endl;
+            std::cerr << "Illegal Argument: Please enter a valid NUMBER (int)!" << std::endl;
         } catch (const std::out_of_range& e) {
-            std::cerr << "Out of Range: The input is too big or too low for a uint8_t!" << std::endl;
+            std::cerr << "Out of Range: The input is too big or too low for a int!" << std::endl;
         }
     }
 
@@ -94,20 +95,20 @@ void ExplainerShell::run() {
     ros::Rate loop_rate(3);
 
     while (ros::ok()) {
-        const uint8_t uid = get_uid();
-        const uint8_t request_type = get_request_type();
+        const int uid = get_uid();
+        const int request_type = get_request_type();
         send_request(request_type, uid);
         loop_rate.sleep();
     }
 }
 
-bool ExplainerShell::send_request(const uint8_t request_type, const uint8_t uid) {
+bool ExplainerShell::send_request(const int request_type, const int uid) {
     hospital_msgs::GetParsedExplanation get_parsed_explanation;
     get_parsed_explanation.request.request_type = request_type;
     get_parsed_explanation.request.uid = uid;
     ROS_INFO("Sending Request (User -> Explainer-Server) ...");
 
-    if(user_client.call(get_parsed_explanation)) {
+    if(parsed_explanation_client.call(get_parsed_explanation)) {
         ROS_INFO("Response received (Explainer-Server -> User): ");
 
         std::cout << "---------------- Display Message ----------------" << std::endl;

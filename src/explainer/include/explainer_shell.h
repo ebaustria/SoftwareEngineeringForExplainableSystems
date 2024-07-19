@@ -4,19 +4,19 @@
 
 class ExplainerShell {
 private:
-    ros::NodeHandle node_handle_client;
-    ros::ServiceClient user_client;
+    ros::NodeHandle nh;
+    ros::ServiceClient parsed_explanation_client;
 
 public:
     ExplainerShell();
 
     void run();
 
-    uint8_t get_request_type();
+    int get_request_type();
 
-    uint8_t get_uid();
+    int get_uid();
 
-    bool send_request(uint8_t request_type, uint8_t uid);
+    bool send_request(int request_type, int uid);
 
 };
 

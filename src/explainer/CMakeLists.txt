@@ -77,25 +77,13 @@ include_directories(
 #   src/${PROJECT_NAME}/explainer.cpp
 # )
 
-set(explainer_server_sources
-    src/server/explainer_server.cpp
-    src/parser/explainer_parser.cpp
-)
-
-set(explainer_shell_sources
-    src/shell/explainer_shell.cpp
-)
-
 ########## Libraries
-add_library(explainer_server_lib ${explainer_server_sources})
-target_link_libraries(explainer_server_lib ${catkin_LIBRARIES})
-
-add_library(explainer_shell_lib ${explainer_shell_sources})
+add_library(explainer_shell_lib src/explainer_shell.cpp)
 target_link_libraries(explainer_shell_lib ${catkin_LIBRARIES})
 
 ########## Executables
-add_executable(explainer_main src/main.cpp)
-target_link_libraries(explainer_main ${catkin_LIBRARIES} explainer_server_lib)
+add_executable(explainer_parser src/explainer_parser.cpp)
+target_link_libraries(explainer_parser ${catkin_LIBRARIES})
 
 add_executable(explainer_shell src/explainer_shell_main.cpp)
 target_link_libraries(explainer_shell ${catkin_LIBRARIES} explainer_shell_lib)
