@@ -1,2 +1,2 @@
 string name
-Assigner assigner
+Person assigner

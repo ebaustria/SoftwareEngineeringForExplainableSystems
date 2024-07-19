@@ -11,8 +11,8 @@ using hospital_msgs::GetExplainee;
 typedef GetParsedExplanation::Request ParsedExpRequest;
 typedef GetParsedExplanation::Response ParsedExpResponse;
 
-hospital_msgs::Assigner fetch_explainee(const int uid, ros::ServiceClient& get_explainee_client) {
-    hospital_msgs::Assigner fetched_explainee;
+hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_explainee_client) {
+    hospital_msgs::Person fetched_explainee;
     hospital_msgs::GetExplainee get_explainee;
     get_explainee.request.uid = uid;
     
@@ -27,7 +27,7 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
     std::string parsed_explanation;
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
     // TODO Should we allow requests from people not saved in knowledge base?
-    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
 
     int role = fetched_explainee.role;
     bool matching_id = fetched_explainee.id == current_task.assigner.id;
@@ -77,7 +77,7 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
 std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::NextTask next_task = raw_explanation.next_task;
-    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
     bool matching_id = fetched_explainee.id == next_task.assigner.id;
 
@@ -120,7 +120,7 @@ std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanati
 std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::LastTask last_task = raw_explanation.last_task;
-    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
     bool matching_id = fetched_explainee.id == last_task.assigner.id;
 
@@ -165,7 +165,7 @@ std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
     hospital_msgs::Subtask subtask = raw_explanation.subtask;
     geometry_msgs::PoseStamped current_pose = raw_explanation.current_pose;
-    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
     bool matching_id = fetched_explainee.id == current_task.assigner.id;
 
@@ -223,7 +223,7 @@ std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation
 // TODO Fix this method
 std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_explanation, int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
-    hospital_msgs::Assigner fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
 
     if (role == Role::medical_professional) {
