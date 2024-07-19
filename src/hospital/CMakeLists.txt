@@ -183,10 +183,6 @@ set(hospital_task_sources
   src/task/movement_task.cpp
 )
 
-set(hospital_explainer_server_sources
-  src/server/hospital_server.cpp
-)
-
 set(json_serializer_src
   src/core/hospital_json_serializer.cpp
   include/core/json.hpp
@@ -202,8 +198,8 @@ target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks knowledge_base ${catkin_LIBRARIES})
 
-add_library(hospital_explainer_server_lib ${hospital_explainer_server_sources})
-target_link_libraries(hospital_explainer_server_lib hospital_scheduler knowledge_base ${catkin_LIBRARIES})
+add_library(raw_explanation_server src/raw_explanation_server.cpp)
+target_link_libraries(raw_explanation_server hospital_scheduler knowledge_base ${catkin_LIBRARIES})
 
 add_library(json_serializer_lib ${json_serializer_src})
 target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
@@ -212,7 +208,7 @@ target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils knowledge_base hospital_explainer_server_lib)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils knowledge_base raw_explanation_server)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?

@@ -2,7 +2,7 @@
 #include <deque>
 #include <ros/ros.h>
 #include <behaviortree_cpp/bt_factory.h>
-#include <server/hospital_server.h>
+#include <raw_explanation_server.h>
 #include <task/simple_task.h>
 #include <tf/transform_listener.h>
 #include <tree_nodes/simple_task_action_node.h>
@@ -161,7 +161,7 @@ int main(int argc, char* argv[]) {
     // priority_scheduler.enqueue(&escort_task_3);
     // priority_scheduler.enqueue(&escort_task_4);
 
-    HospitalServer hospital_server(&priority_scheduler);
+    RawExplanationServer raw_explanation_server(&priority_scheduler);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 

@@ -1,5 +1,5 @@
-#ifndef HOSPITALSERVER_H
-#define HOSPITALSERVER_H
+#ifndef RAW_EXPLANATION_SERVER_H
+#define RAW_EXPLANATION_SERVER_H
 
 #include <ros/node_handle.h>
 #include <task/abstract_task.h>
@@ -9,10 +9,10 @@
 #include "hospital_msgs/GetRawExplanation.h"
 #include "hospital_msgs/RawExplanation.h"
 
-class HospitalServer {
+class RawExplanationServer {
 private:
     ros::NodeHandle _node_handle;
-    ros::ServiceServer hospital_server;
+    ros::ServiceServer _raw_explanation_server;
 
     PriorityScheduler* _priority_scheduler;
 
@@ -30,7 +30,7 @@ private:
     hospital_msgs::NextTask next_task_msg();
 
 public:
-    HospitalServer(PriorityScheduler* priority_scheduler);
+    RawExplanationServer(PriorityScheduler* priority_scheduler);
 };
 
-#endif //HOSPITALSERVER_H
+#endif //RAW_EXPLANATION_SERVER_H

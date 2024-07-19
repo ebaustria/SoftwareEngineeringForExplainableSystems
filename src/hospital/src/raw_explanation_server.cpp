@@ -1,13 +1,13 @@
-#include "server/hospital_server.h"
+#include "raw_explanation_server.h"
 #include <core/json.hpp>
 
-HospitalServer::HospitalServer(PriorityScheduler* priority_scheduler) : _priority_scheduler(priority_scheduler) {
-    hospital_server = _node_handle.advertiseService("raw_explanation_service", &HospitalServer::handle_request, this);
+RawExplanationServer::RawExplanationServer(PriorityScheduler* priority_scheduler) : _priority_scheduler(priority_scheduler) {
+    _raw_explanation_server = _node_handle.advertiseService("raw_explanation_service", &RawExplanationServer::handle_request, this);
     ROS_INFO("Hospital-Server is ready!");
 }
 
 
-bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res) {
+bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res) {
     ROS_INFO("The following request was sent by the explainer server: ");
 
     RobotState* robot_state = KnowledgeBase::robot_state();
@@ -37,7 +37,7 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     return true;
 }
 
-PersonSharedPtr HospitalServer::current_assigner() {
+PersonSharedPtr RawExplanationServer::current_assigner() {
     AbstractTask* task = _priority_scheduler->top();
     assert(task != 0);
 
@@ -48,7 +48,7 @@ PersonSharedPtr HospitalServer::current_assigner() {
 }
 
 // TODO Maybe these methods should be moved to PriorityQueue.
-hospital_msgs::CurrentTask HospitalServer::current_task_msg() {
+hospital_msgs::CurrentTask RawExplanationServer::current_task_msg() {
     hospital_msgs::CurrentTask current_task_msg;
 
     if (_priority_scheduler->is_empty()) {
@@ -70,7 +70,7 @@ hospital_msgs::CurrentTask HospitalServer::current_task_msg() {
     return current_task_msg;
 }
 
-hospital_msgs::LastTask HospitalServer::last_task_msg() {
+hospital_msgs::LastTask RawExplanationServer::last_task_msg() {
     hospital_msgs::LastTask last_task_msg;
 
     if (_priority_scheduler->history().empty()) {
@@ -92,7 +92,7 @@ hospital_msgs::LastTask HospitalServer::last_task_msg() {
     return last_task_msg;
 }
 
-hospital_msgs::NextTask HospitalServer::next_task_msg() {
+hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
     hospital_msgs::NextTask next_task_msg;
 
     if (_priority_scheduler->size() < 2) {
