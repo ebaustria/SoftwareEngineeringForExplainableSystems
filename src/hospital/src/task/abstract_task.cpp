@@ -3,7 +3,7 @@
 #include <rosconsole/macros_generated.h>
 #include <scheduler/priority_scheduler.h>
 
-AbstractTask::AbstractTask(Person* assigner, const char* name, BehaviorTreeFactory* factory) : _assigner(assigner), _name(name), _factory(factory) {
+AbstractTask::AbstractTask(PersonSharedPtr assigner, const char* name, BehaviorTreeFactory* factory) : _assigner(assigner), _name(name), _factory(factory) {
     _tree = _factory->createTree(name);
 }
 
@@ -33,7 +33,7 @@ ros::Time AbstractTask::queue_time() const {
     return _queue_time;
 }
 
-Person* AbstractTask::assigner() {
+PersonSharedPtr AbstractTask::assigner() {
     return _assigner;
 }
 

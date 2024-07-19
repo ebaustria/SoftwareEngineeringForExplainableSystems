@@ -13,7 +13,7 @@ class CheckPatientRegistration : public ConditionNode {
 public:
     CheckPatientRegistration(const std::string& name, const NodeConfiguration& config);
 
-    NodeStatus check_registration(uint8_t id);
+    NodeStatus check_registration(int id);
     NodeStatus tick() override;
 
     static PortsList providedPorts();

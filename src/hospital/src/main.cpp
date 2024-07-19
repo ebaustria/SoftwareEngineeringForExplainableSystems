@@ -7,6 +7,7 @@
 #include <tf/transform_listener.h>
 #include <tree_nodes/simple_task_action_node.h>
 
+#include "hospital_msgs/GetExplainee.h"
 #include "gazebo_msgs/ModelStates.h"
 #include "core/nav_utils.h"
 #include "core/tree_loader.h"
@@ -100,6 +101,13 @@ void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr curre
     }
 }
 
+bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_msgs::GetExplainee::Response& res) {
+    PersonSharedPtr person = KnowledgeBase::find_person(req.uid);
+    res.explainee.id = person->id;
+    res.explainee.role = person->role;
+    return true;
+}
+
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
@@ -109,6 +117,7 @@ int main(int argc, char* argv[]) {
     ros::Subscriber gazebo_model_sub = nh.subscribe<gazebo_msgs::ModelStates>("gazebo/model_states", 1000, [&model_states](const gazebo_msgs::ModelStates::ConstPtr& msg) {
         model_states = std::move(msg);
     });
+    ros::ServiceServer explainee_server = nh.advertiseService("get_explainee_service", get_explainee_callback);
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
     initialize_knowledge_base(nh, current_pos, model_states);

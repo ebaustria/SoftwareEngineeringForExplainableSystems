@@ -12,7 +12,7 @@ class PriorityScheduler;
 
 class AbstractTask {
 public:
-    AbstractTask(Person* assigner, const char* name, BehaviorTreeFactory* factory);
+    AbstractTask(PersonSharedPtr assigner, const char* name, BehaviorTreeFactory* factory);
 
     virtual ~AbstractTask();
 
@@ -29,14 +29,14 @@ public:
     void init_queue_time();
     ros::Time queue_time() const;
 
-    Person* assigner();
+    PersonSharedPtr assigner();
 
     Blackboard::Ptr blackboard();
 private:
     BehaviorTreeFactory* _factory;
     std::string _description;
     ros::Time _queue_time;
-    Person* _assigner;
+    PersonSharedPtr _assigner;
 
 protected:
     Tree _tree;

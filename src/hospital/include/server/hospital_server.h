@@ -24,7 +24,7 @@ private:
      * @return false, otherwise
      */
     bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
-    Person* current_assigner();
+    PersonSharedPtr current_assigner();
     hospital_msgs::CurrentTask current_task_msg();
     hospital_msgs::LastTask last_task_msg();
     hospital_msgs::NextTask next_task_msg();

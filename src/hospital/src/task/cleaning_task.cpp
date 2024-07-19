@@ -1,14 +1,14 @@
 #include "task/cleaning_task.h"
 
 
-CleaningTask::CleaningTask(Person* assigner, const char* name, uint8_t room_id, BehaviorTreeFactory* factory) : MovementTask(assigner, name, room_id, factory) {
+CleaningTask::CleaningTask(PersonSharedPtr assigner, const char* name, int room_id, BehaviorTreeFactory* factory) : MovementTask(assigner, name, room_id, factory) {
     set_blackboard_values();
     _priority = Priority::MEDIUM;
 }
 
 void CleaningTask::set_blackboard_values() {
     Blackboard::Ptr blackboard = this->blackboard();
-    Room* room = KnowledgeBase::find_room(_goal_id);
+    RoomSharedPtr room = KnowledgeBase::find_room(_goal_id);
     PoseSharedPtr robot_pose = KnowledgeBase::robot_pose();
     geometry_msgs::Point point = robot_pose->pose.position;
     std::string current_pos_str = std::to_string(point.x) + ";" + std::to_string(point.y) + ";" + std::to_string(point.z);

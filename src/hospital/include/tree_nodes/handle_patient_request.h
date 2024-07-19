@@ -14,7 +14,7 @@ class HandlePatientRequest : public SyncActionNode {
 public:
     HandlePatientRequest(const std::string& name, const NodeConfiguration& config);
 
-    void send_output(RobotState& state, uint8_t id);
+    void send_output(RobotState& state, int id);
 
     NodeStatus tick() override;
 

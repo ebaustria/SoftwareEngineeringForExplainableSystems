@@ -10,11 +10,11 @@
 
 class MovementTask : public AbstractTask {
 public:
-    MovementTask(Person* assigner, const char* name, uint8_t goal_id, BehaviorTreeFactory* factory);
+    MovementTask(PersonSharedPtr assigner, const char* name, int goal_id, BehaviorTreeFactory* factory);
 protected:
     virtual void set_blackboard_values() = 0;
 
-    uint8_t _goal_id;
+    int _goal_id;
 };
 
 #endif //MOVEMENT_TASK_H

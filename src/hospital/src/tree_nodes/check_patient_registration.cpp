@@ -2,7 +2,7 @@
 
 CheckPatientRegistration::CheckPatientRegistration(const std::string& name, const NodeConfiguration& config) : ConditionNode(name, config) {}
 
-NodeStatus CheckPatientRegistration::check_registration(uint8_t id) {
+NodeStatus CheckPatientRegistration::check_registration(int id) {
     if (auto iter = patients.find(id); iter != patients.end()) {
         std::cout << "Patient with ID '" << id << "' was found." << std::endl;
         return NodeStatus::SUCCESS;
@@ -13,10 +13,10 @@ NodeStatus CheckPatientRegistration::check_registration(uint8_t id) {
 }
 
 NodeStatus CheckPatientRegistration::tick() {
-    uint8_t patient_container{};
+    int patient_container{};
     KnowledgeBase::set_current_subtask(this);
 
-    if (!getInput<uint8_t>("patient", patient_container)) {
+    if (!getInput<int>("patient", patient_container)) {
         return NodeStatus::FAILURE;
     }
 
@@ -24,5 +24,5 @@ NodeStatus CheckPatientRegistration::tick() {
 }
 
 PortsList CheckPatientRegistration::providedPorts() {
-    return{ InputPort<uint8_t>("patient") };
+    return{ InputPort<int>("patient") };
 }

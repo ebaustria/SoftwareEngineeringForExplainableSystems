@@ -19,9 +19,9 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     // TODO Consider adding more checks here.
     subtask.name = robot_state->current_subtask.name;
     subtask.path = robot_state->current_subtask.path;
-    subtask.type = static_cast<uint8_t>(robot_state->current_subtask.type);
+    subtask.type = static_cast<int>(robot_state->current_subtask.type);
     subtask.uid = robot_state->current_subtask.uid;
-    Person* assigner = current_assigner();
+    PersonSharedPtr assigner = current_assigner();
     subtask.assigner.id = assigner->id;
     subtask.assigner.role = assigner->role;
 
@@ -37,11 +37,11 @@ bool HospitalServer::handle_request(hospital_msgs::GetRawExplanation::Request &r
     return true;
 }
 
-Person* HospitalServer::current_assigner() {
+PersonSharedPtr HospitalServer::current_assigner() {
     AbstractTask* task = _priority_scheduler->top();
     assert(task != 0);
 
-    Person* assigner = task->assigner();
+    PersonSharedPtr assigner = task->assigner();
     assert(assigner != 0);
 
     return assigner;
@@ -61,7 +61,7 @@ hospital_msgs::CurrentTask HospitalServer::current_task_msg() {
     AbstractTask* task = _priority_scheduler->top();
     assert(task != 0);
 
-    Person* assigner = task->assigner();
+    PersonSharedPtr assigner = task->assigner();
     assert(assigner != 0);
 
     current_task_msg.name = task->name();
@@ -83,7 +83,7 @@ hospital_msgs::LastTask HospitalServer::last_task_msg() {
     HistoryTask* last_task = _priority_scheduler->history().at(0);
     assert(last_task != 0);
 
-    Person* assigner = last_task->assigner;
+    PersonSharedPtr assigner = last_task->assigner;
     assert(assigner != 0);
 
     last_task_msg.name = last_task->name;
@@ -105,7 +105,7 @@ hospital_msgs::NextTask HospitalServer::next_task_msg() {
     AbstractTask* next_task = _priority_scheduler->index(1);
     assert(next_task != 0);
 
-    Person* assigner = next_task->assigner();
+    PersonSharedPtr assigner = next_task->assigner();
     assert(assigner != 0);
 
     next_task_msg.name = next_task->name();
