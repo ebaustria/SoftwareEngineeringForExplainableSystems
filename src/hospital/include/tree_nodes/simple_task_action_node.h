@@ -1,7 +1,7 @@
 #ifndef SIMPLEACTIONNODE_H
 #define SIMPLEACTIONNODE_H
 #include <behaviortree_cpp/action_node.h>
-#include "core/knowledge_base.h"
+#include "knowledge_base/knowledge_base.h"
 
 
 class SimpleTaskActionNode : public BT::SyncActionNode {

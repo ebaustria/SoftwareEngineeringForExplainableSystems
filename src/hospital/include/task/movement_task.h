@@ -6,7 +6,6 @@
 #include "core/tree_node_utils.h"
 #include "core/nav_utils.h"
 #include "task/abstract_task.h"
-#include "scheduler/priority.h"
 
 class MovementTask : public AbstractTask {
 public:

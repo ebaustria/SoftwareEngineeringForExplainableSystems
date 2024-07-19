@@ -1,0 +1,49 @@
+#ifndef ROBOT_STATE_H
+#define ROBOT_STATE_H
+
+#include <string>
+#include <behaviortree_cpp/bt_factory.h>
+#include <knowledge_base/kb_types.h>
+#include <task/abstract_task.h>
+
+struct Subtask {
+    uint16_t uid;
+    std::string name;
+    std::string path;
+    NodeType type;
+};
+
+struct FailedTask {
+    std::string task_name;
+    std::string failure_reason;
+    Priority priority;
+    PersonSharedPtr assigner;
+};
+
+class RobotState {
+public:
+    void init(Scenario scenario, PoseSharedPtr pose);
+    AbstractTask* current_task();
+    void set_current_task(AbstractTask* current_task);
+    void snacks(int s);
+    void meds(int m);
+    void cleaning_supplies(int cs);
+    void current_subtask(Subtask& subtask);
+    void set_last_failure(FailureReason reason);
+    int snacks();
+    int meds();
+    int cleaning_supplies();
+    PoseSharedPtr current_pose();
+    Subtask current_subtask();
+    FailedTask last_failure();
+
+private:
+    int _snacks, _meds, _cleaning_supplies;
+    inline static FailureExplanations _failure_explanations;
+    FailedTask _last_failure;
+    PoseSharedPtr _current_pose;
+    Subtask _current_subtask;
+    AbstractTask* _current_task;
+};
+
+#endif//ROBOT_STATE_H

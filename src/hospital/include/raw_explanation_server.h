@@ -3,7 +3,8 @@
 
 #include <ros/node_handle.h>
 #include <task/abstract_task.h>
-#include "core/knowledge_base.h"
+#include "knowledge_base/kb_types.h"
+#include "knowledge_base/knowledge_base.h"
 #include "scheduler/priority_scheduler.h"
 
 #include "hospital_msgs/GetRawExplanation.h"

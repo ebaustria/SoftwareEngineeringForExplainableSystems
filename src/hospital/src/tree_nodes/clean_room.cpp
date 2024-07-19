@@ -19,17 +19,19 @@ NodeStatus CleanRoom::tick() {
     }
 
     if (is_dirty) {
-        if (state.cleaning_supplies > 0) {
+        int cleaning_supplies = state.cleaning_supplies();
+        if (cleaning_supplies > 0) {
             ROS_INFO("Commencing cleaning.");
             long_sleep();
-            --state.cleaning_supplies;
+            --cleaning_supplies;
+            state.cleaning_supplies(cleaning_supplies);
             bool is_dirty = false;
             KnowledgeBase::update_state(state, room, is_dirty);
             ROS_INFO("Room cleaning successful.");
             return NodeStatus::SUCCESS;
         }
-        ROS_ERROR("Failed to clean room. cleaning_supplies: %d", state.cleaning_supplies);
-        KnowledgeBase::set_failure_reason(FailureReason::no_cleaning_supplies);
+        ROS_ERROR("Failed to clean room. cleaning_supplies: %d", cleaning_supplies);
+        KnowledgeBase::set_last_failure(FailureReason::no_cleaning_supplies);
         return NodeStatus::FAILURE;
     }
 

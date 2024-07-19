@@ -1,7 +1,8 @@
 #ifndef CHECK_PATIENT_TASK_H
 #define CHECK_PATIENT_TASK_H
 
-#include "core/knowledge_base.h"
+#include "knowledge_base/kb_types.h"
+#include "knowledge_base/hospital_state.h"
 #include "core/nav_utils.h"
 #include "task/movement_task.h"
 

@@ -3,7 +3,7 @@
 
 #include "core/tree_node_utils.h"
 #include "core/nav_utils.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/kb_types.h"
 #include <string>
 #include "task/movement_task.h"
 

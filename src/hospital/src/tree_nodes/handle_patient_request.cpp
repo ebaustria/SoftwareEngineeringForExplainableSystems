@@ -28,30 +28,34 @@ NodeStatus HandlePatientRequest::tick() {
     }
 
     if (request == PatientRequest::snack) {
-        if (state.snacks > 0) {
+        int snacks = state.snacks();
+        if (snacks > 0) {
             ROS_INFO("Dispensing snack.");
             short_sleep();
-            --state.snacks;
+            --snacks;
+            state.snacks(snacks);
             send_output(state, patient_id);
             ROS_INFO("Finished providing snack to patient.");
             return NodeStatus::SUCCESS;
         }
-        ROS_ERROR("Unable to provide patient with assistance! Snacks: %d", state.snacks);
-        KnowledgeBase::set_failure_reason(FailureReason::no_snacks);
+        ROS_ERROR("Unable to provide patient with assistance! Snacks: %d", snacks);
+        KnowledgeBase::set_last_failure(FailureReason::no_snacks);
         return NodeStatus::FAILURE;
     }
 
     if (request == PatientRequest::medication) {
-        if (state.meds > 0) {
+        int meds = state.meds();
+        if (meds > 0) {
             ROS_INFO("Dispensing medication.");
             short_sleep();
-            --state.meds;
+            --meds;
+            state.meds(meds);
             send_output(state, patient_id);
             ROS_INFO("Finished providing medication to patient.");
             return NodeStatus::SUCCESS;
         }
-        ROS_ERROR("Unable to provide patient with assistance! Meds: %d", state.meds);
-        KnowledgeBase::set_failure_reason(FailureReason::no_medication);
+        ROS_ERROR("Unable to provide patient with assistance! Meds: %d", meds);
+        KnowledgeBase::set_last_failure(FailureReason::no_medication);
         return NodeStatus::FAILURE;
     }
 

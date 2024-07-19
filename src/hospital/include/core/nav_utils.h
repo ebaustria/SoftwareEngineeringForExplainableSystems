@@ -4,7 +4,7 @@
 #include <tuple>
 #include <ros/ros.h>
 #include "tf/transform_listener.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/knowledge_base.h"
 #include "geometry_msgs/Quaternion.h"
 
 class NavUtil {

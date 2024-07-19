@@ -8,7 +8,7 @@ NodeStatus CheckPatientRegistration::check_registration(int id) {
         return NodeStatus::SUCCESS;
     }
     std::cout << "No patient found with ID '" << id << "'!" << std::endl;
-    KnowledgeBase::set_failure_reason(FailureReason::nonexistent_patient);
+    KnowledgeBase::set_last_failure(FailureReason::nonexistent_patient);
     return NodeStatus::FAILURE;
 }
 

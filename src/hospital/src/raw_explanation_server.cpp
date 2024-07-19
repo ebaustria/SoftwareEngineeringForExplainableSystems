@@ -17,17 +17,19 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
     assert(robot_state != 0);
 
     // TODO Consider adding more checks here.
-    subtask.name = robot_state->current_subtask.name;
-    subtask.path = robot_state->current_subtask.path;
-    subtask.type = static_cast<int>(robot_state->current_subtask.type);
-    subtask.uid = robot_state->current_subtask.uid;
+    Subtask current_subtask = robot_state->current_subtask();
+    subtask.name = current_subtask.name;
+    subtask.path = current_subtask.path;
+    subtask.type = static_cast<int>(current_subtask.type);
+    subtask.uid = current_subtask.uid;
+
     PersonSharedPtr assigner = current_assigner();
     subtask.assigner.id = assigner->id;
     subtask.assigner.role = assigner->role;
 
     raw_explanation.subtask = subtask;
-    raw_explanation.current_pose = *robot_state->current_pose;
-    raw_explanation.failure_reason = robot_state->failure_reason;
+    raw_explanation.current_pose = *robot_state->current_pose();
+    raw_explanation.failure_reason = robot_state->last_failure().task_name;
     raw_explanation.current_task = current_task_msg();
     raw_explanation.last_task = last_task_msg();
     raw_explanation.next_task = next_task_msg();
@@ -38,7 +40,7 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
 }
 
 PersonSharedPtr RawExplanationServer::current_assigner() {
-    AbstractTask* task = _priority_scheduler->top();
+    AbstractTask* task = KnowledgeBase::robot_state()->current_task();
     assert(task != 0);
 
     PersonSharedPtr assigner = task->assigner();
@@ -58,7 +60,7 @@ hospital_msgs::CurrentTask RawExplanationServer::current_task_msg() {
         return current_task_msg;
     }
 
-    AbstractTask* task = _priority_scheduler->top();
+    AbstractTask* task = KnowledgeBase::robot_state()->current_task();
     assert(task != 0);
 
     PersonSharedPtr assigner = task->assigner();
