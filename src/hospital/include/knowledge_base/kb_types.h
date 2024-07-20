@@ -29,7 +29,7 @@ enum FailureReason {
     nonexistent_patient = 6
 };
 
-enum Role { visitor, patient, medical_professional };
+enum Role { invalid = -1, visitor, patient, medical_professional };
 
 struct Position3D {
     double x, y, z;

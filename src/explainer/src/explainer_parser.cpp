@@ -1,13 +1,15 @@
 #include "ros/ros.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/knowledge_base.h"
 #include "hospital_msgs/RawExplanation.h"
 #include "hospital_msgs/GetParsedExplanation.h"
 #include "hospital_msgs/GetRawExplanation.h"
 #include "hospital_msgs/GetExplainee.h"
+#include "hospital_msgs/FailedTask.h"
 
 using hospital_msgs::GetRawExplanation;
 using hospital_msgs::GetParsedExplanation;
 using hospital_msgs::GetExplainee;
+using hospital_msgs::FailedTask;
 typedef GetParsedExplanation::Request ParsedExpRequest;
 typedef GetParsedExplanation::Response ParsedExpResponse;
 
@@ -225,22 +227,23 @@ std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_ex
     std::string parsed_explanation;
     hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
+    FailedTask failed_task = raw_explanation.failed_task;
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
-        if (raw_explanation.failure_reason.empty()) {
+        if (failed_task.assigner.role == Role::invalid) {
             parsed_explanation
             .append("No failure has been registered yet");
 
         } else {
             parsed_explanation
             .append("The most recent reason for failure is as follows: ")
-            .append(raw_explanation.failure_reason).append(".");
+            .append(failed_task.reason).append(".");
         }
 
     } else if (role == Role::patient) {
         // Patient
-        if (raw_explanation.failure_reason.empty()) {
+        if (failed_task.assigner.role == Role::invalid) {
             parsed_explanation
             .append("Dear Patient, ")
             .append("\n")
@@ -255,7 +258,7 @@ std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_ex
             .append("\n")
             .append("This is likely because of the following Reason: ")
             .append("\n")
-            .append(raw_explanation.failure_reason).append(".")
+            .append(failed_task.reason).append(".")
             .append("\n")
             .append("A nurse is already informed and will take care of the problem.")
             .append("\n")

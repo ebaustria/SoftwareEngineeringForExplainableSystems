@@ -29,7 +29,7 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
 
     raw_explanation.subtask = subtask;
     raw_explanation.current_pose = *robot_state->current_pose();
-    raw_explanation.failure_reason = robot_state->last_failure().task_name;
+    raw_explanation.failed_task = failed_task_msg();
     raw_explanation.current_task = current_task_msg();
     raw_explanation.last_task = last_task_msg();
     raw_explanation.next_task = next_task_msg();
@@ -47,6 +47,27 @@ PersonSharedPtr RawExplanationServer::current_assigner() {
     assert(assigner != 0);
 
     return assigner;
+}
+
+hospital_msgs::FailedTask RawExplanationServer::failed_task_msg() {
+    hospital_msgs::FailedTask failed_task_msg;
+    RobotState* robot_state = KnowledgeBase::robot_state();
+    FailedTask failed_task = robot_state->last_failure();
+
+    failed_task_msg.task_name = failed_task.task_name;
+    failed_task_msg.reason = failed_task.failure_reason;
+    failed_task_msg.priority = failed_task.priority;
+
+    if (!failed_task.assigner) {
+        failed_task_msg.assigner.id = -1;
+        failed_task_msg.assigner.role = Role::invalid;
+        return failed_task_msg;
+    }
+
+    failed_task_msg.assigner.id = failed_task.assigner->id;
+    failed_task_msg.assigner.role = failed_task.assigner->role;
+
+    return failed_task_msg;
 }
 
 // TODO Maybe these methods should be moved to PriorityQueue.

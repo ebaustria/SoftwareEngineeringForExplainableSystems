@@ -5,6 +5,7 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <knowledge_base/kb_types.h>
 #include <task/abstract_task.h>
+#include <memory>
 
 struct Subtask {
     uint16_t uid;
@@ -38,9 +39,13 @@ public:
     FailedTask last_failure();
 
 private:
+    inline static std::string empty_string;
+    inline static PersonSharedPtr empty_ptr = nullptr;
+    inline static Priority idle = Priority::IDLE;
+
     int _snacks, _meds, _cleaning_supplies;
     inline static FailureExplanations _failure_explanations;
-    FailedTask _last_failure;
+    FailedTask _last_failure{ empty_string, empty_string, Priority::IDLE, nullptr };
     PoseSharedPtr _current_pose;
     Subtask _current_subtask;
     AbstractTask* _current_task;
