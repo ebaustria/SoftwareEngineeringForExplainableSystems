@@ -19,37 +19,35 @@ std::string LastTaskParser::build_doctor_explanation() {
     return parsed_explanation;
 }
 
-std::string LastTaskParser::build_patient_explanation() {
+std::string LastTaskParser::detailed_patient_explanation() {
+    return std::string("Not implemented!");
+}
+
+std::string LastTaskParser::general_patient_explanation() {
     std::string parsed_explanation;
 
-    if (_matching_id) {
-        // Detailed explanation
-    } else {
-        // Vague explanation
-        parsed_explanation
-        .append("Dear Patient, ")
-        .append("the last thing I did was: ").append(_last_task.name)
-        .append("\n")
-        .append("Can I help you with something else?");
-    }
+    parsed_explanation
+    .append("Dear Patient, ")
+    .append("the last thing I did was: ").append(_last_task.name)
+    .append("\n")
+    .append("Can I help you with something else?");
 
     return parsed_explanation;
 }
 
-std::string LastTaskParser::build_visitor_explanation() {
+std::string LastTaskParser::detailed_visitor_explanation() {
+    return std::string("Not implemented!");
+}
+
+std::string LastTaskParser::general_visitor_explanation() {
     std::string parsed_explanation;
 
-    if (_matching_id) {
-        // Detailed explanation
-    } else {
-        // Vague explanation
-        parsed_explanation
-        .append("Dear Visitor, ")
-        .append("\n")
-        .append("I'm sorry, but I am not allowed to provide this information.")
-        .append("\n")
-        .append("May I help in another way?");
-    }
+    parsed_explanation
+    .append("Dear Visitor, ")
+    .append("\n")
+    .append("I'm sorry, but I am not allowed to provide this information.")
+    .append("\n")
+    .append("May I help in another way?");
 
     return parsed_explanation;
 }

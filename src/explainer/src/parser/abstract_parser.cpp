@@ -8,7 +8,13 @@ std::string AbstractParser::build_explanation() {
         return build_doctor_explanation();
     }
     if (_explainee.role == Role::patient) {
-        return build_patient_explanation();
+        if (_matching_id) {
+            return detailed_patient_explanation();
+        }
+        return general_patient_explanation();
     }
-    return build_visitor_explanation();
+    if (_matching_id) {
+        return detailed_visitor_explanation();
+    }
+    return general_visitor_explanation();
 }

@@ -9,8 +9,12 @@ class FailureCauseParser : public AbstractParser {
 private:
     void setup() override;
     std::string build_doctor_explanation() override;
-    std::string build_patient_explanation() override;
-    std::string build_visitor_explanation() override;
+    virtual std::string detailed_patient_explanation() override;
+    virtual std::string general_patient_explanation() override;
+    virtual std::string detailed_visitor_explanation() override;
+    virtual std::string general_visitor_explanation() override;
+    std::string no_failure_patient_explanation();
+    std::string no_failure_visitor_explanation();
 
     hospital_msgs::RawExplanation _raw_explanation;
     hospital_msgs::FailedTask _failed_task;

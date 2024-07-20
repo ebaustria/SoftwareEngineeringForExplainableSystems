@@ -26,38 +26,35 @@ std::string CurrentTaskParser::build_doctor_explanation() {
     return parsed_explanation;
 }
 
-std::string CurrentTaskParser::build_patient_explanation() {
+std::string CurrentTaskParser::detailed_patient_explanation() {
+    return std::string("Not implemented!");
+}
+
+std::string CurrentTaskParser::general_patient_explanation() {
     std::string parsed_explanation;
 
-    if (_matching_id) {
-        // Detailed explanation
-    } else {
-        // Vague explanation
-        parsed_explanation
-        .append("Dear Patient, ")
-        .append("currently I am doing the task: ").append(_raw_explanation.current_task.name)
-        .append("\n")
-        .append("Do you need anything else?");
-    }
+    parsed_explanation
+    .append("Dear Patient, ")
+    .append("currently I am doing the task: ").append(_raw_explanation.current_task.name)
+    .append("\n")
+    .append("Do you need anything else?");
 
     return parsed_explanation;
 }
 
-std::string CurrentTaskParser::build_visitor_explanation() {
+std::string CurrentTaskParser::detailed_visitor_explanation() {
+    return std::string("Not implemented!");
+}
+
+std::string CurrentTaskParser::general_visitor_explanation() {
     std::string parsed_explanation;
 
-    if (_matching_id) {
-        // Detailed explanation
-    } else {
-        // Vague explanation
-        // Visitor, Default in case of unknown permission type
-        parsed_explanation
-        .append("Dear Visitor, ")
-        .append("\n")
-        .append("I'm sorry, but I am not allowed to provide this information.")
-        .append("\n")
-        .append("May I help in another way?");
-    }
+    parsed_explanation
+    .append("Dear Visitor, ")
+    .append("\n")
+    .append("I'm sorry, but I am not allowed to provide this information.")
+    .append("\n")
+    .append("May I help in another way?");
 
     return parsed_explanation;
 }
