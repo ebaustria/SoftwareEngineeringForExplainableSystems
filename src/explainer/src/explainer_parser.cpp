@@ -4,6 +4,7 @@
 #include "parser/last_task_parser.h"
 #include "parser/next_task_parser.h"
 #include "parser/subtask_parser.h"
+#include "parser/failure_cause_parser.h"
 #include "hospital_msgs/RawExplanation.h"
 #include "hospital_msgs/GetParsedExplanation.h"
 #include "hospital_msgs/GetRawExplanation.h"
@@ -27,65 +28,6 @@ hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_exp
     }
 
     return fetched_explainee;
-}
-
-std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, int uid, hospital_msgs::Person& explainee) {
-    std::string parsed_explanation;
-    hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
-    hospital_msgs::Subtask subtask = raw_explanation.subtask;
-    geometry_msgs::PoseStamped current_pose = raw_explanation.current_pose;
-    int role = explainee.role;
-    bool matching_id = explainee.id == current_task.assigner.id;
-
-    if (role == Role::medical_professional) {
-        // Doctor, Nurse
-        parsed_explanation
-        .append("I'm currently doing the task: ").append(current_task.name)
-        .append(" and to fulfill it I have the subgoal: ").append(subtask.name).append(" with ")
-        .append("\n")
-        .append("ID: ").append(std::to_string(subtask.uid)).append(" and ")
-        .append("\n")
-        .append("Path: ").append(subtask.path).append(" and ")
-        .append("\n")
-        .append("Type: ").append(std::to_string(subtask.type)).append(".")
-        .append("\n")
-        .append("If you need anything, this is my current location: ")
-        .append("\n")
-        .append("X-Coord: " + std::to_string(current_pose.pose.position.x))
-        .append("\n")
-        .append("Y-Coord: " + std::to_string(current_pose.pose.position.y))
-        .append("\n")
-        .append("Z-Coord: " + std::to_string(current_pose.pose.position.z));
-
-    } else if (role == Role::patient) {
-        if (matching_id) {
-            // Detailed explanation
-        } else {
-            // Vague explanation
-            // Patient
-            parsed_explanation
-            .append("Dear Patient, ")
-            .append("to fulfill my current task: ").append(current_task.name).append(", ")
-            .append("\n")
-            .append("I am currently doing: ").append(subtask.name);
-        }
-
-    } else {
-        if (matching_id) {
-            // Detailed explanation
-        } else {
-            // Visitor, Default in case of unknown permission type
-            // Vague explanation
-            parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
-            .append("I'm sorry, but I am not allowed to provide this information.")
-            .append("\n")
-            .append("May I help in another way?");
-        }
-    }
-
-    return parsed_explanation;
 }
 
 // TODO Fix this method
@@ -169,6 +111,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
     LastTaskParser last_task_parser(explainee, raw_explanation.last_task);
     NextTaskParser next_task_parser(explainee, raw_explanation.next_task);
     SubtaskParser subtask_parser(explainee, raw_explanation);
+    FailureCauseParser failure_cause_parser(explainee, raw_explanation);
 
     // Parsing
     switch(req.request_type) {
@@ -186,7 +129,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
         break;
         case 5:
             // TODO: 4 not implemented!
-            res.parsed_explanation = parse_cause_of_failure_request(raw_explanation, req.uid, explainee);
+            res.parsed_explanation = failure_cause_parser.build_explanation();
         break;
         default:
             std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
