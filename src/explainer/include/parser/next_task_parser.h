@@ -3,7 +3,7 @@
 
 #include <string>
 #include "hospital_msgs/NextTask.h"
-#include "abstract_parser.h"
+#include "parser/abstract_parser.h"
 
 class NextTaskParser : public AbstractParser {
 private:

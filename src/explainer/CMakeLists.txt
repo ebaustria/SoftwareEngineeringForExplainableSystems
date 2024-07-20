@@ -77,19 +77,19 @@ include_directories(
 #   src/${PROJECT_NAME}/explainer.cpp
 # )
 
-add_library(abstract_parser src/abstract_parser.cpp)
+add_library(abstract_parser src/parser/abstract_parser.cpp)
 target_link_libraries(abstract_parser ${catkin_LIBRARIES})
 
-add_library(current_task_parser src/current_task_parser.cpp)
+add_library(current_task_parser src/parser/current_task_parser.cpp)
 target_link_libraries(current_task_parser abstract_parser ${catkin_LIBRARIES})
 
-add_library(last_task_parser src/last_task_parser.cpp)
+add_library(last_task_parser src/parser/last_task_parser.cpp)
 target_link_libraries(last_task_parser abstract_parser ${catkin_LIBRARIES})
 
-add_library(next_task_parser src/next_task_parser.cpp)
+add_library(next_task_parser src/parser/next_task_parser.cpp)
 target_link_libraries(next_task_parser abstract_parser ${catkin_LIBRARIES})
 
-add_library(subtask_parser src/subtask_parser.cpp)
+add_library(subtask_parser src/parser/subtask_parser.cpp)
 target_link_libraries(subtask_parser abstract_parser ${catkin_LIBRARIES})
 
 ########## Libraries
