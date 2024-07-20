@@ -3,7 +3,6 @@
 
 #include <string>
 #include "hospital_msgs/RawExplanation.h"
-#include "hospital_msgs/CurrentTask.h"
 #include "abstract_parser.h"
 
 class CurrentTaskParser : public AbstractParser {

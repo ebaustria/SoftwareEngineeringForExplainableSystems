@@ -2,8 +2,7 @@
 #define LAST_TASK_PARSER_H
 
 #include <string>
-#include "hospital_msgs/RawExplanation.h"
-#include "hospital_msgs/CurrentTask.h"
+#include "hospital_msgs/LastTask.h"
 #include "abstract_parser.h"
 
 class LastTaskParser : public AbstractParser {

@@ -2,8 +2,7 @@
 #define NEXT_TASK_PARSER_H
 
 #include <string>
-#include "hospital_msgs/RawExplanation.h"
-#include "hospital_msgs/CurrentTask.h"
+#include "hospital_msgs/NextTask.h"
 #include "abstract_parser.h"
 
 class NextTaskParser : public AbstractParser {

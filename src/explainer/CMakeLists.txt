@@ -89,13 +89,16 @@ target_link_libraries(last_task_parser abstract_parser ${catkin_LIBRARIES})
 add_library(next_task_parser src/next_task_parser.cpp)
 target_link_libraries(next_task_parser abstract_parser ${catkin_LIBRARIES})
 
+add_library(subtask_parser src/subtask_parser.cpp)
+target_link_libraries(subtask_parser abstract_parser ${catkin_LIBRARIES})
+
 ########## Libraries
 add_library(explainer_shell_lib src/explainer_shell.cpp)
 target_link_libraries(explainer_shell_lib ${catkin_LIBRARIES})
 
 ########## Executables
 add_executable(explainer_parser src/explainer_parser.cpp)
-target_link_libraries(explainer_parser abstract_parser current_task_parser last_task_parser next_task_parser ${catkin_LIBRARIES})
+target_link_libraries(explainer_parser abstract_parser current_task_parser last_task_parser next_task_parser subtask_parser ${catkin_LIBRARIES})
 
 add_executable(explainer_shell src/explainer_shell_main.cpp)
 target_link_libraries(explainer_shell ${catkin_LIBRARIES} explainer_shell_lib)

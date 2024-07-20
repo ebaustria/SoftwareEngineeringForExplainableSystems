@@ -3,6 +3,7 @@
 #include "current_task_parser.h"
 #include "last_task_parser.h"
 #include "next_task_parser.h"
+#include "subtask_parser.h"
 #include "hospital_msgs/RawExplanation.h"
 #include "hospital_msgs/GetParsedExplanation.h"
 #include "hospital_msgs/GetRawExplanation.h"
@@ -27,50 +28,6 @@ hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_exp
 
     return fetched_explainee;
 }
-
-/*
-std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, hospital_msgs::Person& explainee) {
-    std::string parsed_explanation;
-    hospital_msgs::LastTask last_task = raw_explanation.last_task;
-    int role = explainee.role;
-    bool matching_id = explainee.id == last_task.assigner.id;
-
-    if (role == Role::medical_professional) {
-        // Doctor, Nurse
-        parsed_explanation
-        .append("The last task I did was: ").append(last_task.name)
-        .append("\n")
-        .append("Are there any problems?");
-    } else if (role == Role::patient) {
-        if (matching_id) {
-            // Detailed explanation
-        } else {
-            // Vague explanation
-            // Patient
-            parsed_explanation
-            .append("Dear Patient, ")
-            .append("the last thing I did was: ").append(last_task.name)
-            .append("\n")
-            .append("Can I help you with something else?");
-        }
-    } else {
-        if (matching_id) {
-            // Detailed explanation
-        } else {
-            // Vague explanation
-            // Visitor, Default in case of unknown permission type
-            parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
-            .append("I'm sorry, but I am not allowed to provide this information.")
-            .append("\n")
-            .append("May I help in another way?");
-        }
-    }
-
-    return parsed_explanation;
-}
-*/
 
 std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, int uid, hospital_msgs::Person& explainee) {
     std::string parsed_explanation;
@@ -211,6 +168,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
     CurrentTaskParser current_task_parser(explainee, raw_explanation);
     LastTaskParser last_task_parser(explainee, raw_explanation.last_task);
     NextTaskParser next_task_parser(explainee, raw_explanation.next_task);
+    SubtaskParser subtask_parser(explainee, raw_explanation);
 
     // Parsing
     switch(req.request_type) {
@@ -224,7 +182,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
             res.parsed_explanation = next_task_parser.build_explanation();
             break;
         case 3:
-            res.parsed_explanation = parse_current_subtask(raw_explanation, req.uid, explainee);
+            res.parsed_explanation = subtask_parser.build_explanation();
         break;
         case 5:
             // TODO: 4 not implemented!
