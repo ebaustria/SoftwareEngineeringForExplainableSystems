@@ -1,4 +1,4 @@
-string failure_reason
+FailedTask failed_task
 CurrentTask current_task
 NextTask next_task
 LastTask last_task
