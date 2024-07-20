@@ -30,60 +30,6 @@ hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_exp
     return fetched_explainee;
 }
 
-// TODO Fix this method
-std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_explanation, int uid, hospital_msgs::Person& explainee) {
-    std::string parsed_explanation;
-    int role = explainee.role;
-    FailedTask failed_task = raw_explanation.failed_task;
-
-    if (role == Role::medical_professional) {
-        // Doctor, Nurse
-        if (failed_task.assigner.role == Role::invalid) {
-            parsed_explanation
-            .append("No failure has been registered yet");
-        } else {
-            parsed_explanation
-            .append("The most recent reason for failure is as follows: ")
-            .append(failed_task.reason).append(".");
-        }
-
-    } else if (role == Role::patient) {
-        // Patient
-        if (failed_task.assigner.role == Role::invalid) {
-            parsed_explanation
-            .append("Dear Patient, ")
-            .append("\n")
-            .append("No failure has been registered yet.")
-            .append("\n")
-            .append("Do you want something else?");
-
-        } else {
-            parsed_explanation
-            .append("Dear Patient, ")
-            .append("I'm sorry to inform you that the task failed.")
-            .append("\n")
-            .append("This is likely because of the following Reason: ")
-            .append("\n")
-            .append(failed_task.reason).append(".")
-            .append("\n")
-            .append("A nurse is already informed and will take care of the problem.")
-            .append("\n")
-            .append("Do you want something else?");
-        }
-
-    } else {
-        // Visitor, Default in case of unknown permission type
-        parsed_explanation
-        .append("Dear Visitor, ")
-        .append("\n")
-        .append("I'm sorry, but I am not allowed to provide this information.")
-        .append("\n")
-        .append("May I help in another way?");
-    }
-
-    return parsed_explanation;
-}
-
 GetRawExplanation send_raw_explanation_request(ros::ServiceClient& raw_explanation_client) {
     GetRawExplanation get_raw_explanation;
     std_msgs::Empty empty_msg;

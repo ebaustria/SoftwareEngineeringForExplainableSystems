@@ -13,6 +13,7 @@ private:
     std::string build_visitor_explanation() override;
 
     hospital_msgs::RawExplanation _raw_explanation;
+    hospital_msgs::FailedTask _failed_task;
 public:
     FailureCauseParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation);
 };
