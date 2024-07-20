@@ -1,6 +1,7 @@
 #include "ros/ros.h"
 #include "knowledge_base/knowledge_base.h"
 #include "current_task_parser.h"
+#include "last_task_parser.h"
 #include "next_task_parser.h"
 #include "hospital_msgs/RawExplanation.h"
 #include "hospital_msgs/GetParsedExplanation.h"
@@ -27,6 +28,7 @@ hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_exp
     return fetched_explainee;
 }
 
+/*
 std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, hospital_msgs::Person& explainee) {
     std::string parsed_explanation;
     hospital_msgs::LastTask last_task = raw_explanation.last_task;
@@ -68,6 +70,7 @@ std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanati
 
     return parsed_explanation;
 }
+*/
 
 std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, int uid, hospital_msgs::Person& explainee) {
     std::string parsed_explanation;
@@ -206,6 +209,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
     hospital_msgs::RawExplanation raw_explanation = get_raw_explanation.response.explanation;
 
     CurrentTaskParser current_task_parser(explainee, raw_explanation);
+    LastTaskParser last_task_parser(explainee, raw_explanation.last_task);
     NextTaskParser next_task_parser(explainee, raw_explanation.next_task);
 
     // Parsing
@@ -214,7 +218,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
             res.parsed_explanation = current_task_parser.build_explanation();
             break;
         case 1:
-            res.parsed_explanation = parse_last_task_request(raw_explanation, req.uid, explainee);
+            res.parsed_explanation = last_task_parser.build_explanation();
             break;
         case 2:
             res.parsed_explanation = next_task_parser.build_explanation();
