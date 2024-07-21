@@ -3,13 +3,13 @@
 void RobotState::init_scenario_a(PoseSharedPtr pose) {
     init_base(pose);
     _snacks = 1;
-    _meds = 1;
+    _meds = 0;
     _cleaning_supplies = 1;
 }
 
 void RobotState::init_scenario_b(PoseSharedPtr pose) {
     init_base(pose);
-    _snacks = 0;
+    _snacks = 3;
     _meds = 4;
     _cleaning_supplies = 2;
 }
