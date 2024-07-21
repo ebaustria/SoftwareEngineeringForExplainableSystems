@@ -1,2 +1,2 @@
-int8 id
-int8 role
+uint16 uid
+int16 role

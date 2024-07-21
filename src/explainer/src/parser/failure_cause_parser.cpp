@@ -1,8 +1,8 @@
 #include "parser/failure_cause_parser.h"
 
-FailureCauseParser::FailureCauseParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(_explainee), _raw_explanation(raw_explanation) {
+FailureCauseParser::FailureCauseParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
     _failed_task = _raw_explanation.failed_task;
-    _matching_id = _explainee.id == _failed_task.assigner.id;
+    _matching_id = _uid == _failed_task.assigner.uid;
 }
 
 void FailureCauseParser::setup() {
@@ -21,7 +21,7 @@ std::string FailureCauseParser::build_doctor_explanation() {
         .append("\tName: ").append(_failed_task.task_name).append("\n")
         .append("\tPriority: ").append(std::to_string(_failed_task.priority)).append("\n")
         .append("\tAssigner:\n")
-        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.id)).append("\n")
+        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.uid)).append("\n")
         .append("\t\tRole: ").append(std::to_string(_failed_task.assigner.role)).append("\n")
         .append("\tReason for failure: ").append(_failed_task.reason).append(".\n");
     }
@@ -40,7 +40,7 @@ std::string FailureCauseParser::detailed_patient_explanation() {
         .append("\tName: ").append(_failed_task.task_name).append("\n")
         .append("\tPriority: ").append(std::to_string(_failed_task.priority)).append("\n")
         .append("\tAssigner:\n")
-        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.id)).append("\n")
+        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.uid)).append("\n")
         .append("\t\tRole: ").append(std::to_string(_failed_task.assigner.role)).append("\n")
         .append("\tReason for failure: ").append(_failed_task.reason).append(".\n");
     }
@@ -76,7 +76,7 @@ std::string FailureCauseParser::detailed_visitor_explanation() {
         .append("\tName: ").append(_failed_task.task_name).append("\n")
         .append("\tPriority: ").append(std::to_string(_failed_task.priority)).append("\n")
         .append("\tAssigner:\n")
-        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.id)).append("\n")
+        .append("\t\tID: ").append(std::to_string(_failed_task.assigner.uid)).append("\n")
         .append("\t\tRole: ").append(std::to_string(_failed_task.assigner.role)).append("\n")
         .append("\tReason for failure: ").append(_failed_task.reason).append(".\n");
     }

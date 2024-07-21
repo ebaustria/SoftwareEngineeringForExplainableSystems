@@ -1,7 +1,7 @@
 #include "parser/last_task_parser.h"
 
-LastTaskParser::LastTaskParser(hospital_msgs::Person& explainee, hospital_msgs::LastTask& last_task) : AbstractParser(_explainee), _last_task(last_task) {
-    _matching_id = _explainee.id == _last_task.assigner.id;
+LastTaskParser::LastTaskParser(uint16_t uid, int16_t role, hospital_msgs::LastTask& last_task) : AbstractParser(uid, role), _last_task(last_task) {
+    _matching_id = _uid == _last_task.assigner.uid;
 }
 
 void LastTaskParser::setup() {

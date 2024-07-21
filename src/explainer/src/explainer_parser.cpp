@@ -18,13 +18,17 @@ using hospital_msgs::FailedTask;
 typedef GetParsedExplanation::Request ParsedExpRequest;
 typedef GetParsedExplanation::Response ParsedExpResponse;
 
-hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_explainee_client) {
+hospital_msgs::Person fetch_explainee(const uint16_t uid, ros::ServiceClient& get_explainee_client) {
     hospital_msgs::Person fetched_explainee;
     hospital_msgs::GetExplainee get_explainee;
     get_explainee.request.uid = uid;
     
+    ROS_INFO("Fetching explainee data from knowledge base");
     if (get_explainee_client.call(get_explainee)) {
         fetched_explainee = get_explainee.response.explainee;
+        ROS_INFO("Successfully fetched explainee data for person with ID %i and role %i", fetched_explainee.uid, fetched_explainee.role);
+    } else {
+        ROS_ERROR("An error occurred while trying to fetch the explainee data!");
     }
 
     return fetched_explainee;
@@ -53,11 +57,14 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
     hospital_msgs::Person explainee = fetch_explainee(req.uid, get_explainee_client);
     hospital_msgs::RawExplanation raw_explanation = get_raw_explanation.response.explanation;
 
-    CurrentTaskParser current_task_parser(explainee, raw_explanation);
-    LastTaskParser last_task_parser(explainee, raw_explanation.last_task);
-    NextTaskParser next_task_parser(explainee, raw_explanation.next_task);
-    SubtaskParser subtask_parser(explainee, raw_explanation);
-    FailureCauseParser failure_cause_parser(explainee, raw_explanation);
+    uint16_t uid = explainee.uid;
+    int16_t role = explainee.role;
+
+    CurrentTaskParser current_task_parser(uid, role, raw_explanation);
+    LastTaskParser last_task_parser(uid, role, raw_explanation.last_task);
+    NextTaskParser next_task_parser(uid, role, raw_explanation.next_task);
+    SubtaskParser subtask_parser(uid, role, raw_explanation);
+    FailureCauseParser failure_cause_parser(uid, role, raw_explanation);
 
     // Parsing
     switch(req.request_type) {

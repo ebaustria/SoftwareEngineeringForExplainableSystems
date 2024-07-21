@@ -8,7 +8,7 @@
 
 class CheckPatientTask : public MovementTask {
 public:
-    CheckPatientTask(PersonSharedPtr assigner, const char* name, int patient_id, BehaviorTreeFactory* factory);
+    CheckPatientTask(PersonSharedPtr assigner, const char* name, uint16_t patient_id, BehaviorTreeFactory* factory);
 
     void set_blackboard_values() override;
 };

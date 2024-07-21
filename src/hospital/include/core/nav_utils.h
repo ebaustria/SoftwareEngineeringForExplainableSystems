@@ -10,12 +10,12 @@
 class NavUtil {
 public:
     static std::string state_string(RobotState* state);
-    static int find_location_index(int location_id);
-    static std::tuple<int, int> find_location_indices(int start_id, int goal_id);
-    static std::string derive_position(int goal_id, int goal_index);
-    static std::string model_position_string(int goal_id, geometry_msgs::Point& point);
-    static std::string room_position_string(int goal_id);
-    static std::string orientation_string(int goal_id);
+    static int find_location_index(uint16_t location_id);
+    static std::tuple<int, int> find_location_indices(uint16_t start_id, uint16_t goal_id);
+    static std::string derive_position(uint16_t goal_id, int goal_index);
+    static std::string model_position_string(uint16_t goal_id, geometry_msgs::Point& point);
+    static std::string room_position_string(uint16_t goal_id);
+    static std::string orientation_string(uint16_t goal_id);
 };
 
 inline bool check_dim_proximity(double pos_dim, double goal_dim);

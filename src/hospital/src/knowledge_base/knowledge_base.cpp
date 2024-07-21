@@ -14,7 +14,7 @@ void KnowledgeBase::init(Scenario scenario, PoseSharedPtr pose, ModelsSharedPtr 
     HospitalState::init_scenario_b();
 }
 
-PersonSharedPtr KnowledgeBase::find_person(int id) {
+PersonSharedPtr KnowledgeBase::find_person(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
 
     PersonSharedPtr person = std::dynamic_pointer_cast<Person>(entity);
@@ -23,7 +23,7 @@ PersonSharedPtr KnowledgeBase::find_person(int id) {
     return person;
 }
 
-PatientSharedPtr KnowledgeBase::find_patient(int id) {
+PatientSharedPtr KnowledgeBase::find_patient(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
     PatientSharedPtr patient = std::dynamic_pointer_cast<Patient>(entity);
 
@@ -32,11 +32,11 @@ PatientSharedPtr KnowledgeBase::find_patient(int id) {
     return patient;
 }
 
-EntitySharedPtr KnowledgeBase::find_entity(int id) {
+EntitySharedPtr KnowledgeBase::find_entity(uint16_t id) {
     return HospitalState::find_entity(id);
 }
 
-EntityWithModelSharedPtr KnowledgeBase::find_entity_with_model(int entity_id) {
+EntityWithModelSharedPtr KnowledgeBase::find_entity_with_model(uint16_t entity_id) {
     EntitySharedPtr entity = find_entity(entity_id);
     EntityWithModelSharedPtr entity_with_model = std::dynamic_pointer_cast<EntityWithModel>(entity);
 
@@ -45,7 +45,7 @@ EntityWithModelSharedPtr KnowledgeBase::find_entity_with_model(int entity_id) {
     return entity_with_model;
 }
 
-RoomSharedPtr KnowledgeBase::find_room(int room_id) {
+RoomSharedPtr KnowledgeBase::find_room(uint16_t room_id) {
     EntitySharedPtr entity = find_entity(room_id);
     RoomSharedPtr room = std::dynamic_pointer_cast<Room>(entity);
 
@@ -54,7 +54,7 @@ RoomSharedPtr KnowledgeBase::find_room(int room_id) {
     return room;
 }
 
-Orientation KnowledgeBase::find_orientation(int id) {
+Orientation KnowledgeBase::find_orientation(uint16_t id) {
     return HospitalState::find_orientation(id);
 }
 
@@ -70,7 +70,7 @@ ModelsSharedPtr KnowledgeBase::models() {
     return _model_states;
 }
 
-void KnowledgeBase::update_state(RobotState& robot_state, int room_id, bool is_dirty) {
+void KnowledgeBase::update_state(RobotState& robot_state, uint16_t room_id, bool is_dirty) {
     _robot_state.cleaning_supplies(robot_state.cleaning_supplies());
     _robot_state.meds(robot_state.meds());
     _robot_state.snacks(robot_state.snacks());
@@ -84,7 +84,7 @@ void KnowledgeBase::update_state(RobotState& robot_state, int room_id, bool is_d
     ROS_WARN("is_dirty: %d", room->is_dirty);
 }
 
-void KnowledgeBase::update_state(RobotState& robot_state, int patient_id, PatientRequest& request) {
+void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, PatientRequest& request) {
     _robot_state.cleaning_supplies(robot_state.cleaning_supplies());
     _robot_state.meds(robot_state.meds());
     _robot_state.snacks(robot_state.snacks());

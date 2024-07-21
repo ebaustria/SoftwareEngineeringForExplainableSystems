@@ -1,8 +1,8 @@
 #include "parser/current_task_parser.h"
 
-CurrentTaskParser::CurrentTaskParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(explainee), _raw_explanation(raw_explanation) {
+CurrentTaskParser::CurrentTaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
     hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
-    _matching_id = _explainee.id == current_task.assigner.id;
+    _matching_id = _uid == current_task.assigner.uid;
 }
 
 void CurrentTaskParser::setup() {

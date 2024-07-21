@@ -19,7 +19,7 @@ private:
     hospital_msgs::RawExplanation _raw_explanation;
     hospital_msgs::FailedTask _failed_task;
 public:
-    FailureCauseParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation);
+    FailureCauseParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
 };
 
 #endif //FAILURE_CAUSE_PARSER_H

@@ -2,7 +2,6 @@
 #define ABSTRACT_PARSER_H
 
 #include <string>
-#include "hospital_msgs/Person.h"
 #include "knowledge_base/knowledge_base.h"
 
 class AbstractParser {
@@ -15,10 +14,11 @@ private:
     virtual std::string general_visitor_explanation() = 0;
 protected:
     bool _matching_id;
-    hospital_msgs::Person _explainee;
+    uint16_t _uid;
+    int16_t _role;
 public:
     AbstractParser() = delete;
-    AbstractParser(hospital_msgs::Person& explainee);
+    AbstractParser(uint16_t uid, int16_t role);
 
     std::string build_explanation();
 };

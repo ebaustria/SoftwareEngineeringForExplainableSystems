@@ -16,7 +16,7 @@ private:
 
     hospital_msgs::RawExplanation _raw_explanation;
 public:
-    SubtaskParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation);
+    SubtaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
 };
 
 #endif //SUBTASK_PARSER_H

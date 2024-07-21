@@ -16,7 +16,7 @@ private:
 
     hospital_msgs::RawExplanation _raw_explanation;
 public:
-    CurrentTaskParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation);
+    CurrentTaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
 };
 
 #endif //CURRENT_TASK_PARSER_H

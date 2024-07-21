@@ -42,6 +42,6 @@ Blackboard::Ptr AbstractTask::blackboard() {
 }
 
 NodeStatus AbstractTask::tick_tree() {
-    ROS_INFO("Executing Task: %s", name().c_str());
+    // ROS_INFO("Executing Task: %s", name().c_str());
     return _tree.tickOnce();
 }

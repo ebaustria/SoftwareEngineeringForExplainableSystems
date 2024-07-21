@@ -29,7 +29,7 @@ enum FailureReason {
     nonexistent_patient = 6
 };
 
-enum Role { invalid = -1, visitor, patient, medical_professional };
+enum Role : int16_t { invalid = -1, visitor, patient, medical_professional };
 
 struct Position3D {
     double x, y, z;
@@ -40,35 +40,35 @@ struct Orientation {
 };
 
 struct Entity {
-    Entity(int i, const char* n, Orientation o): id{i}, name{n}, orientation{o} {}
+    Entity(uint16_t i, const char* n, Orientation o): id{i}, name{n}, orientation{o} {}
     virtual ~Entity() { }
     Orientation orientation;
-    int id;
+    uint16_t id;
     std::string name;
 };
 
 struct EntityWithModel : public Entity {
-    EntityWithModel(int i, const char* n, Orientation o, double x_off, double y_off): Entity{i, n, o}, x_offset{x_off}, y_offset{y_off} { }
+    EntityWithModel(uint16_t i, const char* n, Orientation o, double x_off, double y_off): Entity{i, n, o}, x_offset{x_off}, y_offset{y_off} { }
     double x_offset;
     double y_offset;
 };
 
 struct Person : public EntityWithModel {
-    Person(int uid, const char* n, Orientation o, double x_off, double y_off, Role r): EntityWithModel{uid, n, o, x_off, y_off}, role{r} { }
+    Person(uint16_t uid, const char* n, Orientation o, double x_off, double y_off, Role r): EntityWithModel{uid, n, o, x_off, y_off}, role{r} { }
     Role role;
 };
 
 struct Object : public EntityWithModel {
-    Object(int i, const char* n, Orientation o, double x_off, double y_off): EntityWithModel{i, n, o, x_off, y_off} { }
+    Object(uint16_t i, const char* n, Orientation o, double x_off, double y_off): EntityWithModel{i, n, o, x_off, y_off} { }
 };
 
 struct Patient : public Person {
-    Patient(int i, const char* n, Orientation o, double x_off, double y_off, PatientRequest request): Person{i, n, o, x_off, y_off, Role::patient}, patient_request{request} { }
+    Patient(uint16_t i, const char* n, Orientation o, double x_off, double y_off, PatientRequest request): Person{i, n, o, x_off, y_off, Role::patient}, patient_request{request} { }
     PatientRequest patient_request;
 };
 
 struct Room : public Entity {
-    Room(int i, const char* n, Orientation o, Position3D pos, bool dirty): Entity{i, n, o}, position{pos}, is_dirty{dirty} { }
+    Room(uint16_t i, const char* n, Orientation o, Position3D pos, bool dirty): Entity{i, n, o}, position{pos}, is_dirty{dirty} { }
     Position3D position;
     bool is_dirty;
 };

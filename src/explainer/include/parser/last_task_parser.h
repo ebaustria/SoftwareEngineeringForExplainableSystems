@@ -16,7 +16,7 @@ private:
 
     hospital_msgs::LastTask _last_task;
 public:
-    LastTaskParser(hospital_msgs::Person& explainee, hospital_msgs::LastTask& last_task);
+    LastTaskParser(uint16_t uid, int16_t role, hospital_msgs::LastTask& last_task);
 };
 
 #endif //LAST_TASK_PARSER_H

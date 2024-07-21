@@ -1,7 +1,7 @@
 #include "parser/subtask_parser.h"
 
-SubtaskParser::SubtaskParser(hospital_msgs::Person& explainee, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(_explainee), _raw_explanation(raw_explanation) {
-    _matching_id = _explainee.id == _raw_explanation.current_task.assigner.id;
+SubtaskParser::SubtaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
+    _matching_id = _uid == _raw_explanation.current_task.assigner.uid;
 }
 
 void SubtaskParser::setup() {

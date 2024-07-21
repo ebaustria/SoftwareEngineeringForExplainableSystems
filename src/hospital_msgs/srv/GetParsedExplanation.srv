@@ -1,4 +1,4 @@
 int8 request_type
-int8 uid
+uint16 uid
 ---
 string parsed_explanation

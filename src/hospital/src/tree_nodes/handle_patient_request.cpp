@@ -2,14 +2,14 @@
 
 HandlePatientRequest::HandlePatientRequest(const std::string& name, const NodeConfiguration& config) : SyncActionNode(name, config) {}
 
-void HandlePatientRequest::send_output(RobotState& state, int id) {
+void HandlePatientRequest::send_output(RobotState& state, uint16_t id) {
     // Need to create an object here so the compiler doesn't target the wrong method overload. Thank you C++...
     PatientRequest new_request = PatientRequest::none;
     KnowledgeBase::update_state(state, id, new_request);
 }
 
 NodeStatus HandlePatientRequest::tick() {
-    int patient_id;
+    uint16_t patient_id;
     PatientRequest request{};
     RobotState state{};
     KnowledgeBase::set_current_subtask(this);
@@ -22,7 +22,7 @@ NodeStatus HandlePatientRequest::tick() {
         ROS_ERROR("No robot state received as input. Failing.");
         return NodeStatus::FAILURE;
     }
-    if (!getInput<int>("patient", patient_id)) {
+    if (!getInput<uint16_t>("patient", patient_id)) {
         ROS_ERROR("No patient name received as input. Failing.");
         return NodeStatus::FAILURE;
     }
@@ -76,5 +76,5 @@ NodeStatus HandlePatientRequest::tick() {
 }
 
 PortsList HandlePatientRequest::providedPorts() {
-    return{ InputPort<PatientRequest>("request"), InputPort<int>("patient"), InputPort<RobotState>("state") };
+    return{ InputPort<PatientRequest>("request"), InputPort<uint16_t>("patient"), InputPort<RobotState>("state") };
 }

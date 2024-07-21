@@ -16,7 +16,7 @@ private:
 
     hospital_msgs::NextTask _next_task;
 public:
-    NextTaskParser(hospital_msgs::Person& explainee, hospital_msgs::NextTask& next_task);
+    NextTaskParser(uint16_t uid, int16_t role, hospital_msgs::NextTask& next_task);
 };
 
 #endif //NEXT_TASK_PARSER_H

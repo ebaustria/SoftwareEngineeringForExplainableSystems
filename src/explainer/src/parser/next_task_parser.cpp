@@ -1,7 +1,7 @@
 #include "parser/next_task_parser.h"
 
-NextTaskParser::NextTaskParser(hospital_msgs::Person& explainee, hospital_msgs::NextTask& next_task) : AbstractParser(_explainee), _next_task(next_task) {
-    _matching_id = _explainee.id == _next_task.assigner.id;
+NextTaskParser::NextTaskParser(uint16_t uid, int16_t role, hospital_msgs::NextTask& next_task) : AbstractParser(uid, role), _next_task(next_task) {
+    _matching_id = _uid == _next_task.assigner.uid;
 }
 
 void NextTaskParser::setup() {

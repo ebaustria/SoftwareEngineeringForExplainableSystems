@@ -97,7 +97,7 @@ void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr curre
 
 bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_msgs::GetExplainee::Response& res) {
     PersonSharedPtr person = KnowledgeBase::find_person(req.uid);
-    res.explainee.id = person->id;
+    res.explainee.uid = person->id;
     res.explainee.role = person->role;
     return true;
 }

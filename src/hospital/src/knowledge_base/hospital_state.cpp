@@ -51,7 +51,7 @@ template <typename T> std::shared_ptr<T> HospitalState::shared_entity_ptr(T* typ
     return std::shared_ptr<T>(type_ptr);
 }
 
-PersonSharedPtr HospitalState::find_person(int id) {
+PersonSharedPtr HospitalState::find_person(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
 
     PersonSharedPtr person = std::dynamic_pointer_cast<Person>(entity);
@@ -60,7 +60,7 @@ PersonSharedPtr HospitalState::find_person(int id) {
     return person;
 }
 
-PatientSharedPtr HospitalState::find_patient(int id) {
+PatientSharedPtr HospitalState::find_patient(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
     PatientSharedPtr patient = std::dynamic_pointer_cast<Patient>(entity);
 
@@ -69,7 +69,7 @@ PatientSharedPtr HospitalState::find_patient(int id) {
     return patient;
 }
 
-EntitySharedPtr HospitalState::find_entity(int id) {
+EntitySharedPtr HospitalState::find_entity(uint16_t id) {
     EntitySharedPtr entity = _hospital_state.find(id)->second;
 
     assert(entity != 0);
@@ -77,7 +77,7 @@ EntitySharedPtr HospitalState::find_entity(int id) {
     return entity;
 }
 
-EntityWithModelSharedPtr HospitalState::find_entity_with_model(int entity_id) {
+EntityWithModelSharedPtr HospitalState::find_entity_with_model(uint16_t entity_id) {
     EntitySharedPtr entity = find_entity(entity_id);
     EntityWithModelSharedPtr entity_with_model = std::dynamic_pointer_cast<EntityWithModel>(entity);
 
@@ -86,7 +86,7 @@ EntityWithModelSharedPtr HospitalState::find_entity_with_model(int entity_id) {
     return entity_with_model;
 }
 
-RoomSharedPtr HospitalState::find_room(int room_id) {
+RoomSharedPtr HospitalState::find_room(uint16_t room_id) {
     EntitySharedPtr entity = find_entity(room_id);
     RoomSharedPtr room = std::dynamic_pointer_cast<Room>(entity);
 
@@ -95,6 +95,6 @@ RoomSharedPtr HospitalState::find_room(int room_id) {
     return room;
 }
 
-Orientation HospitalState::find_orientation(int id) {
+Orientation HospitalState::find_orientation(uint16_t id) {
     return _hospital_state.find(id)->second->orientation;
 }

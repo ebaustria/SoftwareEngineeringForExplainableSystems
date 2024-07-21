@@ -24,7 +24,7 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
     subtask.uid = current_subtask.uid;
 
     PersonSharedPtr assigner = current_assigner();
-    subtask.assigner.id = assigner->id;
+    subtask.assigner.uid = assigner->id;
     subtask.assigner.role = assigner->role;
 
     raw_explanation.subtask = subtask;
@@ -59,12 +59,12 @@ hospital_msgs::FailedTask RawExplanationServer::failed_task_msg() {
     failed_task_msg.priority = failed_task.priority;
 
     if (!failed_task.assigner) {
-        failed_task_msg.assigner.id = -1;
+        failed_task_msg.assigner.uid = -1;
         failed_task_msg.assigner.role = Role::invalid;
         return failed_task_msg;
     }
 
-    failed_task_msg.assigner.id = failed_task.assigner->id;
+    failed_task_msg.assigner.uid = failed_task.assigner->id;
     failed_task_msg.assigner.role = failed_task.assigner->role;
 
     return failed_task_msg;
@@ -76,7 +76,7 @@ hospital_msgs::CurrentTask RawExplanationServer::current_task_msg() {
 
     if (_priority_scheduler->is_empty()) {
         current_task_msg.name = "None";
-        current_task_msg.assigner.id = -1;
+        current_task_msg.assigner.uid = -1;
         current_task_msg.assigner.role = -1;
         return current_task_msg;
     }
@@ -88,7 +88,7 @@ hospital_msgs::CurrentTask RawExplanationServer::current_task_msg() {
     assert(assigner != 0);
 
     current_task_msg.name = task->name();
-    current_task_msg.assigner.id = assigner->id;
+    current_task_msg.assigner.uid = assigner->id;
     current_task_msg.assigner.role = assigner->role;
     return current_task_msg;
 }
@@ -98,7 +98,7 @@ hospital_msgs::LastTask RawExplanationServer::last_task_msg() {
 
     if (_priority_scheduler->history().empty()) {
         last_task_msg.name = "None";
-        last_task_msg.assigner.id = -1;
+        last_task_msg.assigner.uid = -1;
         last_task_msg.assigner.role = -1;
         return last_task_msg;
     }
@@ -110,7 +110,7 @@ hospital_msgs::LastTask RawExplanationServer::last_task_msg() {
     assert(assigner != 0);
 
     last_task_msg.name = last_task->name;
-    last_task_msg.assigner.id = assigner->id;
+    last_task_msg.assigner.uid = assigner->id;
     last_task_msg.assigner.role = assigner->role;
     return last_task_msg;
 }
@@ -120,7 +120,7 @@ hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
 
     if (_priority_scheduler->size() < 2) {
         next_task_msg.name = "None";
-        next_task_msg.assigner.id = -1;
+        next_task_msg.assigner.uid = -1;
         next_task_msg.assigner.role = -1;
         return next_task_msg;
     }
@@ -132,7 +132,7 @@ hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
     assert(assigner != 0);
 
     next_task_msg.name = next_task->name();
-    next_task_msg.assigner.id = assigner->id;
+    next_task_msg.assigner.uid = assigner->id;
     next_task_msg.assigner.role = assigner->role;
     return next_task_msg;
 }
