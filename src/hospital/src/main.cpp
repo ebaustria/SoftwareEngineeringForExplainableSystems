@@ -26,6 +26,7 @@
 #include "tree_nodes/clean_room.h"
 #include "scheduler/priority_scheduler.h"
 #include "knowledge_base/knowledge_base.h"
+#include "knowledge_base/initializer.h"
 
 using namespace BT;
 
@@ -88,11 +89,11 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
-void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
+void initialize_scenario(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
     int scenario_param;
     node_handle.getParam("scenario", scenario_param);
     Scenario scenario = static_cast<Scenario>(scenario_param);
-    KnowledgeBase::init(scenario, current_pos, models);
+    Initializer::init(scenario, current_pos, models);
 }
 
 bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_msgs::GetExplainee::Response& res) {
@@ -114,7 +115,7 @@ int main(int argc, char* argv[]) {
     ros::ServiceServer explainee_server = nh.advertiseService("get_explainee_service", get_explainee_callback);
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
-    initialize_knowledge_base(nh, current_pos, model_states);
+    initialize_scenario(nh, current_pos, model_states);
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;

@@ -1,6 +1,20 @@
 #include "knowledge_base/robot_state.h"
 
-void RobotState::init(Scenario scenario, PoseSharedPtr pose) {
+void RobotState::init_scenario_a(PoseSharedPtr pose) {
+    init_base(pose);
+    _snacks = 1;
+    _meds = 1;
+    _cleaning_supplies = 1;
+}
+
+void RobotState::init_scenario_b(PoseSharedPtr pose) {
+    init_base(pose);
+    _snacks = 0;
+    _meds = 4;
+    _cleaning_supplies = 2;
+}
+
+void RobotState::init_base(PoseSharedPtr pose) {
     _failure_explanations[FailureReason::missing_server] = "There is no action server to handle movement.";
     _failure_explanations[FailureReason::aborted_by_server] = "The action server aborted the movement action.";
     _failure_explanations[FailureReason::rejected_by_server] = "The action server rejected the movement request.";
@@ -8,17 +22,6 @@ void RobotState::init(Scenario scenario, PoseSharedPtr pose) {
     _failure_explanations[FailureReason::no_medication] = "Tiago is out of medication.";
     _failure_explanations[FailureReason::no_snacks] = "Tiago is out of snacks.";
     _current_pose = pose;
-
-    if (scenario == Scenario::a) {
-        _snacks = 1;
-        _meds = 1;
-        _cleaning_supplies = 1;
-        return;
-    }
-
-    _snacks = 0;
-    _meds = 4;
-    _cleaning_supplies = 2;
 }
 
 AbstractTask* RobotState::current_task() {
@@ -68,7 +71,7 @@ Subtask RobotState::current_subtask() {
 void RobotState::set_last_failure(FailureReason reason) {
     std::string failure_explanation = _failure_explanations.find(reason)->second;
     FailedTask last_failure;
-    
+
     last_failure.failure_reason = failure_explanation;
     last_failure.assigner = _current_task->assigner();
     last_failure.priority = _current_task->priority();

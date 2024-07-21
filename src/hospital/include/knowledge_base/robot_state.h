@@ -23,7 +23,8 @@ struct FailedTask {
 
 class RobotState {
 public:
-    void init(Scenario scenario, PoseSharedPtr pose);
+    void init_scenario_a(PoseSharedPtr pose);
+    void init_scenario_b(PoseSharedPtr pose);
     AbstractTask* current_task();
     void set_current_task(AbstractTask* current_task);
     void snacks(int s);
@@ -42,13 +43,14 @@ private:
     inline static std::string empty_string;
     inline static PersonSharedPtr empty_ptr = nullptr;
     inline static Priority idle = Priority::IDLE;
+    inline static FailureExplanations _failure_explanations;
 
     int _snacks, _meds, _cleaning_supplies;
-    inline static FailureExplanations _failure_explanations;
     FailedTask _last_failure{ empty_string, empty_string, Priority::IDLE, nullptr };
     PoseSharedPtr _current_pose;
     Subtask _current_subtask;
     AbstractTask* _current_task;
+    void init_base(PoseSharedPtr pose);
 };
 
 #endif//ROBOT_STATE_H
