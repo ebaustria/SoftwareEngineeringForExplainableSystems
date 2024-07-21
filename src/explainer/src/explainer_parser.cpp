@@ -38,11 +38,22 @@ static std::string convert_task_name_to_explanation(const std::string& task_name
         return_value.append("doing something simple");
     } else if (task_name == "IdleTask") {
         return_value.append("not doing anything, because there is nothing todo");
+    } else if(task_name == "None") {
+        return_value.append("nothing. This task is null.");
     } else {
         return_value.append("nothing, because there is some Error in converting the task_name to a meaningful explanation");
     }
 
     return return_value;
+}
+
+static std::string convert_role_id_to_name(const int8_t role) {
+    switch (role) {
+        case 0: return "Visitor";
+        case 1: return "Patient";
+        case 2: return "Medical-Professional";
+        default: return "Unknown";
+    }
 }
 
 std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
@@ -59,7 +70,7 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
         parsed_explanation
         .append("Currently I'm ").append(convert_task_name_to_explanation(current_task.name)).append(". This was requested by ");
         if(!matching_id) {
-            parsed_explanation.append("the ").append(std::to_string(current_task.assigner.role)).append(" with ID: ").append("" + fetched_explainee.id);
+            parsed_explanation.append("the ").append(convert_role_id_to_name(current_task.assigner.role)).append(" with ID: ").append(std::to_string(current_task.assigner.id));
         }else {
             parsed_explanation.append("you.");
         }
@@ -95,10 +106,6 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
             .append("Dear Patient, ")
             .append("currently I am ").append(convert_task_name_to_explanation(current_task.name));
         }
-
-        parsed_explanation
-        .append("\n")
-        .append("Do you need anything else?");
     } else {
         parsed_explanation
         .append("Dear Visitor, ")
@@ -140,10 +147,10 @@ std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanati
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         parsed_explanation
-        .append("The next thing I will do is: ").append(convert_task_name_to_explanation(next_task.name)).append(" which was requested by")
+        .append("The next thing I will do is: ").append(convert_task_name_to_explanation(next_task.name)).append(" which was requested by ")
         .append("\n");
         if(!matching_id) {
-            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
+            parsed_explanation.append("the ").append(convert_role_id_to_name(next_task.assigner.role)).append(" with ID: ").append(std::to_string(next_task.assigner.id));
         }else {
             parsed_explanation.append("you.");
         }
@@ -190,6 +197,7 @@ std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanati
 
 std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
+    hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
     hospital_msgs::LastTask last_task = raw_explanation.last_task;
     hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
     int role = fetched_explainee.role;
@@ -197,37 +205,50 @@ std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanati
 
     if (role == Role::medical_professional) {
         // Doctor, Nurse
-        parsed_explanation
-        .append("The last thing I did was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
-        .append("\n")
-        .append("It was requested by ");
+        if(last_task.name != "None") {
+            parsed_explanation
+          .append("The last thing I did was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
+          .append("\n")
+          .append("It was requested by ");
 
-        if(!matching_id) {
-            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
-        }else {
-            parsed_explanation.append("you.");
+            if(!matching_id) {
+                parsed_explanation.append("the ").append(convert_role_id_to_name(last_task.assigner.role)).append(" with ID: ").append(std::to_string(last_task.assigner.id));
+            }else {
+                parsed_explanation.append("you.");
+            }
+
+            parsed_explanation
+            .append("\n")
+            .append("Are there any problems?");
+        } else {
+            parsed_explanation.append("There is no last Task, because I'm currently working on my first task which is ")
+            .append(convert_task_name_to_explanation(current_task.name)).append(".");
         }
-
-        parsed_explanation
-        .append("\n")
-        .append("Are there any problems?");
     } else if (role == Role::patient) {
         parsed_explanation
         .append("Dear Patient, ")
         .append("\n");
-        if (matching_id) {
-            // Detailed explanation
-            parsed_explanation.append("I've just completed the task you gave me earlier which was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
+        if(last_task.name != "None") {
+            if (matching_id) {
+                // Detailed explanation
+                parsed_explanation.append("I've just completed the task you gave me earlier which was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
+                .append("\n")
+                .append("Do you want me to do anything else?");
+            } else {
+                // Vague explanation
+                // Patient
+                parsed_explanation
+                 .append("the last thing I did was ").append(convert_task_name_to_explanation(last_task.name))
+                 .append("\n")
+                 .append("Can I help you with something else?");
+            }
+        }else {
+            parsed_explanation.append("there is no last Task, because I'm currently working on my first task which is ")
+            .append(convert_task_name_to_explanation(current_task.name)).append(".")
             .append("\n")
-            .append("Do you want me to do anything else?");
-        } else {
-            // Vague explanation
-            // Patient
-           parsed_explanation
-            .append("the last thing I did was ").append(convert_task_name_to_explanation(last_task.name))
-            .append("\n")
-            .append("Can I help you with something else?");
+            .append("Can I do something for you?");
         }
+
     } else {
         parsed_explanation
             .append("Dear Visitor, ")
@@ -250,6 +271,81 @@ std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanati
     return parsed_explanation;
 }
 
+std::string parse_cause_of_behavior(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
+    std::string parsed_explanation;
+    std::vector<hospital_msgs::NextTask> next_tasks = raw_explanation.assigner_tasks;
+    std::vector<hospital_msgs::NextTask> assigners_next_tasks;
+    hospital_msgs::Person fetched_explainee = fetch_explainee(uid, get_explainee_client);
+    int role = fetched_explainee.role;
+
+    for(const hospital_msgs::NextTask& task : next_tasks) {
+        if(task.assigner.id == fetched_explainee.id) {
+            assigners_next_tasks.push_back(task);
+        }
+    }
+
+    if(role == Role::medical_professional) {
+        parsed_explanation.append(parse_current_task_request(raw_explanation, uid, get_explainee_client));
+        parsed_explanation
+        .append("\n")
+        .append("Right now there are in total ").append(std::to_string(next_tasks.size())).append(" enqueued tasks.")
+        .append("\n");
+
+        if(assigners_next_tasks.empty()) {
+            parsed_explanation.append("There are no tasks enqueued by you.")
+            .append("\n");
+        } else {
+            parsed_explanation.append(std::to_string(assigners_next_tasks.size()))
+            .append( " of the enqueud tasks are requested by you which are the following: ")
+            .append("\n");
+
+            for(hospital_msgs::NextTask task : assigners_next_tasks) {
+                parsed_explanation.append(task.name)
+                .append("\n");
+            }
+        }
+    } else if(role == Role::patient) {
+        parsed_explanation.append(parse_current_task_request(raw_explanation, uid, get_explainee_client));
+
+        if(!assigners_next_tasks.empty()) {
+            parsed_explanation.append("There are currently ").append(std::to_string(assigners_next_tasks.size())).append(" eqneued tasks which where requested by you.")
+            .append("\n")
+            .append("I will do the following for you: ");
+            for(hospital_msgs::NextTask task : assigners_next_tasks) {
+                parsed_explanation.append(task.name)
+                .append("\n");
+            }
+        } else {
+          parsed_explanation.append("I am not aware of tasks requested by you.")
+            .append("\n");
+        }
+
+        parsed_explanation
+        .append("Let me know if I can do anything else for you!");
+
+    } else {
+        parsed_explanation.append("Dear Visitor, ")
+        .append("\n");
+
+        if (assigners_next_tasks.empty()) {
+            parsed_explanation.append("I'm doing the current task because it was assigned to me.")
+            .append("\n");
+        } else {
+            parsed_explanation.append("There are ").append(std::to_string(assigners_next_tasks.size())).append(" tasks requested by you.")
+            .append("\n")
+            .append("You wanted me to do the following: ")
+            .append("\n");
+            for(hospital_msgs::NextTask task : assigners_next_tasks) {
+                parsed_explanation.append(task.name)
+                .append("\n");
+            }
+        }
+        parsed_explanation.append("May I do anything else for you?");
+    }
+
+    return parsed_explanation;
+}
+
 std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation, int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
@@ -264,7 +360,7 @@ std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation
         parsed_explanation
         .append("Currently I'm ").append(convert_task_name_to_explanation(current_task.name)).append(" which was requested by ");
         if(!matching_id) {
-            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
+            parsed_explanation.append("the ").append(convert_role_id_to_name(current_task.assigner.role)).append(" with ID: ").append(std::to_string(current_task.assigner.id));
         }else {
             parsed_explanation.append("you.");
         }
@@ -439,8 +535,10 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
         case 3:
             res.parsed_explanation = parse_current_subtask(raw_explanation, req.uid, get_explainee_client);
         break;
+        case 4:
+            res.parsed_explanation = parse_cause_of_behavior(raw_explanation, req.uid, get_explainee_client);
+            break;
         case 5:
-            // TODO: 4 not implemented!
             res.parsed_explanation = parse_cause_of_failure_request(raw_explanation, req.uid, get_explainee_client);
         break;
         default:
