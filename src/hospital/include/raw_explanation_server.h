@@ -3,11 +3,13 @@
 
 #include <ros/node_handle.h>
 #include <task/abstract_task.h>
-#include "core/knowledge_base.h"
+#include "knowledge_base/kb_types.h"
+#include "knowledge_base/knowledge_base.h"
 #include "scheduler/priority_scheduler.h"
 
 #include "hospital_msgs/GetRawExplanation.h"
 #include "hospital_msgs/RawExplanation.h"
+#include "hospital_msgs/FailedTask.h"
 
 class RawExplanationServer {
 private:
@@ -25,6 +27,7 @@ private:
      */
     bool handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res);
     PersonSharedPtr current_assigner();
+    hospital_msgs::FailedTask failed_task_msg();
     hospital_msgs::CurrentTask current_task_msg();
     hospital_msgs::LastTask last_task_msg();
     hospital_msgs::NextTask next_task_msg();

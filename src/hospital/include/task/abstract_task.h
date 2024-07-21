@@ -1,10 +1,9 @@
 #ifndef ABSTRACT_TASK_H
 #define ABSTRACT_TASK_H
 
-#include "core/knowledge_base.h"
-#include "scheduler/priority.h"
 #include "behaviortree_cpp/bt_factory.h"
 #include "ros/ros.h"
+#include "knowledge_base/kb_types.h"
 
 using namespace BT;
 

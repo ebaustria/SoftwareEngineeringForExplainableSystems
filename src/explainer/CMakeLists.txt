@@ -77,13 +77,34 @@ include_directories(
 #   src/${PROJECT_NAME}/explainer.cpp
 # )
 
+add_library(abstract_parser src/parser/abstract_parser.cpp)
+target_link_libraries(abstract_parser ${catkin_LIBRARIES})
+
+add_library(current_task_parser src/parser/current_task_parser.cpp)
+target_link_libraries(current_task_parser abstract_parser ${catkin_LIBRARIES})
+
+add_library(current_task_reason_parser src/parser/current_task_reason_parser.cpp)
+target_link_libraries(current_task_reason_parser abstract_parser ${catkin_LIBRARIES})
+
+add_library(last_task_parser src/parser/last_task_parser.cpp)
+target_link_libraries(last_task_parser abstract_parser ${catkin_LIBRARIES})
+
+add_library(next_task_parser src/parser/next_task_parser.cpp)
+target_link_libraries(next_task_parser abstract_parser ${catkin_LIBRARIES})
+
+add_library(subtask_parser src/parser/subtask_parser.cpp)
+target_link_libraries(subtask_parser abstract_parser ${catkin_LIBRARIES})
+
+add_library(failure_cause_parser src/parser/failure_cause_parser.cpp)
+target_link_libraries(failure_cause_parser abstract_parser ${catkin_LIBRARIES})
+
 ########## Libraries
 add_library(explainer_shell_lib src/explainer_shell.cpp)
 target_link_libraries(explainer_shell_lib ${catkin_LIBRARIES})
 
 ########## Executables
 add_executable(explainer_parser src/explainer_parser.cpp)
-target_link_libraries(explainer_parser ${catkin_LIBRARIES})
+target_link_libraries(explainer_parser abstract_parser current_task_parser current_task_reason_parser last_task_parser next_task_parser subtask_parser failure_cause_parser ${catkin_LIBRARIES})
 
 add_executable(explainer_shell src/explainer_shell_main.cpp)
 target_link_libraries(explainer_shell ${catkin_LIBRARIES} explainer_shell_lib)

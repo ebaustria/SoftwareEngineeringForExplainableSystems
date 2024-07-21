@@ -14,9 +14,9 @@ public:
 
     int get_request_type();
 
-    int get_uid();
+    uint16_t get_uid();
 
-    bool send_request(int request_type, int uid);
+    bool send_request(int request_type, uint16_t uid);
 
 };
 

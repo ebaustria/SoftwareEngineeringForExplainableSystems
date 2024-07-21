@@ -9,11 +9,11 @@
 
 class EscortTask : public MovementTask {
 public:
-    EscortTask(PersonSharedPtr assigner, const char* name, int start_id, int goal_id, BehaviorTreeFactory* factory);
+    EscortTask(PersonSharedPtr assigner, const char* name, uint16_t start_id, uint16_t goal_id, BehaviorTreeFactory* factory);
 
     void set_blackboard_values() override;
 private:
-    int _start_id;
+    uint16_t _start_id;
 };
 
 #endif //ESCORT_TASK_H

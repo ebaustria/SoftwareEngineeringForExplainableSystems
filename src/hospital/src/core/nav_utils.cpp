@@ -5,7 +5,7 @@ inline bool check_dim_proximity(double pos_dim, double goal_dim) {
 }
 
 std::string NavUtil::state_string(RobotState* state) {
-    return "snacks=" + std::to_string(state->snacks) + ";" + "meds=" + std::to_string(state->meds) + ";" + "cleaning_supplies=" + std::to_string(state->cleaning_supplies);
+    return "snacks=" + std::to_string(state->snacks()) + ";" + "meds=" + std::to_string(state->meds()) + ";" + "cleaning_supplies=" + std::to_string(state->cleaning_supplies());
 }
 
 [[nodiscard]] bool check_goal_reached(const geometry_msgs::PoseStamped& current_pos, Position3D& goal) {
@@ -24,7 +24,7 @@ std::string NavUtil::state_string(RobotState* state) {
     return x_reached && y_reached && z_reached;
 }
 
-int NavUtil::find_location_index(int location_id) {
+int NavUtil::find_location_index(uint16_t location_id) {
     int loc_ind = -1;
     int current_index = 0;
 
@@ -42,7 +42,7 @@ int NavUtil::find_location_index(int location_id) {
     return loc_ind;
 }
 
-std::tuple<int, int> NavUtil::find_location_indices(int start_id, int goal_id) {
+std::tuple<int, int> NavUtil::find_location_indices(uint16_t start_id, uint16_t goal_id) {
     int start_ind = -1;
     int goal_ind = -1;
     int current_index = 0;
@@ -65,7 +65,7 @@ std::tuple<int, int> NavUtil::find_location_indices(int start_id, int goal_id) {
     return { start_ind, goal_ind };
 }
 
-std::string NavUtil::derive_position(int goal_id, int goal_index) {
+std::string NavUtil::derive_position(uint16_t goal_id, int goal_index) {
     if (goal_index != -1) {
         ModelsSharedPtr models = KnowledgeBase::models();
         geometry_msgs::Pose start_pose = models->pose[goal_index];
@@ -74,7 +74,7 @@ std::string NavUtil::derive_position(int goal_id, int goal_index) {
     return NavUtil::room_position_string(goal_id);
 }
 
-std::string NavUtil::model_position_string(int goal_id, geometry_msgs::Point& point) {
+std::string NavUtil::model_position_string(uint16_t goal_id, geometry_msgs::Point& point) {
     EntityWithModelSharedPtr model = KnowledgeBase::find_entity_with_model(goal_id);
 
     Position3D position{ round_coord(point.x), round_coord(point.y), round_coord(point.z) };
@@ -86,13 +86,13 @@ std::string NavUtil::model_position_string(int goal_id, geometry_msgs::Point& po
     return std::to_string(converted_pos.x) + ";" + std::to_string(converted_pos.y) + ";" + std::to_string(converted_pos.z);
 }
 
-std::string NavUtil::room_position_string(int goal_id) {
+std::string NavUtil::room_position_string(uint16_t goal_id) {
     RoomSharedPtr room = KnowledgeBase::find_room(goal_id);
 
     return std::to_string(room->position.x) + ";" + std::to_string(room->position.y) + ";" + std::to_string(room->position.z);
 }
 
-std::string NavUtil::orientation_string(int goal_id) {
+std::string NavUtil::orientation_string(uint16_t goal_id) {
     Orientation orientation = KnowledgeBase::find_orientation(goal_id);
     
     return std::to_string(orientation.x) + ";" + std::to_string(orientation.y) + ";" + std::to_string(orientation.z) + ";" + std::to_string(orientation.w);

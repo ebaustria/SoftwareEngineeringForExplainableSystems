@@ -4,7 +4,8 @@
 #include <string_view>
 #include "behaviortree_cpp/bt_factory.h"
 #include "ros/ros.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/robot_state.h"
+#include "knowledge_base/kb_types.h"
 
 namespace BT {
     template <> inline RobotState convertFromString(StringView str) {
@@ -17,13 +18,13 @@ namespace BT {
             for (auto part : parts) {
                 auto key_val = splitString(part, '=');
                 if (key_val[0] == "snacks") {
-                    output.snacks = convertFromString<int>(key_val[1]);
+                    output.snacks(convertFromString<int>(key_val[1]));
                 }
                 if (key_val[0] == "meds") {
-                    output.meds = convertFromString<int>(key_val[1]);
+                    output.meds(convertFromString<int>(key_val[1]));
                 }
                 if (key_val[0] == "cleaning_supplies") {
-                    output.cleaning_supplies = convertFromString<int>(key_val[1]);
+                    output.cleaning_supplies(convertFromString<int>(key_val[1]));
                 }
             }
 

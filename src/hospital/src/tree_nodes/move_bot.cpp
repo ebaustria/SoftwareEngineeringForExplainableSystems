@@ -54,7 +54,7 @@ NodeStatus MoveBot::onResult(const ResultType& res) {
 
 NodeStatus MoveBot::onFailedRequest(FailureCause failure) {
     ROS_ERROR("MoveBotAction request failed %d", static_cast<int>(failure));
-    KnowledgeBase::set_failure_reason(static_cast<FailureReason>(failure));
+    KnowledgeBase::set_last_failure(static_cast<FailureReason>(failure));
     return NodeStatus::FAILURE;
 }
 

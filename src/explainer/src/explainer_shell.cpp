@@ -57,10 +57,10 @@ int ExplainerShell::get_request_type() {
 }
 
 
-int ExplainerShell::get_uid() {
+uint16_t ExplainerShell::get_uid() {
     std::cout << "###### Please provide a user ID (or press 'e' to exit). ######" << std::endl;
 
-    int return_uid = 0;
+    uint16_t return_uid = 0;
     bool valid_input = false;
     std::string user_input;
 
@@ -74,17 +74,17 @@ int ExplainerShell::get_uid() {
         }
 
         try {
-            const int permission_type_int = std::stoi(user_input);
-            return_uid = static_cast<int>(permission_type_int);
+            const uint16_t permission_type_int = std::stoi(user_input);
+            return_uid = static_cast<uint16_t>(permission_type_int);
             if(9 <= return_uid || return_uid <= 24) {
                 valid_input = true;
             } else {
                 std::cerr << "Please enter a valid user ID" << std::endl;
             }
         } catch (const std::invalid_argument& e) {
-            std::cerr << "Illegal Argument: Please enter a valid NUMBER (int)!" << std::endl;
+            std::cerr << "Illegal Argument: Please enter a valid NUMBER (uint16_t)!" << std::endl;
         } catch (const std::out_of_range& e) {
-            std::cerr << "Out of Range: The input is too big or too low for a int!" << std::endl;
+            std::cerr << "Out of Range: The input is too big or too low for a uint16_t!" << std::endl;
         }
     }
 
@@ -95,14 +95,14 @@ void ExplainerShell::run() {
     ros::Rate loop_rate(3);
 
     while (ros::ok()) {
-        const int uid = get_uid();
+        const uint16_t uid = get_uid();
         const int request_type = get_request_type();
         send_request(request_type, uid);
         loop_rate.sleep();
     }
 }
 
-bool ExplainerShell::send_request(const int request_type, const int uid) {
+bool ExplainerShell::send_request(const int request_type, const uint16_t uid) {
     hospital_msgs::GetParsedExplanation get_parsed_explanation;
     get_parsed_explanation.request.request_type = request_type;
     get_parsed_explanation.request.uid = uid;

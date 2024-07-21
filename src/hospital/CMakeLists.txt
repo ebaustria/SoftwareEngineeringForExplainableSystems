@@ -113,7 +113,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
   INCLUDE_DIRS include
-  LIBRARIES tree_loader knowledge_base
+  LIBRARIES tree_loader kb_types robot_state hospital_state
   CATKIN_DEPENDS actionlib actionlib_msgs behaviortree_cpp roscpp rospy std_msgs hospital_msgs move_base_msgs
 )
 
@@ -128,6 +128,15 @@ include_directories(
   ${catkin_INCLUDE_DIRS}
 )
 
+set(hospital_task_sources
+  src/task/introduction_task.cpp
+  src/task/escort_task.cpp
+  src/task/simple_task.cpp
+  src/task/check_patient_task.cpp
+  src/task/cleaning_task.cpp
+  src/task/movement_task.cpp
+)
+
 ## Declare a C++ library
 add_library(tree_loader
   src/core/tree_loader.cpp
@@ -136,9 +145,29 @@ target_link_libraries(tree_loader
   ${catkin_LIBRARIES}
 )
 
-add_library(knowledge_base src/core/knowledge_base.cpp)
-target_include_directories(knowledge_base PRIVATE include ${catkin_INCLUDE_DIRS})
-target_link_libraries(knowledge_base ${catkin_LIBRARIES})
+add_library(kb_types include/knowledge_base/kb_types.h)
+set_target_properties(kb_types PROPERTIES LINKER_LANGUAGE CXX)
+target_include_directories(kb_types INTERFACE include ${catkin_INCLUDE_DIRS})
+target_link_libraries(kb_types ${catkin_LIBRARIES})
+
+add_library(abstract_task src/task/abstract_task.cpp)
+target_include_directories(abstract_task PUBLIC include ${catkin_INCLUDE_DIRS})
+target_link_libraries(abstract_task PRIVATE kb_types ${catkin_LIBRARIES})
+
+add_library(hospital_state src/knowledge_base/hospital_state.cpp)
+target_include_directories(hospital_state PRIVATE include ${catkin_INCLUDE_DIRS})
+target_link_libraries(hospital_state PRIVATE kb_types ${catkin_LIBRARIES})
+
+add_library(robot_state src/knowledge_base/robot_state.cpp)
+target_include_directories(robot_state PUBLIC include ${catkin_INCLUDE_DIRS})
+target_link_libraries(robot_state PRIVATE kb_types abstract_task ${catkin_LIBRARIES})
+
+add_library(knowledge_base src/knowledge_base/knowledge_base.cpp)
+target_include_directories(knowledge_base PUBLIC include ${catkin_INCLUDE_DIRS})
+target_link_libraries(knowledge_base PRIVATE kb_types hospital_state robot_state abstract_task ${catkin_LIBRARIES})
+
+add_library(hospital_tasks ${hospital_task_sources})
+target_link_libraries(hospital_tasks PRIVATE knowledge_base ${catkin_LIBRARIES})
 
 add_library(tree_node_utils src/core/tree_node_utils.cpp)
 target_link_libraries(tree_node_utils knowledge_base ${catkin_LIBRARIES})
@@ -168,47 +197,29 @@ target_link_libraries(tree_nodes
   ${catkin_LIBRARIES}
 )
 
-set(hospital_scheduler_sources
-  src/scheduler/priority.cpp
-  src/scheduler/priority_scheduler.cpp
-)
-
-set(hospital_task_sources
-  src/task/abstract_task.cpp
-  src/task/introduction_task.cpp
-  src/task/escort_task.cpp
-  src/task/simple_task.cpp
-  src/task/check_patient_task.cpp
-  src/task/cleaning_task.cpp
-  src/task/movement_task.cpp
-)
-
-set(json_serializer_src
-  src/core/hospital_json_serializer.cpp
-  include/core/json.hpp
-)
+#set(json_serializer_src
+#  src/core/hospital_json_serializer.cpp
+#  include/core/json.hpp
+#)
 
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
-add_library(hospital_scheduler ${hospital_scheduler_sources})
-target_link_libraries(hospital_scheduler ${catkin_LIBRARIES})
-
-add_library(hospital_tasks ${hospital_task_sources})
-target_link_libraries(hospital_tasks knowledge_base ${catkin_LIBRARIES})
+add_library(hospital_scheduler src/scheduler/priority_scheduler.cpp)
+target_link_libraries(hospital_scheduler kb_types ${catkin_LIBRARIES})
 
 add_library(raw_explanation_server src/raw_explanation_server.cpp)
 target_link_libraries(raw_explanation_server hospital_scheduler knowledge_base ${catkin_LIBRARIES})
 
-add_library(json_serializer_lib ${json_serializer_src})
-target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
+#add_library(json_serializer_lib ${json_serializer_src})
+#target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
 
 ######### Executables
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks hospital_scheduler tree_nodes nav_utils knowledge_base raw_explanation_server)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks abstract_task hospital_scheduler tree_nodes nav_utils knowledge_base raw_explanation_server)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?
@@ -220,5 +231,5 @@ target_link_libraries(movement_action_server ${catkin_LIBRARIES})
 
 if(CATKIN_ENABLE_TESTING)
     catkin_add_gtest(hospital_scheduler-test test/scheduler/priority_scheduler_test.cpp)
-    target_link_libraries(hospital_scheduler-test ${catkin_LIBRARIES} gtest gtest_main hospital_scheduler hospital_tasks nav_utils tree_nodes tree_loader)
+    target_link_libraries(hospital_scheduler-test ${catkin_LIBRARIES} gtest gtest_main hospital_scheduler hospital_tasks abstract_task knowledge_base nav_utils tree_nodes tree_loader)
 endif ()

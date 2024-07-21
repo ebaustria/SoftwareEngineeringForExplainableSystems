@@ -3,13 +3,13 @@
 
 #include "core/tree_node_utils.h"
 #include "core/nav_utils.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/kb_types.h"
 #include <string>
 #include "task/movement_task.h"
 
 class CleaningTask : public MovementTask {
 public:
-    CleaningTask(PersonSharedPtr assigner, const char* name, int room_id, BehaviorTreeFactory* factory);
+    CleaningTask(PersonSharedPtr assigner, const char* name, uint16_t room_id, BehaviorTreeFactory* factory);
 
     void set_blackboard_values() override;
 };

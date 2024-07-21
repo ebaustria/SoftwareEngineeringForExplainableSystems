@@ -3,6 +3,7 @@
 #define PRIORITY_SCHEDULER_H
 
 #include <mutex>
+#include "knowledge_base/kb_types.h"
 #include "task/abstract_task.h"
 
 struct Compare {

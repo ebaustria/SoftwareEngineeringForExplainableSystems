@@ -24,9 +24,8 @@
 #include "tree_nodes/handle_patient_request.h"
 #include "tree_nodes/check_patient_registration.h"
 #include "tree_nodes/clean_room.h"
-#include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
-#include "core/knowledge_base.h"
+#include "knowledge_base/knowledge_base.h"
 
 using namespace BT;
 
@@ -67,6 +66,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
         // Only set new current task if last task is finished
         if (!current_task) {
             current_task = priority_scheduler.dequeue();
+            KnowledgeBase::set_current_task(current_task);
         }
         status = current_task->tick_tree();
 
@@ -89,21 +89,15 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 }
 
 void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
-    std::string scenario;
-    node_handle.getParam("scenario", scenario);
-
-    if (scenario == "scenario_a") {
-        KnowledgeBase::init_scenario_a(current_pos, models);
-        return;
-    }
-    if (scenario == "scenario_b") {
-        KnowledgeBase::init_scenario_b();
-    }
+    int scenario_param;
+    node_handle.getParam("scenario", scenario_param);
+    Scenario scenario = static_cast<Scenario>(scenario_param);
+    KnowledgeBase::init(scenario, current_pos, models);
 }
 
 bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_msgs::GetExplainee::Response& res) {
     PersonSharedPtr person = KnowledgeBase::find_person(req.uid);
-    res.explainee.id = person->id;
+    res.explainee.uid = person->id;
     res.explainee.role = person->role;
     return true;
 }

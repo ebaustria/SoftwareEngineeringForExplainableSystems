@@ -38,7 +38,6 @@ public:
     }
 
     void executeCB(const hospital_msgs::MoveRobotGoalConstPtr &goal) {
-        int num = 0;
         ros::Rate loop_rate(5);
         MoveBaseClient ac("move_base", true);
 

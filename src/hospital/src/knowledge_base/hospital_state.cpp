@@ -1,8 +1,8 @@
-#include "core/knowledge_base.h"
+#include "knowledge_base/hospital_state.h"
 #include "ros/ros.h"
 
 
-void KnowledgeBase::init_base() {
+void HospitalState::init_base() {
     _hospital_state[0] = shared_entity_ptr<Object>(new Object(0, "VendingMachine_1", { 0.0, 0.0, 1.0, 1.0 }, 0.0, -1.0));
     _hospital_state[1] = shared_entity_ptr<Object>(new Object(1, "VendingMachine_2", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 1.0));
     _hospital_state[2] = shared_entity_ptr<Object>(new Object(2, "Toilet_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -1.0));
@@ -21,18 +21,11 @@ void KnowledgeBase::init_base() {
     _hospital_state[15] = shared_entity_ptr<Person>(new Person(15, "MaleVisitorSit_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, Role::visitor));
     _hospital_state[16] = shared_entity_ptr<Person>(new Person(16, "FemaleVisitor_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, Role::visitor));
     _hospital_state[17] = shared_entity_ptr<Person>(new Person(17, "FemaleVisitorSit_2", { 0.0, 0.0, 0.0, 1.0 }, -2.0, 0.0, Role::visitor));
-
-    _failure_explanations[FailureReason::missing_server] = "There is no action server to handle movement.";
-    _failure_explanations[FailureReason::aborted_by_server] = "The action server aborted the movement action.";
-    _failure_explanations[FailureReason::rejected_by_server] = "The action server rejected the movement request.";
-    _failure_explanations[FailureReason::no_cleaning_supplies] = "Tiago did not have enough cleaning supplies to complete the cleaning task.";
-    _failure_explanations[FailureReason::no_medication] = "Tiago is out of medication.";
-    _failure_explanations[FailureReason::no_snacks] = "Tiago is out of snacks.";
 }
 
-void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) {
+void HospitalState::init_scenario_a() {
     ROS_WARN("INITIALIZING SCENARIO A");
-    KnowledgeBase::init_base();
+    HospitalState::init_base();
     Patient male_patient_bed_1(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication);
     _hospital_state[18] = std::make_shared<Patient>(male_patient_bed_1);
     _hospital_state[19] = shared_entity_ptr<Patient>(new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none));
@@ -47,25 +40,18 @@ void KnowledgeBase::init_scenario_a(PoseSharedPtr pose, ModelsSharedPtr models) 
     _hospital_state[28] = shared_entity_ptr<Room>(new Room(28, "Room_D", { 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, true));
     _hospital_state[29] = shared_entity_ptr<Room>(new Room(29, "Room_E", { 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 }, true));
     _hospital_state[30] = shared_entity_ptr<Room>(new Room(30, "Room_F", { 0.0, 0.0, 0.7, 0.7 }, { -18.9124, 8.0539, 0.0 }, true));
-
-    _robot_state.snacks = 1;
-    _robot_state.meds = 1;
-    _robot_state.cleaning_supplies = 1;
-    _robot_state.current_pose = pose;
-
-    _model_states = models;
 }
 
-void KnowledgeBase::init_scenario_b() {
+void HospitalState::init_scenario_b() {
     ROS_WARN("INITIALIZING SCENARIO B");
-    KnowledgeBase::init_base();
+    HospitalState::init_base();
 }
 
-template <typename T> std::shared_ptr<T> KnowledgeBase::shared_entity_ptr(T* type_ptr) {
+template <typename T> std::shared_ptr<T> HospitalState::shared_entity_ptr(T* type_ptr) {
     return std::shared_ptr<T>(type_ptr);
 }
 
-PersonSharedPtr KnowledgeBase::find_person(int id) {
+PersonSharedPtr HospitalState::find_person(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
 
     PersonSharedPtr person = std::dynamic_pointer_cast<Person>(entity);
@@ -74,7 +60,7 @@ PersonSharedPtr KnowledgeBase::find_person(int id) {
     return person;
 }
 
-PatientSharedPtr KnowledgeBase::find_patient(int id) {
+PatientSharedPtr HospitalState::find_patient(uint16_t id) {
     EntitySharedPtr entity = find_entity(id);
     PatientSharedPtr patient = std::dynamic_pointer_cast<Patient>(entity);
 
@@ -83,7 +69,7 @@ PatientSharedPtr KnowledgeBase::find_patient(int id) {
     return patient;
 }
 
-EntitySharedPtr KnowledgeBase::find_entity(int id) {
+EntitySharedPtr HospitalState::find_entity(uint16_t id) {
     EntitySharedPtr entity = _hospital_state.find(id)->second;
 
     assert(entity != 0);
@@ -91,7 +77,7 @@ EntitySharedPtr KnowledgeBase::find_entity(int id) {
     return entity;
 }
 
-EntityWithModelSharedPtr KnowledgeBase::find_entity_with_model(int entity_id) {
+EntityWithModelSharedPtr HospitalState::find_entity_with_model(uint16_t entity_id) {
     EntitySharedPtr entity = find_entity(entity_id);
     EntityWithModelSharedPtr entity_with_model = std::dynamic_pointer_cast<EntityWithModel>(entity);
 
@@ -100,7 +86,7 @@ EntityWithModelSharedPtr KnowledgeBase::find_entity_with_model(int entity_id) {
     return entity_with_model;
 }
 
-RoomSharedPtr KnowledgeBase::find_room(int room_id) {
+RoomSharedPtr HospitalState::find_room(uint16_t room_id) {
     EntitySharedPtr entity = find_entity(room_id);
     RoomSharedPtr room = std::dynamic_pointer_cast<Room>(entity);
 
@@ -109,62 +95,6 @@ RoomSharedPtr KnowledgeBase::find_room(int room_id) {
     return room;
 }
 
-Orientation KnowledgeBase::find_orientation(int id) {
+Orientation HospitalState::find_orientation(uint16_t id) {
     return _hospital_state.find(id)->second->orientation;
-}
-
-RobotState* KnowledgeBase::robot_state() {
-    return &_robot_state;
-}
-
-PoseSharedPtr KnowledgeBase::robot_pose() {
-    return _robot_state.current_pose;
-}
-
-ModelsSharedPtr KnowledgeBase::models() {
-    return _model_states;
-}
-
-void KnowledgeBase::update_state(RobotState& robot_state, int room_id, bool is_dirty) {
-    _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
-    _robot_state.meds = robot_state.meds;
-    _robot_state.snacks = robot_state.snacks;
-
-    RoomSharedPtr room = KnowledgeBase::find_room(room_id);
-
-    room->is_dirty = is_dirty;
-
-    ROS_WARN("Updated state:");
-    ROS_WARN("cleaning supplies: %d", _robot_state.cleaning_supplies);
-    ROS_WARN("is_dirty: %d", room->is_dirty);
-}
-
-void KnowledgeBase::update_state(RobotState& robot_state, int patient_id, PatientRequest& request) {
-    _robot_state.cleaning_supplies = robot_state.cleaning_supplies;
-    _robot_state.meds = robot_state.meds;
-    _robot_state.snacks = robot_state.snacks;
-
-    PatientSharedPtr patient = KnowledgeBase::find_patient(patient_id);
-
-    patient->patient_request = request;
-
-    ROS_WARN("Updated state:");
-    ROS_WARN("meds: %d", _robot_state.meds);
-    ROS_WARN("snacks: %d", _robot_state.snacks);
-    ROS_WARN("patient_request: %d", patient->patient_request);
-}
-
-void KnowledgeBase::set_current_subtask(ConditionNode* node) {
-    Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
-    _robot_state.current_subtask = subtask;
-}
-
-void KnowledgeBase::set_current_subtask(ActionNodeBase* node) {
-    Subtask subtask{ uid: node->UID(), name: node->name(), path: node->fullPath(), type: node->type() };
-    _robot_state.current_subtask = subtask;
-}
-
-void KnowledgeBase::set_failure_reason(FailureReason reason) {
-    std::string failure_explanation = _failure_explanations.find(reason)->second;
-    _robot_state.failure_reason = failure_explanation;
 }
