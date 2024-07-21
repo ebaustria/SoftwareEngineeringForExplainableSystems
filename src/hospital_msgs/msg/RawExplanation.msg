@@ -4,3 +4,4 @@ NextTask next_task
 LastTask last_task
 Subtask subtask
 geometry_msgs/PoseStamped current_pose
+NextTask[] assigner_tasks

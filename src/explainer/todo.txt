@@ -1,0 +1,9 @@
+- (Issue 26) Explanations anpassen
+- (Issue 26) hübschere Erklärungen mit Abfrage des Namens des Tasks
+(- Presentation fortführen)
+- Issue 24 (Arrays + Message-Objekte)
+
+
+- Unterschiede zu den Papern:
+    - Unterscheidung zwischen Identitäten der Nutzer
+    - Erwartungen implementieren

@@ -31,6 +31,7 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
     raw_explanation.current_task = current_task_msg();
     raw_explanation.last_task = last_task_msg();
     raw_explanation.next_task = next_task_msg();
+    raw_explanation.assigner_tasks = next_assigner_tasks();
 
     res.explanation = raw_explanation;
 
@@ -113,3 +114,22 @@ hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
     next_task_msg.assigner.role = assigner->role;
     return next_task_msg;
 }
+
+std::vector<hospital_msgs::NextTask> RawExplanationServer::next_assigner_tasks() {
+    std::vector<hospital_msgs::NextTask> next_assigner_tasks;
+
+    for(int i = 0; i < _priority_scheduler->size() - 1; i++) {
+        if(AbstractTask* current_task = _priority_scheduler->index(i); current_task->assigner()->id == current_assigner()->id) {
+            hospital_msgs::NextTask next_task;
+            next_task.name = current_task->name();
+            next_task.assigner.id = current_task->assigner()->id;
+            next_task.assigner.role = current_task->assigner()->role;
+            next_assigner_tasks.push_back(next_task);
+        }
+    }
+
+
+
+    return next_assigner_tasks;
+}
+

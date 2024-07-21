@@ -28,6 +28,7 @@ private:
     hospital_msgs::CurrentTask current_task_msg();
     hospital_msgs::LastTask last_task_msg();
     hospital_msgs::NextTask next_task_msg();
+    std::vector<hospital_msgs::NextTask> next_assigner_tasks();
 
 public:
     RawExplanationServer(PriorityScheduler* priority_scheduler);
