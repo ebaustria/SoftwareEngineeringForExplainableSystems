@@ -23,6 +23,28 @@ hospital_msgs::Person fetch_explainee(const int uid, ros::ServiceClient& get_exp
     return fetched_explainee;
 }
 
+static std::string convert_task_name_to_explanation(const std::string& task_name) {
+    std::cout << task_name;
+    std::string return_value;
+    if (task_name == "CheckPatient") {
+        return_value.append("checking the status of a patient");
+    } else if (task_name == "CleanRoom") {
+        return_value.append("cleaning the floor");
+    } else if (task_name == "EscortPerson" ) {
+        return_value.append("helping a person to get to a certain place");
+    } else if (task_name == "IntroductionTask") {
+        return_value.append("introducing myself to new person");
+    } else if (task_name == "SimpleTask") {
+        return_value.append("doing something simple");
+    } else if (task_name == "IdleTask") {
+        return_value.append("not doing anything, because there is nothing todo");
+    } else {
+        return_value.append("nothing, because there is some Error in converting the task_name to a meaningful explanation");
+    }
+
+    return return_value;
+}
+
 std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explanation, const int uid, ros::ServiceClient& get_explainee_client) {
     std::string parsed_explanation;
     hospital_msgs::CurrentTask current_task = raw_explanation.current_task;
@@ -35,9 +57,16 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         parsed_explanation
-        .append("Currently I am doing the task: ").append(raw_explanation.current_task.name)
+        .append("Currently I'm ").append(convert_task_name_to_explanation(current_task.name)).append(". This was requested by ");
+        if(!matching_id) {
+            parsed_explanation.append("the ").append(std::to_string(current_task.assigner.role)).append(" with ID: ").append("" + fetched_explainee.id);
+        }else {
+            parsed_explanation.append("you.");
+        }
+
+        parsed_explanation
         .append("\n")
-        .append("For that purpose my current position is: ")
+        .append("Therefore you can find me here: ")
         .append("\n")
         .append("X-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.x))
         .append("\n")
@@ -45,29 +74,56 @@ std::string parse_current_task_request(hospital_msgs::RawExplanation& raw_explan
         .append("\n")
         .append("Z-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.z));
     } else if (role == Role::patient) {
+        parsed_explanation.append("Dear patient, ")
+        .append("\n");
+
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("I'm currently ").append(convert_task_name_to_explanation(current_task.name)).append(".");
+            parsed_explanation.append("Therefore you can find me here: ")
+            .append("\n")
+            .append("X-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.x))
+            .append("\n")
+            .append("Y-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.y))
+            .append("\n")
+            .append("Z-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.z));
+
         } else {
             // Vague explanation
             // Patient
             parsed_explanation
             .append("Dear Patient, ")
-            .append("currently I am doing the task: ").append(raw_explanation.current_task.name)
-            .append("\n")
-            .append("Do you need anything else?");
+            .append("currently I am ").append(convert_task_name_to_explanation(current_task.name));
         }
+
+        parsed_explanation
+        .append("\n")
+        .append("Do you need anything else?");
     } else {
+        parsed_explanation
+        .append("Dear Visitor, ")
+        .append("\n");
+
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("currently I'm going for ").append(convert_task_name_to_explanation(current_task.name)).append(".")
+            .append("\n")
+            .append("If you need help in any other way, you can find me here: ")
+            .append("X-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.x))
+            .append("\n")
+            .append("Y-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.y))
+            .append("\n")
+            .append("Z-Coord: " + std::to_string(raw_explanation.current_pose.pose.position.z))
+            .append("\n")
+            .append("Just ask me or a supervisor!");
+
         } else {
             // Vague explanation
             // Visitor, Default in case of unknown permission type
             parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
             .append("I'm sorry, but I am not allowed to provide this information.")
             .append("\n")
-            .append("May I help in another way?");
+            .append("May I help in another way? You can also ask the supervisor.");
         }
     }
 
@@ -84,30 +140,45 @@ std::string parse_next_task_request(hospital_msgs::RawExplanation& raw_explanati
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         parsed_explanation
-        .append("The next task will be: ").append(next_task.name)
-        .append("\n")
-        .append("Are there any other things I can do to assist you?");
+        .append("The next thing I will do is: ").append(convert_task_name_to_explanation(next_task.name)).append(" which was requested by")
+        .append("\n");
+        if(!matching_id) {
+            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
+        }else {
+            parsed_explanation.append("you.");
+        }
+        parsed_explanation.append("\n");
+        parsed_explanation.append("Are there any other things I can do to assist you?");
     } else if (role == Role::patient) {
+        parsed_explanation
+            .append("Dear Patient, ")
+        .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("the next thing I will do is ").append(convert_task_name_to_explanation(next_task.name)).append(" which you requested earlier.")
+            .append("\n")
+            .append("Do you wish to abort it or may I do anything else?");
         } else {
             // Vague explanation
             // Patient
             parsed_explanation
-            .append("Dear Patient, ")
             .append("the next thing I will do is: ").append(next_task.name)
             .append("\n")
             .append("Can I help you with something else?");
         }
     } else {
+        parsed_explanation
+            .append("Dear Visitor, ")
+            .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("currently I'm going after your task: ").append(convert_task_name_to_explanation(next_task.name)).append(".")
+            .append("\n")
+            .append("If you need help in any other way, just ask me or a supervisor!");
         } else {
             // Vague explanation
             // Visitor, Default in case of unknown permission type
             parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
             .append("I'm sorry, but I am not allowed to provide this information.")
             .append("\n")
             .append("May I help in another way?");
@@ -127,30 +198,49 @@ std::string parse_last_task_request(hospital_msgs::RawExplanation& raw_explanati
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         parsed_explanation
-        .append("The last task I did was: ").append(last_task.name)
+        .append("The last thing I did was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
+        .append("\n")
+        .append("It was requested by ");
+
+        if(!matching_id) {
+            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
+        }else {
+            parsed_explanation.append("you.");
+        }
+
+        parsed_explanation
         .append("\n")
         .append("Are there any problems?");
     } else if (role == Role::patient) {
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("I've just completed the task you gave me earlier which was ").append(convert_task_name_to_explanation(last_task.name)).append(".")
+            .append("\n")
+            .append("Do you want me to do anything else?");
         } else {
             // Vague explanation
             // Patient
-            parsed_explanation
-            .append("Dear Patient, ")
-            .append("the last thing I did was: ").append(last_task.name)
+           parsed_explanation
+            .append("the last thing I did was ").append(convert_task_name_to_explanation(last_task.name))
             .append("\n")
             .append("Can I help you with something else?");
         }
     } else {
+        parsed_explanation
+            .append("Dear Visitor, ")
+            .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation.append("I've just completed the task you gave me earlier which was").append(convert_task_name_to_explanation(last_task.name)).append(".")
+            .append("\n")
+            .append("Can I help you with something else?");
         } else {
             // Vague explanation
             // Visitor, Default in case of unknown permission type
             parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
             .append("I'm sorry, but I am not allowed to provide this information.")
             .append("\n")
             .append("May I help in another way?");
@@ -172,7 +262,13 @@ std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation
     if (role == Role::medical_professional) {
         // Doctor, Nurse
         parsed_explanation
-        .append("I'm currently doing the task: ").append(current_task.name)
+        .append("Currently I'm ").append(convert_task_name_to_explanation(current_task.name)).append(" which was requested by ");
+        if(!matching_id) {
+            parsed_explanation.append("the ").append("" + fetched_explainee.role).append(" with ID: ").append("" + fetched_explainee.id);
+        }else {
+            parsed_explanation.append("you.");
+        }
+        parsed_explanation
         .append(" and to fulfill it I have the subgoal: ").append(subtask.name).append(" with ")
         .append("\n")
         .append("ID: ").append(std::to_string(subtask.uid)).append(" and ")
@@ -190,27 +286,59 @@ std::string parse_current_subtask(hospital_msgs::RawExplanation &raw_explanation
         .append("Z-Coord: " + std::to_string(current_pose.pose.position.z));
 
     } else if (role == Role::patient) {
+        parsed_explanation
+        .append("Dear Patient, ")
+        .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation
+            .append("the current thing I do is ").append(convert_task_name_to_explanation(current_task.name)).append(" which you requested earlier.")
+            .append("\n")
+            .append("Therefore the current Subtask I'm working on is: ").append(subtask.name).append(".")
+            .append("\n")
+            .append("If you need anything, this is my current location: ")
+            .append("\n")
+            .append("X-Coord: " + std::to_string(current_pose.pose.position.x))
+            .append("\n")
+            .append("Y-Coord: " + std::to_string(current_pose.pose.position.y))
+            .append("\n")
+            .append("Z-Coord: " + std::to_string(current_pose.pose.position.z))
+            .append("\n")
+            .append("Don't hesitate to ask!");
+
         } else {
             // Vague explanation
             // Patient
             parsed_explanation
-            .append("Dear Patient, ")
-            .append("to fulfill my current task: ").append(current_task.name).append(", ")
+            .append("I am ").append(convert_task_name_to_explanation(current_task.name)).append(" right now and therefore")
             .append("\n")
-            .append("I am currently doing: ").append(subtask.name);
+            .append("I am doing the subtask: ").append(subtask.name);
         }
 
     } else {
+        parsed_explanation
+            .append("Dear Visitor, ")
+            .append("\n");
         if (matching_id) {
             // Detailed explanation
+            parsed_explanation
+            .append("I'm ").append(current_task.name).append(" right now.")
+            .append("\n")
+            .append("Therefore the current Subtask I'm working on is: ").append(subtask.name).append(".")
+            .append("\n")
+            .append("If you need anything, this is my current location: ")
+            .append("\n")
+            .append("X-Coord: " + std::to_string(current_pose.pose.position.x))
+            .append("\n")
+            .append("Y-Coord: " + std::to_string(current_pose.pose.position.y))
+            .append("\n")
+            .append("Z-Coord: " + std::to_string(current_pose.pose.position.z))
+            .append("\n")
+            .append("Just ask me!");
         } else {
             // Visitor, Default in case of unknown permission type
             // Vague explanation
             parsed_explanation
-            .append("Dear Visitor, ")
-            .append("\n")
             .append("I'm sorry, but I am not allowed to provide this information.")
             .append("\n")
             .append("May I help in another way?");
@@ -259,7 +387,7 @@ std::string parse_cause_of_failure_request(hospital_msgs::RawExplanation &raw_ex
             .append("\n")
             .append("A nurse is already informed and will take care of the problem.")
             .append("\n")
-            .append("Do you want something else?");
+            .append("Can I help you with something else?");
         }
 
     } else {
