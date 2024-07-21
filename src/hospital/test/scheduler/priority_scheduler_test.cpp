@@ -1,7 +1,6 @@
 #include <gtest/gtest.h>
 #include <ros/ros.h>
 
-#include "scheduler/priority.h"
 #include "scheduler/priority_scheduler.h"
 
 #include <task/introduction_task.h>

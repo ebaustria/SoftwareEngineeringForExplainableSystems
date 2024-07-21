@@ -117,9 +117,9 @@ GetRawExplanation send_raw_explanation_request(ros::ServiceClient& raw_explanati
     std_msgs::Empty empty_msg;
     get_raw_explanation.request.request = empty_msg;
     if(raw_explanation_client.call(get_raw_explanation)) {
-        ROS_INFO("Request successfull! Response-Data: ");
+        ROS_INFO("Request for raw explanation data was successful!");
     }else {
-        ROS_ERROR("Failed to retrieve valid response data from hospital server during explainer and hospital communication!");
+        ROS_ERROR("Failed to retrieve valid response data from raw explanation server!");
     }
     return get_raw_explanation;
 }

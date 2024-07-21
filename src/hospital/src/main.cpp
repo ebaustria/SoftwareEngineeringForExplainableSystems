@@ -66,8 +66,12 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 
         // Only set new current task if last task is finished
         if (!current_task) {
-            current_task = priority_scheduler.dequeue();
-            KnowledgeBase::set_current_task(current_task);
+            // DO NOT CHANGE!!!
+            TaskSharedPtr top = priority_scheduler.top();
+            assert(top != 0);
+            current_task = top.get();
+            assert(current_task != 0);
+            KnowledgeBase::set_current_task(top);
         }
         status = current_task->tick_tree();
 
@@ -78,6 +82,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
             HistoryTask* history_task = new HistoryTask(current_task->assigner(), current_task->name(), current_task->priority(), status);
             priority_scheduler.enqueue_history_task(history_task);
             current_task = nullptr;
+            priority_scheduler.dequeue();
         }
 
         if (!priority_scheduler.is_empty()) {

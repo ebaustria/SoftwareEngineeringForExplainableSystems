@@ -24,11 +24,11 @@ void RobotState::init_base(PoseSharedPtr pose) {
     _current_pose = pose;
 }
 
-AbstractTask* RobotState::current_task() {
+TaskSharedPtr RobotState::current_task() {
     return _current_task;
 }
 
-void RobotState::set_current_task(AbstractTask* current_task) {
+void RobotState::set_current_task(TaskSharedPtr current_task) {
     _current_task = current_task;
 }
 

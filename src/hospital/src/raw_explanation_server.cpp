@@ -41,7 +41,7 @@ bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Requ
 }
 
 PersonSharedPtr RawExplanationServer::current_assigner() {
-    AbstractTask* task = KnowledgeBase::robot_state()->current_task();
+    TaskSharedPtr task = KnowledgeBase::robot_state()->current_task();
     assert(task != 0);
 
     PersonSharedPtr assigner = task->assigner();
@@ -82,7 +82,7 @@ hospital_msgs::CurrentTask RawExplanationServer::current_task_msg() {
         return current_task_msg;
     }
 
-    AbstractTask* task = KnowledgeBase::robot_state()->current_task();
+    TaskSharedPtr task = KnowledgeBase::robot_state()->current_task();
     assert(task != 0);
 
     PersonSharedPtr assigner = task->assigner();
@@ -126,7 +126,7 @@ hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
         return next_task_msg;
     }
 
-    AbstractTask* next_task = _priority_scheduler->index(1);
+    TaskSharedPtr next_task = _priority_scheduler->index(1);
     assert(next_task != 0);
 
     PersonSharedPtr assigner = next_task->assigner();
@@ -141,7 +141,7 @@ hospital_msgs::NextTask RawExplanationServer::next_task_msg() {
 std::vector<hospital_msgs::NextTask> RawExplanationServer::next_assigner_tasks() {
     std::vector<hospital_msgs::NextTask> next_assigner_tasks;
     for(int i = 0; i < _priority_scheduler->size() - 1; i++) {
-        AbstractTask* current_task = _priority_scheduler->index(i);
+        TaskSharedPtr current_task = _priority_scheduler->index(i);
         hospital_msgs::NextTask next_task;
         next_task.name = current_task->name();
         next_task.assigner.uid = current_task->assigner()->id;

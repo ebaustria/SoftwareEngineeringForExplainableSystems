@@ -100,7 +100,7 @@ void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, P
     ROS_WARN("patient_request: %d", patient->patient_request);
 }
 
-void KnowledgeBase::set_current_task(AbstractTask* task) {
+void KnowledgeBase::set_current_task(TaskSharedPtr task) {
     _robot_state.set_current_task(task);
 }
 

@@ -1,6 +1,7 @@
 #ifndef INITIALIZER_H
 #define INITIALIZER_H
 
+#include <memory>
 #include "behaviortree_cpp/bt_factory.h"
 #include "knowledge_base/kb_types.h"
 #include "knowledge_base/knowledge_base.h"
