@@ -2,20 +2,20 @@
 
 #include <iostream>
 
-void PriorityScheduler::enqueue(AbstractTask* tiago_task) {
+void PriorityScheduler::enqueue(TaskSharedPtr tiago_task) {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     tiago_task->init_queue_time();
     _queue.push(tiago_task);
     ros::Duration(0.01).sleep();
 }
 
-AbstractTask* PriorityScheduler::dequeue() {
+TaskSharedPtr PriorityScheduler::dequeue() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     if(_queue.empty()) {
         return nullptr;
     }
 
-    AbstractTask* return_value = _queue.top();
+    TaskSharedPtr return_value = _queue.top();
     _queue.pop();
     return return_value;
 }
@@ -41,7 +41,7 @@ int PriorityScheduler::size() {
     return static_cast<int>(_queue.size());
 }
 
-AbstractTask *PriorityScheduler::index(const int index) {
+TaskSharedPtr PriorityScheduler::index(const int index) {
     if(index < 0 || index > _queue.size() - 1) {
         throw std::out_of_range("Invalid parameter index: " + std::to_string(index) + ", but actual size of the priority_queue is: " + std::to_string(_queue.size()));
     }
@@ -49,7 +49,7 @@ AbstractTask *PriorityScheduler::index(const int index) {
     // lock the original priority_queue
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
 
-    std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> copied_priority_queue(_queue);
+    std::priority_queue<TaskSharedPtr, std::vector<TaskSharedPtr>, Compare> copied_priority_queue(_queue);
 
     for(int i = 0; i < index; i++) {
         copied_priority_queue.pop();
@@ -58,7 +58,7 @@ AbstractTask *PriorityScheduler::index(const int index) {
     return copied_priority_queue.top();
 }
 
-AbstractTask *PriorityScheduler::top() {
+TaskSharedPtr PriorityScheduler::top() {
     std::lock_guard<std::mutex> lock(_mutex_priority_queue);
     return _queue.top();
 }

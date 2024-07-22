@@ -4,6 +4,7 @@
 #include "knowledge_base/kb_types.h"
 #include "knowledge_base/hospital_state.h"
 #include "knowledge_base/robot_state.h"
+#include "scheduler/priority_scheduler.h"
 #include "task/abstract_task.h"
 
 class KnowledgeBase {
@@ -20,7 +21,7 @@ public:
     static ModelsSharedPtr models();
     static void update_state(RobotState& robot_state, uint16_t room_id, bool is_dirty);
     static void update_state(RobotState& robot_state, uint16_t patient_id, PatientRequest& request);
-    static void set_current_task(AbstractTask* task);
+    static void set_current_task(TaskSharedPtr task);
     static void set_current_subtask(ConditionNode* node);
     static void set_current_subtask(ActionNodeBase* node);
     static void set_last_failure(FailureReason reason);

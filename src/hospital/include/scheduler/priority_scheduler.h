@@ -2,12 +2,15 @@
 #ifndef PRIORITY_SCHEDULER_H
 #define PRIORITY_SCHEDULER_H
 
+#include <memory>
 #include <mutex>
 #include "knowledge_base/kb_types.h"
 #include "task/abstract_task.h"
 
+typedef std::shared_ptr<AbstractTask> TaskSharedPtr;
+
 struct Compare {
-    bool operator()(const AbstractTask* a, const AbstractTask* b) const {
+    bool operator()(const TaskSharedPtr a, const TaskSharedPtr b) const {
         if (a->priority() == b->priority()) {
             return a->queue_time() >= b->queue_time();
         }
@@ -31,9 +34,9 @@ struct HistoryTask {
 
 class PriorityScheduler {
     private:
-        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _queue;
+        std::priority_queue<TaskSharedPtr, std::vector<TaskSharedPtr>, Compare> _queue;
 
-        std::priority_queue<AbstractTask*, std::vector<AbstractTask*>, Compare> _priority_queue();
+        std::priority_queue<TaskSharedPtr, std::vector<TaskSharedPtr>, Compare> _priority_queue();
 
         std::mutex _mutex_priority_queue;
         std::mutex _mutex_history;
@@ -56,7 +59,7 @@ class PriorityScheduler {
          * Enqueues a new Task into the priority_queue. Thread safe.
          * @param tiago_task a new TiagoTask to enqueue
          */
-        void enqueue(AbstractTask* tiago_task);
+        void enqueue(TaskSharedPtr tiago_task);
 
         /**
          * Enqueues a new HistoryTask (pointer) into the history queue. Thread safe.
@@ -69,17 +72,17 @@ class PriorityScheduler {
          * @return top element of the priority_queue, if the priority_queue is not empty
          * @return nullptr otherwise
          */
-        AbstractTask* dequeue();
+        TaskSharedPtr dequeue();
 
         /**
-         * Returns a pointer (AbstractTask*) to the task at the accessed index
+         * Returns a pointer (TaskSharedPtr) to the task at the accessed index
          * @param index the index to access
-         * @return AbstractTask*, pointer of the task at the accessed index
+         * @return TaskSharedPtr, pointer of the task at the accessed index
          * @throws std::out_of_range if the accessed index is greater than the current size of the priority_queue or less than 0
          */
-        AbstractTask* index(int index);
+        TaskSharedPtr index(int index);
 
-        AbstractTask* top();
+        TaskSharedPtr top();
 
         /**
          * Checks if the priority_queue is empty. Thread safe.

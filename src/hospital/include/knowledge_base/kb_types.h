@@ -7,7 +7,7 @@
 #include <memory>
 #include <map>
 
-enum Scenario : int { a, b };
+enum Scenario : int { a, b, c };
 
 enum Priority : int {
     EMERGENCY = 4,

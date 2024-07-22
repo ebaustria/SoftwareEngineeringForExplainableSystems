@@ -4,14 +4,15 @@
 #include "ros/ros.h"
 
 void KnowledgeBase::init(Scenario scenario, PoseSharedPtr pose, ModelsSharedPtr models) {
-    _robot_state.init(scenario, pose);
     _model_states = models;
 
     if (scenario == Scenario::a) {
         HospitalState::init_scenario_a();
+        _robot_state.init_scenario_a(pose);
         return;
     }
     HospitalState::init_scenario_b();
+    _robot_state.init_scenario_b(pose);
 }
 
 PersonSharedPtr KnowledgeBase::find_person(uint16_t id) {
@@ -99,7 +100,7 @@ void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, P
     ROS_WARN("patient_request: %d", patient->patient_request);
 }
 
-void KnowledgeBase::set_current_task(AbstractTask* task) {
+void KnowledgeBase::set_current_task(TaskSharedPtr task) {
     _robot_state.set_current_task(task);
 }
 

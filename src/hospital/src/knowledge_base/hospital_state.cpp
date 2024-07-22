@@ -26,11 +26,10 @@ void HospitalState::init_base() {
 void HospitalState::init_scenario_a() {
     ROS_WARN("INITIALIZING SCENARIO A");
     HospitalState::init_base();
-    Patient male_patient_bed_1(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication);
-    _hospital_state[18] = std::make_shared<Patient>(male_patient_bed_1);
+    _hospital_state[18] = shared_entity_ptr<Patient>(new Patient(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication));
     _hospital_state[19] = shared_entity_ptr<Patient>(new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none));
     _hospital_state[20] = shared_entity_ptr<Patient>(new Patient(20, "ElderLadyPatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none));
-    _hospital_state[21] = shared_entity_ptr<Patient>(new Patient(21, "ElderMalePatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::nurse));
+    _hospital_state[21] = shared_entity_ptr<Patient>(new Patient(21, "ElderMalePatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::medication));
     _hospital_state[22] = shared_entity_ptr<Patient>(new Patient(22, "ElderLadyPatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::snack));
     _hospital_state[23] = shared_entity_ptr<Patient>(new Patient(23, "PatientFSit_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, PatientRequest::nurse));
     _hospital_state[24] = shared_entity_ptr<Patient>(new Patient(24, "PatientWheelChair_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, PatientRequest::none));
@@ -45,6 +44,19 @@ void HospitalState::init_scenario_a() {
 void HospitalState::init_scenario_b() {
     ROS_WARN("INITIALIZING SCENARIO B");
     HospitalState::init_base();
+    _hospital_state[18] = shared_entity_ptr<Patient>(new Patient(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::snack));
+    _hospital_state[19] = shared_entity_ptr<Patient>(new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::nurse));
+    _hospital_state[20] = shared_entity_ptr<Patient>(new Patient(20, "ElderLadyPatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::nurse));
+    _hospital_state[21] = shared_entity_ptr<Patient>(new Patient(21, "ElderMalePatient_2", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::snack));
+    _hospital_state[22] = shared_entity_ptr<Patient>(new Patient(22, "ElderLadyPatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::medication));
+    _hospital_state[23] = shared_entity_ptr<Patient>(new Patient(23, "PatientFSit_1", { 0.0, 0.0, 1.0, 0.0 }, 1.0, 0.0, PatientRequest::nurse));
+    _hospital_state[24] = shared_entity_ptr<Patient>(new Patient(24, "PatientWheelChair_1", { 0.0, 0.0, 0.0, 1.0 }, -1.0, 0.0, PatientRequest::snack));
+    _hospital_state[25] = shared_entity_ptr<Room>(new Room(25, "Room_A", { 0.0, 0.0, -0.7, 0.7 }, { -19.1375, -7.1229, 0.0 }, false));
+    _hospital_state[26] = shared_entity_ptr<Room>(new Room(26, "Room_B", { 0.0, 0.0, -0.7, 0.7 }, { -33.084, -7.04748, 0.0 }, true));
+    _hospital_state[27] = shared_entity_ptr<Room>(new Room(27, "Room_C", { 0.0, 0.0, 1.0, 0.0 }, { -36.8394, -4.34988, 0.0 }, true));
+    _hospital_state[28] = shared_entity_ptr<Room>(new Room(28, "Room_D", { 0.0, 0.0, 0.7, 0.7 }, { -34.6746, 8.20617, 0.0 }, false));
+    _hospital_state[29] = shared_entity_ptr<Room>(new Room(29, "Room_E", { 0.0, 0.0, 0.7, 0.7 }, { -32.785, 8.10384, 0.0 }, true));
+    _hospital_state[30] = shared_entity_ptr<Room>(new Room(30, "Room_F", { 0.0, 0.0, 0.7, 0.7 }, { -18.9124, 8.0539, 0.0 }, false));
 }
 
 template <typename T> std::shared_ptr<T> HospitalState::shared_entity_ptr(T* type_ptr) {

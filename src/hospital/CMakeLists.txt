@@ -150,6 +150,9 @@ set_target_properties(kb_types PROPERTIES LINKER_LANGUAGE CXX)
 target_include_directories(kb_types INTERFACE include ${catkin_INCLUDE_DIRS})
 target_link_libraries(kb_types ${catkin_LIBRARIES})
 
+add_library(hospital_scheduler src/scheduler/priority_scheduler.cpp)
+target_link_libraries(hospital_scheduler kb_types ${catkin_LIBRARIES})
+
 add_library(abstract_task src/task/abstract_task.cpp)
 target_include_directories(abstract_task PUBLIC include ${catkin_INCLUDE_DIRS})
 target_link_libraries(abstract_task PRIVATE kb_types ${catkin_LIBRARIES})
@@ -160,14 +163,17 @@ target_link_libraries(hospital_state PRIVATE kb_types ${catkin_LIBRARIES})
 
 add_library(robot_state src/knowledge_base/robot_state.cpp)
 target_include_directories(robot_state PUBLIC include ${catkin_INCLUDE_DIRS})
-target_link_libraries(robot_state PRIVATE kb_types abstract_task ${catkin_LIBRARIES})
+target_link_libraries(robot_state PRIVATE kb_types hospital_scheduler abstract_task ${catkin_LIBRARIES})
 
 add_library(knowledge_base src/knowledge_base/knowledge_base.cpp)
 target_include_directories(knowledge_base PUBLIC include ${catkin_INCLUDE_DIRS})
-target_link_libraries(knowledge_base PRIVATE kb_types hospital_state robot_state abstract_task ${catkin_LIBRARIES})
+target_link_libraries(knowledge_base PRIVATE kb_types hospital_state hospital_scheduler robot_state abstract_task ${catkin_LIBRARIES})
 
 add_library(hospital_tasks ${hospital_task_sources})
 target_link_libraries(hospital_tasks PRIVATE knowledge_base ${catkin_LIBRARIES})
+
+add_library(initializer src/knowledge_base/initializer.cpp)
+target_link_libraries(initializer PRIVATE hospital_tasks hospital_scheduler kb_types knowledge_base ${catkin_LIBRARIES})
 
 add_library(tree_node_utils src/core/tree_node_utils.cpp)
 target_link_libraries(tree_node_utils knowledge_base ${catkin_LIBRARIES})
@@ -206,8 +212,6 @@ target_link_libraries(tree_nodes
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/hospital_node.cpp)
-add_library(hospital_scheduler src/scheduler/priority_scheduler.cpp)
-target_link_libraries(hospital_scheduler kb_types ${catkin_LIBRARIES})
 
 add_library(raw_explanation_server src/raw_explanation_server.cpp)
 target_link_libraries(raw_explanation_server hospital_scheduler knowledge_base ${catkin_LIBRARIES})
@@ -219,7 +223,7 @@ target_link_libraries(raw_explanation_server hospital_scheduler knowledge_base $
 
 add_executable(hospital_main src/main.cpp src/core/tree_loader.cpp)
 target_include_directories(hospital_main PRIVATE ${catkin_INCLUDE_DIRS})
-target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks abstract_task hospital_scheduler tree_nodes nav_utils knowledge_base raw_explanation_server)
+target_link_libraries(hospital_main ${catkin_LIBRARIES} tree_loader hospital_tasks abstract_task hospital_scheduler tree_nodes nav_utils knowledge_base initializer raw_explanation_server)
 
 add_executable(movement_action_server src/movement_action_server.cpp)
 target_include_directories(movement_action_server PRIVATE ${catkin_INCLUDE_DIRS}) # TODO: Why private?

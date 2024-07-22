@@ -26,6 +26,7 @@
 #include "tree_nodes/clean_room.h"
 #include "scheduler/priority_scheduler.h"
 #include "knowledge_base/knowledge_base.h"
+#include "knowledge_base/initializer.h"
 
 using namespace BT;
 
@@ -65,8 +66,12 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
 
         // Only set new current task if last task is finished
         if (!current_task) {
-            current_task = priority_scheduler.dequeue();
-            KnowledgeBase::set_current_task(current_task);
+            // DO NOT CHANGE!!!
+            TaskSharedPtr top = priority_scheduler.top();
+            assert(top != 0);
+            current_task = top.get();
+            assert(current_task != 0);
+            KnowledgeBase::set_current_task(top);
         }
         status = current_task->tick_tree();
 
@@ -77,6 +82,7 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
             HistoryTask* history_task = new HistoryTask(current_task->assigner(), current_task->name(), current_task->priority(), status);
             priority_scheduler.enqueue_history_task(history_task);
             current_task = nullptr;
+            priority_scheduler.dequeue();
         }
 
         if (!priority_scheduler.is_empty()) {
@@ -88,11 +94,13 @@ void run(PriorityScheduler& priority_scheduler, tf::TransformListener& listener,
     }
 }
 
-void initialize_knowledge_base(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models) {
+void initialize_scenario(ros::NodeHandle& node_handle, PoseSharedPtr current_pos, ModelsSharedPtr models, PriorityScheduler* scheduler, BehaviorTreeFactory* factory) {
     int scenario_param;
     node_handle.getParam("scenario", scenario_param);
     Scenario scenario = static_cast<Scenario>(scenario_param);
-    KnowledgeBase::init(scenario, current_pos, models);
+
+    InitializerConfig config{scenario, current_pos, models, scheduler, factory};
+    Initializer::init(config);
 }
 
 bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_msgs::GetExplainee::Response& res) {
@@ -105,6 +113,7 @@ bool get_explainee_callback(hospital_msgs::GetExplainee::Request& req, hospital_
 int main(int argc, char* argv[]) {
     ros::init(argc, argv, "hospital_main");
     ros::NodeHandle nh;
+    PriorityScheduler priority_scheduler;
     ModelsSharedPtr model_states = ros::topic::waitForMessage<gazebo_msgs::ModelStates>("gazebo/model_states", nh);
     PoseSharedPtr current_pos = std::make_shared<geometry_msgs::PoseStamped>();
     ros::Publisher pose_pub = nh.advertise<geometry_msgs::PoseStamped>("robot_position", 1000);
@@ -114,7 +123,6 @@ int main(int argc, char* argv[]) {
     ros::ServiceServer explainee_server = nh.advertiseService("get_explainee_service", get_explainee_callback);
     tf::TransformListener tf_listener;
     update_position(tf_listener, current_pos, pose_pub);
-    initialize_knowledge_base(nh, current_pos, model_states);
 
     /* Behavior tree setup */
     BehaviorTreeFactory factory;
@@ -131,29 +139,7 @@ int main(int argc, char* argv[]) {
     RegisterRosAction<MoveBot>(factory, "MoveToRoom", nh);
     TreeLoader::register_trees(factory);
 
-    /* Priority scheduler setup */
-    PriorityScheduler priority_scheduler;
-    // EscortTask escort_task_2("EscortPerson", "ElderMalePatient_1", "Toilet_5", current_pos, model_states, &factory);
-    // EscortTask escort_task_3("EscortPerson", "ElderMalePatient_2", "Toilet_4", current_pos, model_states, &factory);
-    // EscortTask escort_task_4("EscortPerson", "ElderLadyPatient_1", "Toilet_4", current_pos, model_states, &factory);
-
-    std::string visitor_on_phone = "MaleVisitorOnPhone_1";
-    EscortTask escort_task_1(KnowledgeBase::find_person(20), "EscortPerson", 20, 6, &factory);
-    CheckPatientTask check_patient_task(KnowledgeBase::find_person(12), "CheckPatient", 21, &factory);
-    CleaningTask cleaning_task_1(KnowledgeBase::find_person(12), "CleanRoom", 29, &factory);
-    CleaningTask cleaning_task_2(KnowledgeBase::find_person(12), "CleanRoom", 27, &factory);
-    CleaningTask cleaning_task_3(KnowledgeBase::find_person(12), "CleanRoom", 26, &factory);
-    IntroductionTask introduction_task(KnowledgeBase::find_person(13), "IntroductionTask", &factory);
-
-    // priority_scheduler.enqueue(&introduction_task);
-    // priority_scheduler.enqueue(&escort_task_1);
-    priority_scheduler.enqueue(&cleaning_task_1);
-    priority_scheduler.enqueue(&cleaning_task_3);
-    priority_scheduler.enqueue(&cleaning_task_2);
-    priority_scheduler.enqueue(&check_patient_task);
-    // priority_scheduler.enqueue(&escort_task_2);
-    // priority_scheduler.enqueue(&escort_task_3);
-    // priority_scheduler.enqueue(&escort_task_4);
+    initialize_scenario(nh, current_pos, model_states, &priority_scheduler, &factory);
 
     RawExplanationServer raw_explanation_server(&priority_scheduler);
 
