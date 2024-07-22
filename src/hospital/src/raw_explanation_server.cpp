@@ -59,7 +59,7 @@ hospital_msgs::FailedTask RawExplanationServer::failed_task_msg() {
     failed_task_msg.priority = failed_task.priority;
 
     if (!failed_task.assigner) {
-        failed_task_msg.assigner.uid = -1;
+        failed_task_msg.assigner.uid = 0xFFFF;
         failed_task_msg.assigner.role = Role::invalid;
         return failed_task_msg;
     }
