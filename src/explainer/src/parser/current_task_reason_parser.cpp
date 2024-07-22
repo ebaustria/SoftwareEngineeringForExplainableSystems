@@ -91,7 +91,7 @@ std::string CurrentTaskReasonParser::detailed_patient_explanation() {
     .append("\n")
     .append("Z-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.z));
 
-    parsed_explanation.append("There are currently ").append(std::to_string(_enqueued_assigner_tasks.size())).append(" eqneued tasks which where requested by you.")
+    parsed_explanation.append("There are currently ").append(std::to_string(_enqueued_assigner_tasks.size())).append(" enqueued tasks which were requested by you.")
     .append("\n");
 
     if(_tasks_remaining_until_first_assigner_task == 0) {
