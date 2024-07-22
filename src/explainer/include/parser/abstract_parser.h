@@ -2,7 +2,10 @@
 #define ABSTRACT_PARSER_H
 
 #include <string>
+#include "hospital_msgs/RawExplanation.h"
 #include "knowledge_base/knowledge_base.h"
+
+typedef std::shared_ptr<hospital_msgs::RawExplanation> RawExpPtr;
 
 class AbstractParser {
 private:

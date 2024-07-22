@@ -1,7 +1,7 @@
 #include "parser/failure_cause_parser.h"
 
-FailureCauseParser::FailureCauseParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
-    _failed_task = _raw_explanation.failed_task;
+FailureCauseParser::FailureCauseParser(uint16_t uid, int16_t role, RawExpPtr& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
+    _failed_task = _raw_explanation->failed_task;
     _matching_id = _uid == _failed_task.assigner.uid;
 }
 

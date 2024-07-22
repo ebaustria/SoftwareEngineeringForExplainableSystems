@@ -2,7 +2,6 @@
 #define FAILURE_CAUSE_PARSER_H
 
 #include <string>
-#include "hospital_msgs/RawExplanation.h"
 #include "parser/abstract_parser.h"
 
 class FailureCauseParser : public AbstractParser {
@@ -16,10 +15,10 @@ private:
     std::string no_failure_patient_explanation();
     std::string no_failure_visitor_explanation();
 
-    hospital_msgs::RawExplanation _raw_explanation;
+    RawExpPtr _raw_explanation;
     hospital_msgs::FailedTask _failed_task;
 public:
-    FailureCauseParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
+    FailureCauseParser(uint16_t uid, int16_t role, RawExpPtr& raw_explanation);
 };
 
 #endif //FAILURE_CAUSE_PARSER_H

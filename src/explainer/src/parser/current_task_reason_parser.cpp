@@ -1,8 +1,8 @@
 #include "parser/current_task_reason_parser.h"
 
-CurrentTaskReasonParser::CurrentTaskReasonParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
-    hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
-    _enqueued_tasks = _raw_explanation.assigner_tasks;
+CurrentTaskReasonParser::CurrentTaskReasonParser(uint16_t uid, int16_t role, RawExpPtr& raw_explanation) : AbstractParser(uid, role), _raw_explanation(raw_explanation) {
+    hospital_msgs::CurrentTask current_task = _raw_explanation->current_task;
+    _enqueued_tasks = _raw_explanation->assigner_tasks;
     CurrentTaskReasonParser::setup();
 
     _matching_id = !_enqueued_assigner_tasks.empty();
@@ -23,7 +23,7 @@ void CurrentTaskReasonParser::setup() {
 
 std::string CurrentTaskReasonParser::build_doctor_explanation() {
     std::string parsed_explanation;
-    hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
+    hospital_msgs::CurrentTask current_task = _raw_explanation->current_task;
 
     parsed_explanation
     .append("Currently I'm ").append(convert_task_name_to_explanation(current_task.name)).append(". This was requested by ");
@@ -38,11 +38,11 @@ std::string CurrentTaskReasonParser::build_doctor_explanation() {
     .append("\n")
     .append("Therefore you can find me here: ")
     .append("\n")
-    .append("X-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.x))
+    .append("X-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.x))
     .append("\n")
-    .append("Y-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.y))
+    .append("Y-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.y))
     .append("\n")
-    .append("Z-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.z));
+    .append("Z-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.z));
 
     parsed_explanation
     .append("\n")
@@ -79,17 +79,17 @@ std::string CurrentTaskReasonParser::build_doctor_explanation() {
 
 std::string CurrentTaskReasonParser::detailed_patient_explanation() {
     std::string parsed_explanation;
-    hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
+    hospital_msgs::CurrentTask current_task = _raw_explanation->current_task;
 
     parsed_explanation.append("Dear Patient,\n");
     parsed_explanation.append("I'm currently ").append(convert_task_name_to_explanation(current_task.name)).append(".");
     parsed_explanation.append("Therefore you can find me here: ")
     .append("\n")
-    .append("X-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.x))
+    .append("X-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.x))
     .append("\n")
-    .append("Y-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.y))
+    .append("Y-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.y))
     .append("\n")
-    .append("Z-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.z));
+    .append("Z-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.z));
 
     parsed_explanation.append("There are currently ").append(std::to_string(_enqueued_assigner_tasks.size())).append(" enqueued tasks which were requested by you.")
     .append("\n");
@@ -116,7 +116,7 @@ std::string CurrentTaskReasonParser::detailed_patient_explanation() {
 
 std::string CurrentTaskReasonParser::general_patient_explanation() {
     std::string parsed_explanation;
-    hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
+    hospital_msgs::CurrentTask current_task = _raw_explanation->current_task;
 
     parsed_explanation.append("Dear Patient, ")
     .append("\n")
@@ -131,19 +131,19 @@ std::string CurrentTaskReasonParser::general_patient_explanation() {
 
 std::string CurrentTaskReasonParser::detailed_visitor_explanation() {
     std::string parsed_explanation;
-    hospital_msgs::CurrentTask current_task = _raw_explanation.current_task;
+    hospital_msgs::CurrentTask current_task = _raw_explanation->current_task;
 
     parsed_explanation.append("Dear Visitor,\n");
 
     if(_uid != current_task.assigner.uid) {
-        parsed_explanation.append("currently I'm going for ").append(convert_task_name_to_explanation(_raw_explanation.current_task.name)).append(".")
+        parsed_explanation.append("currently I'm going for ").append(convert_task_name_to_explanation(_raw_explanation->current_task.name)).append(".")
         .append("\n")
         .append("If you need help in any other way, you can find me here: ")
-        .append("X-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.x))
+        .append("X-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.x))
         .append("\n")
-        .append("Y-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.y))
+        .append("Y-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.y))
         .append("\n")
-        .append("Z-Coord: " + std::to_string(_raw_explanation.current_pose.pose.position.z))
+        .append("Z-Coord: " + std::to_string(_raw_explanation->current_pose.pose.position.z))
         .append("\n");
     }
 

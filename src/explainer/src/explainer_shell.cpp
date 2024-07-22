@@ -8,6 +8,13 @@ ExplainerShell::ExplainerShell() {
     parsed_explanation_client.waitForExistence();
 }
 
+void ExplainerShell::check_for_shutdown() {
+    if (!parsed_explanation_client.exists()) {
+        ROS_WARN("Explanation parser has shut down and can no longer be reached. Shutting down...");
+        ros::shutdown();
+        exit(0);
+    }
+}
 
 int ExplainerShell::get_request_type() {
     std::cout << "###### Ask the Tiago one of the following questions ######" << std::endl;
@@ -23,14 +30,16 @@ int ExplainerShell::get_request_type() {
     bool valid_input = false;
     std::string request_type;
 
-    while(!valid_input) {
+    while (!valid_input) {
         std::cout << "Request Type: ";
         std::getline(std::cin, request_type);
 
-        if(request_type == "e") {
+        if (request_type == "e") {
             ros::shutdown();
             exit(0);
         }
+
+        check_for_shutdown();
 
         try {
             const int request_type_int = std::stoi(request_type);
@@ -71,6 +80,8 @@ uint16_t ExplainerShell::get_uid() {
             ros::shutdown();
             exit(0);
         }
+
+        check_for_shutdown();
 
         try {
             const uint16_t permission_type_int = std::stoi(user_input);

@@ -2,7 +2,6 @@
 #define CURRENT_TASK_PARSER_H
 
 #include <string>
-#include "hospital_msgs/RawExplanation.h"
 #include "parser/abstract_parser.h"
 
 class CurrentTaskParser : public AbstractParser {
@@ -14,9 +13,9 @@ private:
     virtual std::string detailed_visitor_explanation() override;
     virtual std::string general_visitor_explanation() override;
 
-    hospital_msgs::RawExplanation _raw_explanation;
+    RawExpPtr _raw_explanation;
 public:
-    CurrentTaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
+    CurrentTaskParser(uint16_t uid, int16_t role, RawExpPtr& raw_explanation);
 };
 
 #endif //CURRENT_TASK_PARSER_H

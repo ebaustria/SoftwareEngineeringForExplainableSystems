@@ -1,6 +1,6 @@
 #ifndef EXPLAINER_SHELL_H
 #define EXPLAINER_SHELL_H
-#include <ros/node_handle.h>
+#include "ros/ros.h"
 
 class ExplainerShell {
 private:
@@ -9,6 +9,8 @@ private:
 
 public:
     ExplainerShell();
+
+    void check_for_shutdown();
 
     void run();
 

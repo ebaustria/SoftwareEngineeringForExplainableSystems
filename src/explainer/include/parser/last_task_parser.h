@@ -2,7 +2,6 @@
 #define LAST_TASK_PARSER_H
 
 #include <string>
-#include "hospital_msgs/RawExplanation.h"
 #include "parser/abstract_parser.h"
 
 class LastTaskParser : public AbstractParser {
@@ -17,7 +16,7 @@ private:
     hospital_msgs::LastTask _last_task;
     hospital_msgs::CurrentTask _current_task;
 public:
-    LastTaskParser(uint16_t uid, int16_t role, hospital_msgs::RawExplanation& raw_explanation);
+    LastTaskParser(uint16_t uid, int16_t role, RawExpPtr& raw_explanation);
 };
 
 #endif //LAST_TASK_PARSER_H
