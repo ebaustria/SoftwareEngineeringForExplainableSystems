@@ -160,7 +160,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
             res.parsed_explanation = subtask_parser.build_explanation();
         break;
         case 4:
-            res.parsed_explanation = subtask_parser.build_explanation();
+            res.parsed_explanation = current_task_reason_parser.build_explanation();
             break;
         case 5:
             res.parsed_explanation = failure_cause_parser.build_explanation();
