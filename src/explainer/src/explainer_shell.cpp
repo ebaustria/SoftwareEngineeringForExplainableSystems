@@ -2,7 +2,6 @@
 
 #include <hospital_msgs/GetRawExplanation.h>
 #include <hospital_msgs/GetParsedExplanation.h>
-#include <core/json.hpp>
 
 ExplainerShell::ExplainerShell() {
     parsed_explanation_client = nh.serviceClient<hospital_msgs::GetParsedExplanation>("parsed_explanation_service");

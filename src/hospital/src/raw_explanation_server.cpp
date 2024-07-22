@@ -1,5 +1,4 @@
 #include "raw_explanation_server.h"
-#include <core/json.hpp>
 
 RawExplanationServer::RawExplanationServer(PriorityScheduler* priority_scheduler) : _priority_scheduler(priority_scheduler) {
     _raw_explanation_server = _node_handle.advertiseService("raw_explanation_service", &RawExplanationServer::handle_request, this);

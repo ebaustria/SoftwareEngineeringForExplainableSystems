@@ -203,11 +203,6 @@ target_link_libraries(tree_nodes
   ${catkin_LIBRARIES}
 )
 
-#set(json_serializer_src
-#  src/core/hospital_json_serializer.cpp
-#  include/core/json.hpp
-#)
-
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
@@ -215,9 +210,6 @@ target_link_libraries(tree_nodes
 
 add_library(raw_explanation_server src/raw_explanation_server.cpp)
 target_link_libraries(raw_explanation_server hospital_scheduler knowledge_base ${catkin_LIBRARIES})
-
-#add_library(json_serializer_lib ${json_serializer_src})
-#target_link_libraries(json_serializer_lib ${catkin_LIBRARIES})
 
 ######### Executables
 
