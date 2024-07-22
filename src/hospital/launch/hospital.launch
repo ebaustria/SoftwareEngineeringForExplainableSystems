@@ -8,10 +8,9 @@
         <arg name="world" value="hospital"/>
         <arg name="gzpose" value="-x 0.764686 -y 10.260117 -z 0.0 -R 0.0 -P 0.0 -Y 1.5708"/>
     </include>
-    <arg name="scenario" type="int" default="0"/>
+    <arg name="scenario" default="0"/>
     <param name="scenario" type="int" value="$(arg scenario)"/>
-    <!--<node pkg="hospital" type="movement_action_server" name="movement_action_server"/>-->
-    <!--<node pkg="hospital" type="hospital_main" name="hospital_main">
-        <rosparam command="load" type="yaml" file="$(find hospital)/config/scenario_a.yaml"/>
-    </node>-->
+    <node pkg="explainer" type="explainer_parser" name="explainer_parser"/>
+    <node pkg="hospital" type="movement_action_server" name="movement_action_server"/>
+    <node pkg="hospital" type="hospital_main" name="hospital_main"/>
 </launch>

@@ -139,9 +139,11 @@ int main(int argc, char* argv[]) {
     RegisterRosAction<MoveBot>(factory, "MoveToRoom", nh);
     TreeLoader::register_trees(factory);
 
-    initialize_scenario(nh, current_pos, model_states, &priority_scheduler, &factory);
-
     RawExplanationServer raw_explanation_server(&priority_scheduler);
+
+    ros::Duration(10.0).sleep();
+
+    initialize_scenario(nh, current_pos, model_states, &priority_scheduler, &factory);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
 
