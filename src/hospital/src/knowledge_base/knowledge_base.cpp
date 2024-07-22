@@ -80,9 +80,9 @@ void KnowledgeBase::update_state(RobotState& robot_state, uint16_t room_id, bool
 
     room->is_dirty = is_dirty;
 
-    ROS_WARN("Updated state:");
-    ROS_WARN("cleaning supplies: %d", _robot_state.cleaning_supplies());
-    ROS_WARN("is_dirty: %d", room->is_dirty);
+    ROS_WARN("[HOSPITAL_MAIN] Updated state:");
+    ROS_WARN("[HOSPITAL_MAIN] cleaning supplies: %d", _robot_state.cleaning_supplies());
+    ROS_WARN("[HOSPITAL_MAIN] is_dirty: %d", room->is_dirty);
 }
 
 void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, PatientRequest& request) {
@@ -94,10 +94,10 @@ void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, P
 
     patient->patient_request = request;
 
-    ROS_WARN("Updated state:");
-    ROS_WARN("meds: %d", _robot_state.meds());
-    ROS_WARN("snacks: %d", _robot_state.snacks());
-    ROS_WARN("patient_request: %d", patient->patient_request);
+    ROS_WARN("[HOSPITAL_MAIN] Updated state:");
+    ROS_WARN("[HOSPITAL_MAIN] meds: %d", _robot_state.meds());
+    ROS_WARN("[HOSPITAL_MAIN] snacks: %d", _robot_state.snacks());
+    ROS_WARN("[HOSPITAL_MAIN] patient_request: %d", patient->patient_request);
 }
 
 void KnowledgeBase::set_current_task(TaskSharedPtr task) {

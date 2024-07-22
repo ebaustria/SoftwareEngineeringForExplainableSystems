@@ -37,7 +37,7 @@ void update_position(tf::TransformListener& listener, PoseSharedPtr& pose_stampe
         listener.lookupTransform("/map", "/base_footprint", ros::Time(0), transform);
     }
     catch (tf::TransformException ex) {
-        ROS_ERROR("%s", ex.what());
+        ROS_ERROR("[HOSPITAL_MAIN] An error occurred while looking up a transform: %s", ex.what());
         ros::Duration(1.0).sleep();
     }
 
@@ -146,8 +146,6 @@ int main(int argc, char* argv[]) {
     initialize_scenario(nh, current_pos, model_states, &priority_scheduler, &factory);
 
     run(priority_scheduler, tf_listener, current_pos, pose_pub);
-
-    ROS_WARN("Tree execution finished!");
 
     return 0;
 }

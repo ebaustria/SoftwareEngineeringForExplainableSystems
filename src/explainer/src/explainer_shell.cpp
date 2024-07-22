@@ -10,7 +10,7 @@ ExplainerShell::ExplainerShell() {
 
 void ExplainerShell::check_for_shutdown() {
     if (!parsed_explanation_client.exists()) {
-        ROS_WARN("Explanation parser has shut down and can no longer be reached. Shutting down...");
+        ROS_WARN("[EXPLAINER_SHELL] Explanation parser has shut down and can no longer be reached. Shutting down...");
         ros::shutdown();
         exit(0);
     }
@@ -116,10 +116,10 @@ bool ExplainerShell::send_request(const int request_type, const uint16_t uid) {
     hospital_msgs::GetParsedExplanation get_parsed_explanation;
     get_parsed_explanation.request.request_type = request_type;
     get_parsed_explanation.request.uid = uid;
-    ROS_INFO("Sending Request (User -> Explainer-Server) ...");
+    ROS_INFO("[EXPLAINER_SHELL] Sending Request (User -> Explainer-Server) ...");
 
     if(parsed_explanation_client.call(get_parsed_explanation)) {
-        ROS_INFO("Response received (Explainer-Server -> User): ");
+        ROS_INFO("[EXPLAINER_SHELL] Response received (Explainer-Server -> User): ");
 
         std::cout << "---------------- Display Message ----------------" << std::endl;
         std::cout << get_parsed_explanation.response.parsed_explanation << std::endl;
@@ -127,7 +127,7 @@ bool ExplainerShell::send_request(const int request_type, const uint16_t uid) {
         return true;
     }
 
-    ROS_ERROR("Something went wrong! The Request (User -> Explainer-Server) was not successfull!");
+    ROS_ERROR("[EXPLAINER_SHELL] Something went wrong! The Request (User -> Explainer-Server) was not successfull!");
     return false;
 }
 

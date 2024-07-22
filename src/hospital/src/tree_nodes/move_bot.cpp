@@ -33,12 +33,12 @@ bool MoveBot::sendGoal(GoalType& goal) {
     goal.goal.pose.orientation.z = orientation_container.z;
     goal.goal.pose.orientation.w = orientation_container.w;
 
-    ROS_INFO("MoveBotAction: sending request");
+    ROS_INFO("[HOSPITAL_MAIN] MoveBotAction: sending request");
     return true;
 }
 
 NodeStatus MoveBot::onResult(const ResultType& res) {
-    ROS_INFO("MoveBotAction: result received");
+    ROS_INFO("[HOSPITAL_MAIN] MoveBotAction: result received");
     Position3D move_bot_result{};
     move_bot_result.x = res.end_position.pose.position.x;
     move_bot_result.y = res.end_position.pose.position.y;
@@ -47,20 +47,20 @@ NodeStatus MoveBot::onResult(const ResultType& res) {
     setOutput<Position3D>("end_location", move_bot_result);
     return NodeStatus::SUCCESS;
 
-    ROS_ERROR("MoveBotAction replied something unexpected: %d, %d, %d", static_cast<int>(move_bot_result.x),
+    ROS_ERROR("[HOSPITAL_MAIN] MoveBotAction replied something unexpected: %d, %d, %d", static_cast<int>(move_bot_result.x),
                 static_cast<int>(move_bot_result.y), static_cast<int>(move_bot_result.z));
     return NodeStatus::FAILURE;
 }
 
 NodeStatus MoveBot::onFailedRequest(FailureCause failure) {
-    ROS_ERROR("MoveBotAction request failed %d", static_cast<int>(failure));
+    ROS_ERROR("[HOSPITAL_MAIN] MoveBotAction request failed %d", static_cast<int>(failure));
     KnowledgeBase::set_last_failure(static_cast<FailureReason>(failure));
     return NodeStatus::FAILURE;
 }
 
 void MoveBot::halt() {
     if (status() == NodeStatus::RUNNING) {
-        ROS_WARN("MoveBotAction halted");
+        ROS_WARN("[HOSPITAL_MAIN] MoveBotAction halted");
         BaseClass::halt();
     }
 }

@@ -2,12 +2,12 @@
 
 RawExplanationServer::RawExplanationServer(PriorityScheduler* priority_scheduler) : _priority_scheduler(priority_scheduler) {
     _raw_explanation_server = _node_handle.advertiseService("raw_explanation_service", &RawExplanationServer::handle_request, this);
-    ROS_INFO("Hospital-Server is ready!");
+    ROS_INFO("[HOSPITAL_MAIN] Raw explanation server is ready!");
 }
 
 
 bool RawExplanationServer::handle_request(hospital_msgs::GetRawExplanation::Request &req, hospital_msgs::GetRawExplanation::Response &res) {
-    ROS_INFO("The following request was sent by the explainer server: ");
+    ROS_INFO("[HOSPITAL_MAIN] The following request was sent by the explainer parser: ");
 
     RobotState* robot_state = KnowledgeBase::robot_state();
     hospital_msgs::Subtask subtask;

@@ -21,21 +21,21 @@ NodeStatus CleanRoom::tick() {
     if (is_dirty) {
         int cleaning_supplies = state.cleaning_supplies();
         if (cleaning_supplies > 0) {
-            ROS_INFO("Commencing cleaning.");
+            ROS_INFO("[HOSPITAL_MAIN] Commencing cleaning.");
             long_sleep();
             --cleaning_supplies;
             state.cleaning_supplies(cleaning_supplies);
             bool is_dirty = false;
             KnowledgeBase::update_state(state, room, is_dirty);
-            ROS_INFO("Room cleaning successful.");
+            ROS_INFO("[HOSPITAL_MAIN] Room cleaning successful.");
             return NodeStatus::SUCCESS;
         }
-        ROS_ERROR("Failed to clean room. cleaning_supplies: %d", cleaning_supplies);
+        ROS_ERROR("[HOSPITAL_MAIN] Failed to clean room. cleaning_supplies: %d", cleaning_supplies);
         KnowledgeBase::set_last_failure(FailureReason::no_cleaning_supplies);
         return NodeStatus::FAILURE;
     }
 
-    ROS_WARN("Skipping room.");
+    ROS_WARN("[HOSPITAL_MAIN] Skipping room.");
     return NodeStatus::SKIPPED;
 }
 

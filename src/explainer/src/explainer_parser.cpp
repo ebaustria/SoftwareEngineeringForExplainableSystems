@@ -23,12 +23,12 @@ hospital_msgs::Person fetch_explainee(const uint16_t uid, ros::ServiceClient& ge
     hospital_msgs::GetExplainee get_explainee;
     get_explainee.request.uid = uid;
     
-    ROS_INFO("Fetching explainee data from knowledge base");
+    ROS_INFO("[EXPLAINER_PARSER] Fetching explainee data from knowledge base");
     if (get_explainee_client.call(get_explainee)) {
         fetched_explainee = get_explainee.response.explainee;
-        ROS_INFO("Successfully fetched explainee data for person with ID %i and role %i", fetched_explainee.uid, fetched_explainee.role);
+        ROS_INFO("[EXPLAINER_PARSER] Successfully fetched explainee data for person with ID %i and role %i", fetched_explainee.uid, fetched_explainee.role);
     } else {
-        ROS_ERROR("An error occurred while trying to fetch the explainee data!");
+        ROS_ERROR("[EXPLAINER_PARSER] An error occurred while trying to fetch the explainee data!");
     }
 
     return fetched_explainee;
@@ -40,18 +40,18 @@ void send_raw_explanation_request(ros::ServiceClient& raw_explanation_client, Ra
     get_raw_explanation.request.request = empty_msg;
 
     if (raw_explanation_client.call(get_raw_explanation)) {
-        ROS_INFO("Request for raw explanation data was successful!");
+        ROS_INFO("[EXPLAINER_PARSER] Request for raw explanation data was successful!");
         raw_explanation = std::make_shared<hospital_msgs::RawExplanation>(get_raw_explanation.response.explanation);
     } else {
-        ROS_ERROR("Failed to retrieve valid response data from raw explanation server!");
+        ROS_ERROR("[EXPLAINER_PARSER] Failed to retrieve valid response data from raw explanation server!");
     }
 }
 
 bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceClient& raw_explanation_client, ros::ServiceClient& get_explainee_client, RawExpPtr& raw_explanation) {
-    ROS_INFO("The following request was sent by the user: ");
-    ROS_INFO("Request_Type: %i", req.request_type);
-    ROS_INFO("User ID: %i", req.uid);
-    ROS_INFO("Waiting for a reponse from hospital_server...");
+    ROS_INFO("[EXPLAINER_PARSER] The following request was sent by the user: ");
+    ROS_INFO("[EXPLAINER_PARSER] Request_Type: %i", req.request_type);
+    ROS_INFO("[EXPLAINER_PARSER] User ID: %i", req.uid);
+    ROS_INFO("[EXPLAINER_PARSER] Waiting for a reponse from hospital_server...");
 
     send_raw_explanation_request(raw_explanation_client, raw_explanation);
     // TODO Should we allow requests from people not saved in knowledge base?

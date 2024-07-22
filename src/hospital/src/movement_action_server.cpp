@@ -43,7 +43,7 @@ public:
 
         //wait for the action server to come up
         while (!ac.waitForServer(ros::Duration(5.0))) {
-            ROS_INFO("Waiting for the move_base action server to come up");
+            ROS_INFO("[MOVEMENT_ACTION_SERVER] Waiting for the move_base action server to come up");
         }
 
         move_base_msgs::MoveBaseGoal move_goal;
@@ -66,7 +66,7 @@ public:
             server_.publishFeedback(feedback_);
 
             if (server_.isPreemptRequested() || !ros::ok()) {
-                ROS_INFO("%s: Preempted", action_name_.c_str());
+                ROS_INFO("[MOVEMENT_ACTION_SERVER] %s: Preempted", action_name_.c_str());
                 // set the action state to preempted
                 server_.setPreempted();
                 preempted = true;
@@ -77,7 +77,7 @@ public:
 
             if (current_state == actionlib::SimpleClientGoalState::ABORTED ||
                 current_state == actionlib::SimpleClientGoalState::REJECTED) {
-                ROS_ERROR("An error has occurred while attempting to move to a goal!");
+                ROS_ERROR("[MOVEMENT_ACTION_SERVER] An error has occurred while attempting to move to a goal!");
                 break;
             }
             if (current_state == actionlib::SimpleClientGoalState::SUCCEEDED) {
@@ -89,11 +89,11 @@ public:
 
         if (!preempted) {
             result_.end_position = *bot_position;
-            ROS_INFO("%s: Succeeded", action_name_.c_str());
+            ROS_INFO("[MOVEMENT_ACTION_SERVER] %s: Succeeded", action_name_.c_str());
             server_.setSucceeded(result_);
         }
         else {
-            ROS_WARN("%s: Preempted", action_name_.c_str());
+            ROS_WARN("[MOVEMENT_ACTION_SERVER] %s: Preempted", action_name_.c_str());
         }
     }
 };

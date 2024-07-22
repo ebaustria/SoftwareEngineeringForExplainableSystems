@@ -24,7 +24,7 @@ void HospitalState::init_base() {
 }
 
 void HospitalState::init_scenario_a() {
-    ROS_WARN("INITIALIZING SCENARIO A");
+    ROS_WARN("[HOSPITAL_MAIN] INITIALIZING SCENARIO A");
     HospitalState::init_base();
     _hospital_state[18] = shared_entity_ptr<Patient>(new Patient(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::medication));
     _hospital_state[19] = shared_entity_ptr<Patient>(new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::none));
@@ -42,7 +42,7 @@ void HospitalState::init_scenario_a() {
 }
 
 void HospitalState::init_scenario_b() {
-    ROS_WARN("INITIALIZING SCENARIO B");
+    ROS_WARN("[HOSPITAL_MAIN] INITIALIZING SCENARIO B");
     HospitalState::init_base();
     _hospital_state[18] = shared_entity_ptr<Patient>(new Patient(18, "MalePatientBed_1", { 0.0, 0.0, -0.7, 0.7 }, 0.0, 2.0, PatientRequest::snack));
     _hospital_state[19] = shared_entity_ptr<Patient>(new Patient(19, "ElderMalePatient_1", { 0.0, 0.0, 0.7, 0.7 }, 0.0, -2.0, PatientRequest::nurse));
