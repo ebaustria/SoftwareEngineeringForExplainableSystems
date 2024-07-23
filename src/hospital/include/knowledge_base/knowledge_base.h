@@ -19,7 +19,7 @@ public:
     static RobotState* robot_state();
     static PoseSharedPtr robot_pose();
     static ModelsSharedPtr models();
-    static void update_state(RobotState& robot_state, uint16_t room_id, bool is_dirty);
+    static void update_state(RobotState& robot_state, uint16_t room_id, ContaminationLevel& new_contam_level);
     static void update_state(RobotState& robot_state, uint16_t patient_id, PatientRequest& request);
     static void set_current_task(TaskSharedPtr task);
     static void set_current_subtask(ConditionNode* node);

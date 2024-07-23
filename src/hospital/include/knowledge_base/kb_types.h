@@ -26,10 +26,13 @@ enum FailureReason {
     no_snacks = 3,
     no_medication = 4,
     no_cleaning_supplies = 5,
-    nonexistent_patient = 6
+    nonexistent_patient = 6,
+    too_contaminated = 7
 };
 
 enum Role : int16_t { invalid = -1, visitor, patient, medical_professional };
+
+enum ContaminationLevel : uint16_t { clean, dirty, filthy };
 
 struct Position3D {
     double x, y, z;
@@ -68,9 +71,9 @@ struct Patient : public Person {
 };
 
 struct Room : public Entity {
-    Room(uint16_t i, const char* n, Orientation o, Position3D pos, bool dirty): Entity{i, n, o}, position{pos}, is_dirty{dirty} { }
+    Room(uint16_t i, const char* n, Orientation o, Position3D pos, ContaminationLevel contam_level): Entity{i, n, o}, position{pos}, contamination_level{contam_level} { }
     Position3D position;
-    bool is_dirty;
+    ContaminationLevel contamination_level;
 };
 
 typedef std::shared_ptr<Entity> EntitySharedPtr;

@@ -2,16 +2,33 @@
 #define HOSPITAL_COMMON_UTILS_H
 
 #include <string_view>
+#include <charconv>
 #include "behaviortree_cpp/bt_factory.h"
 #include "ros/ros.h"
 #include "knowledge_base/robot_state.h"
 #include "knowledge_base/kb_types.h"
 
 namespace BT {
+    template <> inline ContaminationLevel convertFromString(StringView str) {
+        if (str.length() != 2) {
+            throw RuntimeError("invalid input length");
+        }
+        if (str == "0U") {
+            return ContaminationLevel::clean;
+        }
+        if (str == "1U") {
+            return ContaminationLevel::dirty;
+        }
+        if (str == "2U") {
+            return ContaminationLevel::filthy;
+        }
+        throw RuntimeError("invalid input");
+    }
+
     template <> inline RobotState convertFromString(StringView str) {
         auto parts = splitString(str, ';');
         if (parts.size() != 3) {
-            throw RuntimeError("invalid input");
+            throw RuntimeError("invalid input length");
         } else {
             RobotState output;
 
@@ -52,7 +69,7 @@ namespace BT {
         // We expect real numbers separated by semicolons
         auto parts = splitString(str, ';');
         if (parts.size() != 3) {
-            throw RuntimeError("invalid input");
+            throw RuntimeError("invalid input length");
         } else {
             Position3D output;
             output.x     = convertFromString<double>(parts[0]);
@@ -66,7 +83,7 @@ namespace BT {
         // We expect real numbers separated by semicolons
         auto parts = splitString(str, ';');
         if (parts.size() != 4) {
-            throw RuntimeError("invalid input");
+            throw RuntimeError("invalid input length");
         } else {
             Orientation output;
             output.x     = convertFromString<double>(parts[0]);

@@ -88,7 +88,7 @@ bool handle_request(ParsedExpRequest &req, ParsedExpResponse &res, ros::ServiceC
             res.parsed_explanation = failure_cause_parser.build_explanation();
         break;
         default:
-            std::cerr << "An error occured during parsing the response of the hospital server! The given request-type does not exist!" << std::endl;
+            ROS_ERROR("[EXPLAINER_PARSER] An error occured during parsing the response of the hospital server! The given request type does not exist!");
             return false;
     }
 

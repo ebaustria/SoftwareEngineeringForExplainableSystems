@@ -71,18 +71,18 @@ ModelsSharedPtr KnowledgeBase::models() {
     return _model_states;
 }
 
-void KnowledgeBase::update_state(RobotState& robot_state, uint16_t room_id, bool is_dirty) {
+void KnowledgeBase::update_state(RobotState& robot_state, uint16_t room_id, ContaminationLevel& new_contam_level) {
     _robot_state.cleaning_supplies(robot_state.cleaning_supplies());
     _robot_state.meds(robot_state.meds());
     _robot_state.snacks(robot_state.snacks());
 
     RoomSharedPtr room = KnowledgeBase::find_room(room_id);
 
-    room->is_dirty = is_dirty;
+    room->contamination_level = new_contam_level;
 
     ROS_WARN("[HOSPITAL_MAIN] Updated state:");
     ROS_WARN("[HOSPITAL_MAIN] cleaning supplies: %d", _robot_state.cleaning_supplies());
-    ROS_WARN("[HOSPITAL_MAIN] is_dirty: %d", room->is_dirty);
+    ROS_WARN("[HOSPITAL_MAIN] contamination_level: %d", room->contamination_level);
 }
 
 void KnowledgeBase::update_state(RobotState& robot_state, uint16_t patient_id, PatientRequest& request) {

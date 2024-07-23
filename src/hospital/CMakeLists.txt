@@ -198,6 +198,7 @@ add_library(tree_nodes
   src/tree_nodes/check_patient_registration.cpp
 )
 target_link_libraries(tree_nodes
+  kb_types
   nav_utils
   tree_node_utils
   ${catkin_LIBRARIES}

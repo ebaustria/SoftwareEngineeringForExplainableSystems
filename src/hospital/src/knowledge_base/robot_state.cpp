@@ -21,6 +21,7 @@ void RobotState::init_base(PoseSharedPtr pose) {
     _failure_explanations[FailureReason::no_cleaning_supplies] = "Tiago did not have enough cleaning supplies to complete the cleaning task.";
     _failure_explanations[FailureReason::no_medication] = "Tiago is out of medication.";
     _failure_explanations[FailureReason::no_snacks] = "Tiago is out of snacks.";
+    _failure_explanations[FailureReason::too_contaminated] = "The room is too dirty for Tiago to clean";
     _current_pose = pose;
 }
 

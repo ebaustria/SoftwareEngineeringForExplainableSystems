@@ -3,12 +3,12 @@
 CleanRoom::CleanRoom(const std::string& name, const NodeConfiguration& config) : SyncActionNode(name, config) {}
 
 NodeStatus CleanRoom::tick() {
-    bool is_dirty;
+    ContaminationLevel contamination_level;
     uint16_t room;
     RobotState state{};
     KnowledgeBase::set_current_subtask(this);
 
-    if (!getInput<bool>("is_dirty", is_dirty)) {
+    if (!getInput<ContaminationLevel>("contamination_level", contamination_level)) {
         return NodeStatus::FAILURE;
     }
     if (!getInput<RobotState>("state", state)) {
@@ -18,15 +18,21 @@ NodeStatus CleanRoom::tick() {
         return NodeStatus::FAILURE;
     }
 
-    if (is_dirty) {
+    if (contamination_level == ContaminationLevel::filthy) {
+        ROS_ERROR("[HOSPITAL_MAIN] Failed to clean room. Contamination level is too high.");
+        KnowledgeBase::set_last_failure(FailureReason::too_contaminated);
+        return NodeStatus::FAILURE;
+    }
+
+    if (contamination_level == ContaminationLevel::dirty) {
         int cleaning_supplies = state.cleaning_supplies();
         if (cleaning_supplies > 0) {
             ROS_INFO("[HOSPITAL_MAIN] Commencing cleaning.");
             long_sleep();
             --cleaning_supplies;
             state.cleaning_supplies(cleaning_supplies);
-            bool is_dirty = false;
-            KnowledgeBase::update_state(state, room, is_dirty);
+            ContaminationLevel new_contam_level = ContaminationLevel::clean;
+            KnowledgeBase::update_state(state, room, new_contam_level);
             ROS_INFO("[HOSPITAL_MAIN] Room cleaning successful.");
             return NodeStatus::SUCCESS;
         }
@@ -40,5 +46,5 @@ NodeStatus CleanRoom::tick() {
 }
 
 PortsList CleanRoom::providedPorts() {
-    return{ InputPort<bool>("is_dirty"), InputPort<uint16_t>("room"), InputPort<RobotState>("state") };
+    return{ InputPort<ContaminationLevel>("contamination_level"), InputPort<uint16_t>("room"), InputPort<RobotState>("state") };
 }

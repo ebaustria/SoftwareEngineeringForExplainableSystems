@@ -17,7 +17,7 @@ void CleaningTask::set_blackboard_values() {
     std::string orientation = NavUtil::orientation_string(_goal_id);
     RobotState* state = KnowledgeBase::robot_state();
     std::string state_string = NavUtil::state_string(state);
-    blackboard->set("is_dirty", room->is_dirty);
+    blackboard->set("contamination_level", room->contamination_level);
     blackboard->set("goal", goal);
     blackboard->set("orientation", orientation);
     blackboard->set("position", current_pos_str);
